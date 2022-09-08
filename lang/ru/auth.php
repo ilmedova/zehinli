@@ -17,6 +17,7 @@ return [
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
 
-    'email_or_phone_not_found' => 'Girizilen telefon belgili ýa-da elektron poçtaly ulanyjy tapylmady'
+    'email_or_phone_not_found' => 'Пользователь с таким номером или почтой не найден',
+    'otp_doesnt_match'          => 'Введенный код не совпадает'
 
 ];

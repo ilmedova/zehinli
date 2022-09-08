@@ -18,7 +18,6 @@ class UserResource extends JsonResource
             'id'    => $this->id,
             'phone' => $this->phone,
             'email' => $this->email ?? null,
-            'token' => $this->token ?? null
         ];
     }
 

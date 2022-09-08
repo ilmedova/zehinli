@@ -2,9 +2,13 @@
 
 namespace App\Exceptions;
 
+use App\Exceptions\Application\ApplicationException;
+use App\Exceptions\Application\ErrorMessages;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Response;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\JsonResponse;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -24,7 +28,7 @@ class Handler extends ExceptionHandler
      * @var array<int, class-string<\Throwable>>
      */
     protected $dontReport = [
-        //
+        ApplicationException::class
     ];
 
     /**
@@ -46,6 +50,7 @@ class Handler extends ExceptionHandler
     public function register()
     {
         $this->reportable(function (Throwable $e) {
+            //
         });
     }
 
@@ -55,32 +60,42 @@ class Handler extends ExceptionHandler
      * @return HttpResponse|JsonResponse|Response
      * @throws Throwable
      */
-    public function render($request, Throwable $e): HttpResponse|JsonResponse|Response
+    public function render($request, Throwable $e): JsonResponse|Response
     {
+        if ($e instanceof ModelNotFoundException) {
+            return response()->json(ErrorMessages::MODEL_NOT_FOUND, 404);
+        }
+
         if($e instanceof ValidationException and request()->expectsJson()){
             return response([
                 'success'   => false,
                 'data'      => [
                     'message'   => $e->getMessage(),
-                    'errors'    => $e->validator->getMessageBag()
+                    'error'    => $e->validator->getMessageBag(),
+                    'category' => $e->category
                 ]
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        // if ($e instanceof ApplicationException) {
-        //     $bag = [
-        //         'error'    => $e->error,
-        //         'message'  => $e->message,
-        //         'category' => $e->category
-        //     ];
+        if ($e instanceof ApplicationException) {
+            $bag = [
+                'error'    => $e->error,
+                'message'  => $e->message,
+                'category' => $e->category
+            ];
 
-        //     if (!empty($e->data)) {
-        //         $bag = array_merge($bag, ['data' => $e->data]);
-        //     }
+            if (!empty($e->data)) {
+                $bag = array_merge($bag, ['data' => $e->data]);
+            }
 
-        //     return response()->json($bag, $e->code);
-        // }
+            $response = [
+                'success' => false,
+                'data' => $bag
+            ];
 
-        // return parent::render($request, $e);
+            return response()->json($response, $e->code);
+        }
+
+        return parent::render($request, $e);
     }
 }
