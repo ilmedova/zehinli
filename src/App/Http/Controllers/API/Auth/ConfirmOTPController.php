@@ -71,7 +71,6 @@ class ConfirmOTPController extends Controller
      *         required=false,
      *         @OA\Schema(type="string"),
      *         @OA\Examples(example="ru", value="ru", summary="Russian"),
-     *         @OA\Examples(example="en", value="en", summary="English"),
      *         @OA\Examples(example="tk", value="tk", summary="Turkmen"),
      *    ),
      * )

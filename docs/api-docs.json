@@ -27,10 +27,6 @@
                                 "summary": "Russian",
                                 "value": "ru"
                             },
-                            "en": {
-                                "summary": "English",
-                                "value": "en"
-                            },
                             "tk": {
                                 "summary": "Turkmen",
                                 "value": "tk"
@@ -184,10 +180,6 @@
                             "ru": {
                                 "summary": "Russian",
                                 "value": "ru"
-                            },
-                            "en": {
-                                "summary": "English",
-                                "value": "en"
                             },
                             "tk": {
                                 "summary": "Turkmen",
