@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-class OTP extends Mailable
+class OTPMailer extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -30,6 +30,6 @@ class OTP extends Mailable
      */
     public function build()
     {
-        return $this->from(env('MAIL_FROM_ADDRESS'), env(('APP_NAME')))->view('emails.orders.shipped', ['code' => $this->code]);
+        return $this->from(env('MAIL_FROM_ADDRESS'), env(('APP_NAME')))->view('emails.otp', ['code' => $this->code]);
     }
 }

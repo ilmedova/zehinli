@@ -18,6 +18,7 @@ return [
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
 
     'email_or_phone_not_found'  => 'Phone or email provided was not found in the database',
-    'otp_doesnt_match'          => 'OTP doesn\'t match'
+    'otp_doesnt_match'          => 'OTP doesn\'t match',
+    'sms_verification_text'     => 'Your verification code is: '
 
 ];

@@ -18,6 +18,7 @@ return [
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
 
     'email_or_phone_not_found' => 'Girizilen telefon belgili ýa-da elektron poçtaly ulanyjy tapylmady',
-    'otp_doesnt_match'          => 'OTP koduňyz deň gelenok'
+    'otp_doesnt_match'          => 'OTP koduňyz deň gelenok',
+    'sms_verification_text'     => 'Werifikasiýa kody: '
 
 ];

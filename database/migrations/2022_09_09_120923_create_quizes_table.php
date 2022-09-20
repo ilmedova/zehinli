@@ -15,6 +15,13 @@ return new class extends Migration
     {
         Schema::create('quizes', function (Blueprint $table) {
             $table->id();
+            $table->text('title')->nullable();
+            $table->text('description')->nullable();
+            $table->text('type')->nullable();
+            $table->dateTime('from')->nullable();
+            $table->dateTime('to')->nullable();
+            $table->string('image')->nullable();
+            $table->boolean('status')->nullable()->default(0);
             $table->timestamps();
         });
     }

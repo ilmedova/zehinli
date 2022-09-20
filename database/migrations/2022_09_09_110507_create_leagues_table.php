@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('leagues', function (Blueprint $table) {
             $table->id();
+            $table->text('name')->nullable();
             $table->timestamps();
         });
     }

@@ -7,20 +7,23 @@
     // Enable pusher logging - don't include this in production
     Pusher.logToConsole = true;
 
-    var pusher = new Pusher('0b29c6b2e14024c7d997', {
-      cluster: 'mt1'
+    var pusher = new Pusher('websocketkey', {
+        wsHost: '127.0.0.1',
+        wsPort: 6001,
+        forceTLS: false,
+        encrypted: true,
+        disableStats: true,
+        enabledTransports: ['ws', 'wss'],
+        cluster: 'mt1'
     });
 
     var channel = pusher.subscribe('my-channel');
     channel.bind('my-event', function(data) {
-      alert(JSON.stringify(data));
+        console.log(data.message)
+        document.getElementById('messages').innerHTML = document.getElementById('messages').innerHTML + '<br/>' + data.message;
     });
   </script>
 </head>
 <body>
-  <h1>Pusher Test</h1>
-  <p>
-    Try publishing an event to channel <code>my-channel</code>
-    with event name <code>my-event</code>.
-  </p>
+  <p id="messages"></p>
 </body>

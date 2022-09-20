@@ -3,6 +3,9 @@
 namespace Domain\Users\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Models\League;
+use App\Models\Rank;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -10,6 +13,22 @@ use Laravel\Sanctum\HasApiTokens;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait; // <------------------------------- this one
 use Spatie\Permission\Traits\HasRoles;// <---------------------- and this one
+
+
+/**
+ * @OA\Schema(
+ *   schema="USER",
+ *   @OA\Property(property="id", type="string", example="1"),
+ *   @OA\Property(property="name", type="string", example="Mahri"),
+ *   @OA\Property(property="surname", type="string", example="Ilmedova"),
+ *   @OA\Property(property="phone", type="string", example="2553499"),
+ *   @OA\Property(property="email", type="string", example="ilmedovamahri@gmail.com"),
+ *   @OA\Property(property="rank_progress", type="integer", example="560"),
+ *   @OA\Property(property="token", type="string", example="2|wtYTFWDbhfsfeufgdvvuYBCGYdvdEFYGFyfrvfgahbfu", description="token of user, is null all the time except confirm-otp request is done, only confirm-otp request gives token"),
+ *   @OA\Property(property="rank", type="object", example="name: 'Mugallym', badge: '/uploads/hello.png', threshold:'1000'"),
+ *   @OA\Property(property="league", type="object", example="name: '1'")
+ * )
+ */
 
 class User extends Authenticatable
 {
@@ -28,6 +47,10 @@ class User extends Authenticatable
         'phone',
         'email',
         'password',
+        'league_id',
+        'rank_id',
+        'last_otp_id',
+        'rank_progress'
     ];
 
     /**
@@ -51,5 +74,13 @@ class User extends Authenticatable
 
     public function getFillable(){
         return $this->fillable;
+    }
+
+    public function league(){
+        return $this->belongsTo(League::class, 'league_id');
+    }
+
+    public function rank(){
+        return $this->belongsTo(Rank::class, 'rank_id');
     }
 }

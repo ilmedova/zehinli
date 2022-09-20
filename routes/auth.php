@@ -1,22 +1,11 @@
 <?php
 
-use App\Http\Controllers\API\Auth\LoginController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\API\Auth\ConfirmOTPController;
+use App\Http\Controllers\API\Auth\RegisterController;
+use App\Http\Controllers\API\Auth\RequestOTPController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
 
-Route::post('/login', [LoginController::class, 'login']);
-
-// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-//     return $request->user();
-// });
+Route::post('register', [RegisterController::class, 'register']);
+Route::post('request-otp', [RequestOTPController::class, 'getOTP']);
+Route::post('confirm-otp', [ConfirmOTPController::class, 'confirmOTP']);

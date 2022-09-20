@@ -18,6 +18,7 @@ return [
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
 
     'email_or_phone_not_found' => 'Пользователь с таким номером или почтой не найден',
-    'otp_doesnt_match'          => 'Введенный код не совпадает'
+    'otp_doesnt_match'          => 'Введенный код не совпадает',
+    'sms_verification_text'     => 'Ваш код верификации: '
 
 ];

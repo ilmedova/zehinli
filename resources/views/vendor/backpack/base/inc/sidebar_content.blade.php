@@ -12,3 +12,9 @@
 </li>
 
 <li class='nav-item'><a class='nav-link' href='{{ backpack_url('otp') }}'><i class='nav-icon la la-question'></i> Otps</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('league') }}"><i class="nav-icon la la-question"></i> Leagues</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz') }}"><i class="nav-icon la la-question"></i> Quizzes</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('question') }}"><i class="nav-icon la la-question"></i> Questions</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('variant') }}"><i class="nav-icon la la-question"></i> Variants</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('prize') }}"><i class="nav-icon la la-question"></i> Prizes</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('rank') }}"><i class="nav-icon la la-question"></i> Ranks</a></li>

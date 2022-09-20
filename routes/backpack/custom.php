@@ -17,4 +17,10 @@ Route::group([
     'namespace'  => 'App\Http\Controllers\Admin',
 ], function () { // custom admin routes
     Route::crud('otp', 'OtpCrudController');
+    Route::crud('league', 'LeagueCrudController');
+    Route::crud('quiz', 'QuizCrudController');
+    Route::crud('question', 'QuestionCrudController');
+    Route::crud('variant', 'VariantCrudController');
+    Route::crud('prize', 'PrizeCrudController');
+    Route::crud('rank', 'RankCrudController');
 }); // this should be the absolute last line of this file

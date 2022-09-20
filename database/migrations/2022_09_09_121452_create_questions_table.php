@@ -15,6 +15,8 @@ return new class extends Migration
     {
         Schema::create('questions', function (Blueprint $table) {
             $table->id();
+            $table->text('text')->nullable();
+            $table->tinyInteger('index')->nullable();
             $table->enum('type', ['simple', 'imagable']);
             $table->timestamps();
         });

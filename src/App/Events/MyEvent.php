@@ -12,25 +12,20 @@ class MyEvent implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public $data;
+  public $message;
 
-    public function __construct($data)
-    {
-        $this->data = $data;
-    }
+  public function __construct($message)
+  {
+      $this->message = $message;
+  }
 
-    /**
-     * Get the channels the event should broadcast on.
-     *
-     * @return Channel|array
-     */
-    public function broadcastOn()
-    {
-        return new Channel('my-channel');
-    }
+  public function broadcastOn()
+  {
+      return ['my-channel'];
+  }
 
-    public function broadcastAs()
-    {
-        return 'my-event';
-    }
+  public function broadcastAs()
+  {
+      return 'my-event';
+  }
 }

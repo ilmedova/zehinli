@@ -13,7 +13,7 @@ class RegisterRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -27,7 +27,6 @@ class RegisterRequest extends FormRequest
             'name'      => 'required',
             'surname'   =>' required',
             'phone'     => 'required|max:7|unique:users,phone',
-            'password'  => 'required|min:8',
         ];
     }
 }

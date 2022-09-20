@@ -34,7 +34,7 @@ class RouteServiceProvider extends ServiceProvider
                 'prefix' => 'api',
             ], function () {
 
-                Route::middleware('api')
+                Route::middleware(['api','localization'])
                 ->prefix('auth')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/auth.php'));
