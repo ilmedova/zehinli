@@ -20,7 +20,7 @@ class Otp extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'otp', 'type', 'status', 'user_id'
+        'otp', 'type', 'status', 'login'
     ];
     // protected $hidden = [];
     // protected $dates = [];
