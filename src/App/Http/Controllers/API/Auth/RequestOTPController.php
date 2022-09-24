@@ -54,10 +54,10 @@ class RequestOTPController extends Controller
     */
 
     public function getOTP(OTPRequest $request){
-        if (RateLimiter::tooManyAttempts('send-otp:'.$request->login, $perDay = 3)) {
-            return ErrorResource::make(['error_code' => 500, 'message' => Lang::get('auth.too_many_attempts')]);
-        }
-        RateLimiter::hit('send-otp:'.$request->login, 60*60*24);
+        // if (RateLimiter::tooManyAttempts('send-otp:'.$request->login, $perDay = 3)) {
+        //     return ErrorResource::make(['error_code' => 500, 'message' => Lang::get('auth.too_many_attempts')]);
+        // }
+        // RateLimiter::hit('send-otp:'.$request->login, 60*60*24);
         $user = User::where('email', $request->login)->first();
         if($user){
             $mailer = new Mailer;
