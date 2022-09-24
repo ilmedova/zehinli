@@ -39,6 +39,7 @@ class OtpCrudController extends CrudController
      */
     protected function setupListOperation()
     {
+        CRUD::column('user_id');
         CRUD::column('otp');
         CRUD::column('type');
         CRUD::column('created_at');

@@ -14,7 +14,7 @@ class SMS{
             'otp'       => rand(11111, 99999),
             'type'      => 'phone',
             'status'    => false,
-            'user_id'   => $user->id
+            'login'     => $user->phone
         ]);
 
         $client = new Client();

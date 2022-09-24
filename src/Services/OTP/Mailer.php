@@ -13,7 +13,7 @@ class Mailer{
             'otp'       => rand(11111, 99999),
             'type'      => 'email',
             'status'    => false,
-            'user_id'   => $user->id
+            'login'     => $user->email
         ]);
         Mail::to($user->email)->queue(new OTPMailer($otp->otp));
         $otp->save();

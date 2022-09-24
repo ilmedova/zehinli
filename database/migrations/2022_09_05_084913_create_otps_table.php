@@ -18,7 +18,7 @@ return new class extends Migration
             $table->mediumInteger('otp')->nullable();
             $table->enum('type', ['phone', 'email']);
             $table->boolean('status')->nullable()->default(false);
-            $table->foreignId('user_id')->references('id')->on('users')->nullable();
+            $table->string('login')->nullable();
             $table->timestamps();
         });
     }
