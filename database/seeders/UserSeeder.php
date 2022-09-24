@@ -16,8 +16,6 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        User::truncate();
-
         User::create([
             'name'      => 'Mahri',
             'surname'   => 'Ilmedova',
