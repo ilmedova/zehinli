@@ -8,6 +8,7 @@
         "php": "^7.2|^8.0",
         "backpack/crud": "^5.3",
         "backpack/permissionmanager": "^6.0",
+        "backpack/settings": "^3.0",
         "beyondcode/laravel-websockets": "^1.13",
         "darkaonline/l5-swagger": "^8.3",
         "guzzlehttp/guzzle": "^7.2",
@@ -15,10 +16,10 @@
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
         "laravel/ui": "^4.0",
+        "maatwebsite/excel": "^3.1",
         "predis/predis": "^2.0",
         "pusher/pusher-php-server": "^7.0",
-        "spatie/laravel-translatable": "^6.0",
-        "maatwebsite/excel": "^3.1"
+        "spatie/laravel-translatable": "^6.0"
     },
     "require-dev": {
         "backpack/generators": "^3.1",

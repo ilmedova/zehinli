@@ -21,36 +21,32 @@ class QuizCrudController extends CrudController
 
     /**
      * Configure the CrudPanel object. Apply settings to all operations.
-     * 
+     *
      * @return void
      */
     public function setup()
     {
-        CRUD::setModel(\App\Models\Quiz::class);
+        CRUD::setModel(\Domain\Quizes\Models\Quiz::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/quiz');
         CRUD::setEntityNameStrings('quiz', 'quizzes');
     }
 
     /**
      * Define what happens when the List operation is loaded.
-     * 
+     *
      * @see  https://backpackforlaravel.com/docs/crud-operation-list-entries
      * @return void
      */
     protected function setupListOperation()
     {
-        
 
-        /**
-         * Columns can be defined using the fluent syntax or array syntax:
-         * - CRUD::column('price')->type('number');
-         * - CRUD::addColumn(['name' => 'price', 'type' => 'number']); 
-         */
+        CRUD::column('title');
+        CRUD::column('description');
     }
 
     /**
      * Define what happens when the Create operation is loaded.
-     * 
+     *
      * @see https://backpackforlaravel.com/docs/crud-operation-create
      * @return void
      */
@@ -58,18 +54,46 @@ class QuizCrudController extends CrudController
     {
         CRUD::setValidation(QuizRequest::class);
 
-        
-
-        /**
-         * Fields can be defined using the fluent syntax or array syntax:
-         * - CRUD::field('price')->type('number');
-         * - CRUD::addField(['name' => 'price', 'type' => 'number'])); 
-         */
+        CRUD::addField([
+            'name' => 'title',
+            'type' => 'text',
+            'label' => 'Title'
+        ]);
+        CRUD::addField([
+            'name'  => 'description',
+            'type'  => 'text',
+            'label' => 'Description'
+        ]);
+        CRUD::addField([
+            'name'  => 'type',
+            'type'  => 'select_from_array',
+            'label' => 'Type',
+            'options'   => [
+                'daily'     => 'daily',
+                'weekly'    => 'weekly',
+                'monthly'   => 'monthly'
+            ]
+        ]);
+        CRUD::addField([
+            'name'  => 'from',
+            'type'  => 'date',
+            'label' => 'From'
+        ]);
+        CRUD::addField([
+            'name'  => 'to',
+            'type'  => 'date',
+            'label' => 'To'
+        ]);
+        CRUD::addField([
+            'name'  => 'status',
+            'type'  => 'checkbox',
+            'label' => 'Status'
+        ]);
     }
 
     /**
      * Define what happens when the Update operation is loaded.
-     * 
+     *
      * @see https://backpackforlaravel.com/docs/crud-operation-update
      * @return void
      */

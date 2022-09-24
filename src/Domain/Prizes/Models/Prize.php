@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Models;
+namespace Domain\Prizes\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
 
-class Variant extends Model
+class Prize extends Model
 {
     use CrudTrait;
 
@@ -15,7 +15,7 @@ class Variant extends Model
     |--------------------------------------------------------------------------
     */
 
-    protected $table = 'variants';
+    protected $table = 'prizes';
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];

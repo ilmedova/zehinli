@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace Domain\Ranks\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Models;
+namespace Domain\Quizes\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
 
-class Otp extends Model
+class Quiz extends Model
 {
     use CrudTrait;
 
@@ -15,12 +15,12 @@ class Otp extends Model
     |--------------------------------------------------------------------------
     */
 
-    protected $table = 'otps';
+    protected $table = 'quizes';
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'otp', 'type'
+        'title', 'description', 'type', 'from', 'to', 'image', 'status'
     ];
     // protected $hidden = [];
     // protected $dates = [];

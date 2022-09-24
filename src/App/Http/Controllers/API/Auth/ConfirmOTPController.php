@@ -3,14 +3,11 @@
 namespace App\Http\Controllers\API\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\API\Auth\LoginRequest;
-use App\Http\Requests\OTPConfirmRequest;
-use App\Http\Resources\UserResource;
-use App\Models\Otp;
+use App\Http\Requests\API\Auth\OTPConfirmRequest;
+use App\Http\Resources\API\UserResource;
+use App\Http\Resources\ErrorResource;
+use Domain\OTPs\Models\Otp;
 use Domain\Users\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Lang;
 
 
@@ -76,28 +73,24 @@ class ConfirmOTPController extends Controller
      * )
     */
 
-    //TODO: Make otp code status true in order to make it expired or used
     public function confirmOTP(OTPConfirmRequest $request){
         $user = User::where('email', $request->login)->orWhere('phone', $request->login)->first();
         if($user){
-            $otp =Otp::find($user->last_otp_id);
+            $otp = Otp::find($user->last_otp_id);
             if($request->otp == $otp->otp){
+                if($otp->status){
+                    return ErrorResource::make(['error_code' => 401, 'message' => Lang::get('auth.code_already_used')]);
+                }
+                $otp->status = true;
                 $user->tokens()->delete();
                 $user->token = $user->createToken('auth_token')->plainTextToken;
                 return UserResource::make($user);
             }
             else{
-                return response()->json([
-                    'success'   => false,
-                    'data'      => [
-                        'message' => Lang::get('auth.otp_does_not_match')
-                    ]
-                ], 200);
+                return ErrorResource::make(['error_code' => 401, 'message' => Lang::get('auth.otp_does_not_match')]);
             }
         }
-        return response()->json([
-            'message' => Lang::get('auth.email_or_phone_not_found')
-        ], 404);
+        return ErrorResource::make(['error_code' => 404, 'message' => Lang::get('auth.email_or_phone_not_found')]);
     }
 
 

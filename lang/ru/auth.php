@@ -19,6 +19,10 @@ return [
 
     'email_or_phone_not_found' => 'Пользователь с таким номером или почтой не найден',
     'otp_doesnt_match'          => 'Введенный код не совпадает',
-    'sms_verification_text'     => 'Ваш код верификации: '
+    'sms_verification_text'     => 'Ваш код верификации: ',
+    'sms_code_sent'             => 'Код верифицирования был отправлен!',
+    'too_many_attempts'         => 'Вы запросили много запросов',
+    'code_already_used'         => 'Этот код уже был использован!',
+    'otp_does_not_match'        => 'Не правильный код подтверждения!'
 
 ];

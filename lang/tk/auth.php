@@ -19,6 +19,10 @@ return [
 
     'email_or_phone_not_found' => 'Girizilen telefon belgili ýa-da elektron poçtaly ulanyjy tapylmady',
     'otp_doesnt_match'          => 'OTP koduňyz deň gelenok',
-    'sms_verification_text'     => 'Werifikasiýa kody: '
+    'sms_verification_text'     => 'Werifikasiýa kody: ',
+    'sms_code_sent'             => 'Kod iberildi!',
+    'too_many_attempts'         => 'Indiki kody almak üçin garaşmaly bolarsyňyz!',
+    'code_already_used'         => 'Bu kod eýýäm ullanyldy!',
+    'otp_does_not_match'        => 'Ýalňyş kod!'
 
 ];

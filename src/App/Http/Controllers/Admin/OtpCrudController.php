@@ -26,7 +26,7 @@ class OtpCrudController extends CrudController
      */
     public function setup()
     {
-        CRUD::setModel(\App\Models\Otp::class);
+        CRUD::setModel(\Domain\OTPs\Models\Otp::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/otp');
         CRUD::setEntityNameStrings('otp', 'otps');
     }

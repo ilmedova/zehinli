@@ -19,6 +19,10 @@ return [
 
     'email_or_phone_not_found'  => 'Phone or email provided was not found in the database',
     'otp_doesnt_match'          => 'OTP doesn\'t match',
-    'sms_verification_text'     => 'Your verification code is: '
+    'sms_verification_text'     => 'Your verification code is: ',
+    'sms_code_sent'             => 'Verification code sent!',
+    'too_many_attempts'         => 'Too many attempts',
+    'code_already_used'         => 'This verification code has already been used',
+    'otp_does_not_match'        => 'Wrong code!'
 
 ];

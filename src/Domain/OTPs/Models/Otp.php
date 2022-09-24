@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Models;
+namespace Domain\OTPs\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
 
-class Question extends Model
+class Otp extends Model
 {
     use CrudTrait;
 
@@ -15,11 +15,13 @@ class Question extends Model
     |--------------------------------------------------------------------------
     */
 
-    protected $table = 'questions';
+    protected $table = 'otps';
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
-    // protected $fillable = [];
+    protected $fillable = [
+        'otp', 'type'
+    ];
     // protected $hidden = [];
     // protected $dates = [];
 

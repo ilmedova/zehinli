@@ -16,6 +16,8 @@ return new class extends Migration
         Schema::create('leagues', function (Blueprint $table) {
             $table->id();
             $table->text('name')->nullable();
+            $table->integer('from')->nullable();
+            $table->integer('to')->nullable();
             $table->timestamps();
         });
     }

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('text')->nullable();
             $table->tinyInteger('index')->nullable();
             $table->enum('type', ['simple', 'imagable']);
+            $table->integer('xp')->nullable();
             $table->timestamps();
         });
     }

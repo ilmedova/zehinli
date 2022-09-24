@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
     {
         User::truncate();
 
-        $user = User::create([
+        User::create([
             'name'      => 'Mahri',
             'surname'   => 'Ilmedova',
             'email'     => 'ilmedovamahri@gmail.com',

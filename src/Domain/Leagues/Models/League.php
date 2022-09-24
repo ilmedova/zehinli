@@ -1,12 +1,14 @@
 <?php
 
-namespace App\Models;
+namespace Domain\Leagues\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
-class Quiz extends Model
+class League extends Model
 {
+    use HasTranslations;
     use CrudTrait;
 
     /*
@@ -15,13 +17,18 @@ class Quiz extends Model
     |--------------------------------------------------------------------------
     */
 
-    protected $table = 'quizzes';
+    protected $table = 'leagues';
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
-    // protected $fillable = [];
+    protected $fillable = [
+        'name', 'from', 'to'
+    ];
     // protected $hidden = [];
     // protected $dates = [];
+    protected $translatable = [
+        'name'
+    ];
 
     /*
     |--------------------------------------------------------------------------
