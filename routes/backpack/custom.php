@@ -23,4 +23,6 @@ Route::group([
     Route::crud('variant', 'VariantCrudController');
     Route::crud('prize', 'PrizeCrudController');
     Route::crud('rank', 'RankCrudController');
+    Route::get('charts/new-users', 'Charts\NewUsersChartController@response')->name('charts.new-users.index');
+    Route::get('charts/devices', 'Charts\DevicesChartController@response')->name('charts.devices.index');
 }); // this should be the absolute last line of this file

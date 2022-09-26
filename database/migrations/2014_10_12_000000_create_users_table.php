@@ -22,9 +22,10 @@ return new class extends Migration
             $table->string('email')->unique()->nullable();
             $table->string('phone')->unique()->nullable();
             $table->bigInteger('last_otp_id')->nullable();
-            $table->integer('rank_progress')->nullable();
+            $table->integer('rank_progress')->nullable()->default(0);
             $table->string('password')->nullable();
-            $table->integer('xp')->nullable();
+            $table->integer('xp')->nullable()->default(0);
+            $table->enum('device',['android', 'ios', 'web'])->default('android');
             $table->rememberToken();
             $table->timestamps();
         });

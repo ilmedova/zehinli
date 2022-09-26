@@ -11,11 +11,12 @@
     </ul>
 </li>
 
-<li class='nav-item'><a class='nav-link' href='{{ backpack_url('otp') }}'><i class='nav-icon la la-question'></i> Otps</a></li>
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('league') }}"><i class="nav-icon la la-question"></i> Leagues</a></li>
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz') }}"><i class="nav-icon la la-question"></i> Quizzes</a></li>
+<li class='nav-item'><a class='nav-link' href='{{ backpack_url('otp') }}'><i class='nav-icon la la-envelope'></i> Otps</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('league') }}"><i class="nav-icon la la-star-o"></i> Leagues</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz') }}"><i class="nav-icon la la-hourglass-2"></i> Quizzes</a></li>
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('question') }}"><i class="nav-icon la la-question"></i> Questions</a></li>
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('variant') }}"><i class="nav-icon la la-question"></i> Variants</a></li>
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('prize') }}"><i class="nav-icon la la-question"></i> Prizes</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('variant') }}"><i class="nav-icon la la-list"></i> Variants</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('prize') }}"><i class="nav-icon la la-gift"></i> Prizes</a></li>
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('rank') }}"><i class="nav-icon la la-question"></i> Ranks</a></li>
 <li class='nav-item'><a class='nav-link' href='{{ backpack_url('setting') }}'><i class='nav-icon la la-cog'></i> <span>Settings</span></a></li>
+<li class='nav-item'><a class='nav-link' href='{{ backpack_url('log') }}'><i class='nav-icon la la-terminal'></i> Logs</a></li>

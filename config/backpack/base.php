@@ -24,14 +24,14 @@ return [
     // ----
 
     // Project name. Shown in the window title.
-    'project_name' => 'Zehinli Portal',
+    'project_name' => 'Zehinli',
 
     // When clicking on the admin panel's top-left logo/name,
     // where should the user be redirected?
     // The string below will be passed through the url() helper.
     // - default: '' (project root)
     // - alternative: 'admin' (the admin's dashboard)
-    'home_link' => '',
+    'home_link' => '/admin',
 
     // Content of the HTML meta robots tag to prevent indexing and link following
     'meta_robots_content' => 'noindex, nofollow',
@@ -72,7 +72,7 @@ return [
     // ------
 
     // Menu logo. You can replace this with an <img> tag if you have a logo.
-    'project_logo'   => '<b>Zehinli</b> portal',
+    'project_logo'   => '<img style="width: 50px; opacity: 1!important; margin: 15px auto" src="/img/logo.png">',
 
     // Show / hide breadcrumbs on admin panel pages.
     'breadcrumbs' => true,
