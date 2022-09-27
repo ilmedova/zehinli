@@ -11,7 +11,7 @@ use Domain\Users\Models\User;
  * @package App\Http\Controllers\Admin\Charts
  * @property-read \Backpack\CRUD\app\Library\CrudPanel\CrudPanel $crud
  */
-class DevicesChartController extends ChartController
+class DevicesChartController extends \Backpack\CRUD\app\Http\Controllers\ChartController
 {
     public function setup()
     {
