@@ -28,6 +28,20 @@ class QuestionCrudController extends CrudController
         CRUD::setModel(\Domain\Questions\Models\Question::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/question');
         CRUD::setEntityNameStrings('question', 'questions');
+
+        $this->crud->addFilter([
+            'name'  => 'index',
+            'type'  => 'dropdown',
+            'label' => 'Index'
+        ], [
+            1   => 1,
+            2   => 2,
+            3   => 3,
+            4   => 4,
+            5   => 5
+        ], function ($value) { // if the filter is active
+            $this->crud->addClause('where', 'type', $value);
+        });
     }
 
     /**
