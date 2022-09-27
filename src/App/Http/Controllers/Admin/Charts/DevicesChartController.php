@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Charts;
 
 use Backpack\CRUD\app\Http\Controllers\ChartController;
 use ConsoleTVs\Charts\Classes\Chartjs\Chart;
+use Domain\Users\Models\User;
 
 /**
  * Class DevicesChartController
@@ -15,8 +16,11 @@ class DevicesChartController extends ChartController
     public function setup()
     {
         $this->chart = new Chart();
+        $android_users = User::where('device', 'android')->count();
+        $ios_users = User::where('device', 'ios')->count();
+        $web_users = User::where('device', 'web')->count();
 
-        $this->chart->dataset('Devices', 'pie', [10, 20, 3])
+        $this->chart->dataset('Devices', 'pie', [$android_users, $ios_users, $web_users])
                     ->backgroundColor([
                         'rgb(70, 127, 208)',
                         'rgb(66, 186, 150)',
@@ -28,6 +32,6 @@ class DevicesChartController extends ChartController
         $this->chart->displayLegend(true);
 
         // MANDATORY. Set the labels for the dataset points
-        $this->chart->labels(['iOS', 'Android', 'Web']);
+        $this->chart->labels(['Android users', 'iOS users', 'Web users']);
     }
 }

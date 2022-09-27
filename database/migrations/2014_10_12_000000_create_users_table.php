@@ -24,7 +24,8 @@ return new class extends Migration
             $table->bigInteger('last_otp_id')->nullable();
             $table->integer('rank_progress')->nullable()->default(0);
             $table->string('password')->nullable();
-            $table->integer('xp')->nullable()->default(0);
+            $table->integer('current_xp')->nullable()->default(0);
+            $table->integer('total_xp')->nullable()->default(0);
             $table->enum('device',['android', 'ios', 'web'])->default('android');
             $table->rememberToken();
             $table->timestamps();

@@ -49,7 +49,10 @@ class User extends Authenticatable
         'league_id',
         'rank_id',
         'last_otp_id',
-        'rank_progress'
+        'rank_progress',
+        'current_xp',
+        'total_xp',
+        'device'
     ];
 
     /**
