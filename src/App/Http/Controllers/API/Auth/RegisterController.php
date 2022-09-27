@@ -4,7 +4,7 @@ namespace App\Http\Controllers\API\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Auth\RegisterRequest;
-use App\Http\Resources\API\UserResource;
+use App\Http\Resources\API\Auth\UserResource;
 use Domain\Users\Models\User;
 
 class RegisterController extends Controller

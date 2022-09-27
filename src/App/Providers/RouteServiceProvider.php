@@ -42,7 +42,7 @@ class RouteServiceProvider extends ServiceProvider
             });
 
 
-            Route::middleware('api')
+            Route::middleware(['api','localization'])
                 ->prefix('api')
                 ->group(base_path('routes/api.php'));
 

@@ -2,8 +2,11 @@
 
 use App\Events\MyEvent;
 use App\Events\NewEvent;
+use App\Http\Controllers\Admin\LocalizationController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\ChatsController;
+use App\Mail\OTPMailer;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,6 +21,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('test', [TestController::class, 'test']);
+Route::get('set-lang', [LocalizationController::class, 'setLang']);
+Route::get('test-mail', function(){
+    Mail::to('ilmedovamahri@gmail.com')->queue(new OTPMailer('hello'));
+});
 
 
 Route::get('/', function(){

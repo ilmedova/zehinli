@@ -11,6 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Backpack\CRUD\app\Models\Traits\CrudTrait; // <------------------------------- this one
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Permission\Traits\HasRoles;// <---------------------- and this one
 
 
@@ -78,11 +79,21 @@ class User extends Authenticatable
         return $this->fillable;
     }
 
-    public function league(){
+    /**
+     * Get the league of user
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function league(): BelongsTo{
         return $this->belongsTo(League::class, 'league_id');
     }
 
-    public function rank(){
+    /**
+     * Get the current rank of user
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function rank(): BelongsTo{
         return $this->belongsTo(Rank::class, 'rank_id');
     }
 }

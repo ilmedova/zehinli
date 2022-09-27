@@ -4,7 +4,7 @@ namespace App\Http\Controllers\API\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Auth\OTPRequest;
-use App\Http\Resources\API\RequestOTPResource;
+use App\Http\Resources\API\Auth\RequestOTPResource;
 use App\Http\Resources\ErrorResource;
 use Illuminate\Support\Facades\RateLimiter;
 use Domain\Users\Models\User;

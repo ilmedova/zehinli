@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => config('settings.MAIL_MAILER'),
+    'default' => env('MAIL_MAILER'),
 
     /*
     |--------------------------------------------------------------------------
@@ -35,14 +35,14 @@ return [
 
     'mailers' => [
         'smtp' => [
-            'transport' => config('settings.MAIL_MAILER'),
-            'host' => config('settings.MAIL_HOST'),
-            'port' => config('settings.MAIL_PORT'),
-            'encryption' => config('settings.MAIL_ENCRYPTION'),
-            'username' => config('settings.MAIL_USERNAME'),
-            'password' => config('settings.MAIL_PASSWORD'),
+            'transport' => 'smtp',
+            'host' => env('MAIL_HOST', 'smtp.mailgun.org'),
+            'port' => env('MAIL_PORT', 587),
+            'encryption' => env('MAIL_ENCRYPTION', 'tls'),
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
-            'local_domain' => env('MAIL_EHLO_DOMAIN'),
+            'rate'=> 5,
         ],
 
         'ses' => [

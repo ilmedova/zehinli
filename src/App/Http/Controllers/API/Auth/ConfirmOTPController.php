@@ -4,7 +4,7 @@ namespace App\Http\Controllers\API\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Auth\OTPConfirmRequest;
-use App\Http\Resources\API\UserResource;
+use App\Http\Resources\API\Auth\UserResource;
 use App\Http\Resources\ErrorResource;
 use Domain\OTPs\Models\Otp;
 use Domain\Users\Models\User;

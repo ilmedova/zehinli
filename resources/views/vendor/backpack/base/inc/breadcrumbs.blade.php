@@ -28,9 +28,9 @@
                     </svg>
                   </button>
                   <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="">
-                    <a class="dropdown-item" href="#">RU</a>
-                    <a class="dropdown-item" href="#">EN</a>
-                    <a class="dropdown-item" href="#">TM</a>
+                    <a class="dropdown-item" href="/set-lang?lang=ru">RU</a>
+                    <a class="dropdown-item" href="/set-lang?lang=en">EN</a>
+                    <a class="dropdown-item" href="/set-lang?lang=tk">TM</a>
                   </div>
                 </div>
             </div>
