@@ -29,6 +29,8 @@ class QuestionCrudController extends CrudController
         CRUD::setRoute(config('backpack.base.route_prefix') . '/question');
         CRUD::setEntityNameStrings('question', 'questions');
 
+        $this->crud->addButtonFromModelFunction('top', 'import_button', 'import', 'beginning');
+
         $this->crud->addFilter([
             'name'  => 'index',
             'type'  => 'dropdown',
@@ -40,7 +42,7 @@ class QuestionCrudController extends CrudController
             4   => 4,
             5   => 5
         ], function ($value) { // if the filter is active
-            $this->crud->addClause('where', 'type', $value);
+            $this->crud->addClause('where', 'index', $value);
         });
     }
 
@@ -69,7 +71,11 @@ class QuestionCrudController extends CrudController
 
         CRUD::field('text');
         CRUD::field('index');
-        CRUD::field('type');
+        CRUD::addField([
+            'name'  => 'type',
+            'label' => 'Type',
+            'type'  => 'upload'
+        ]);
     }
 
     /**

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->tinyInteger('index')->nullable();
             $table->enum('type', ['simple', 'imagable']);
             $table->integer('xp')->nullable();
+            $table->foreignId('category_id')->references('id')->on('categories')->nullable();
             $table->timestamps();
         });
     }

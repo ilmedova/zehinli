@@ -23,3 +23,4 @@
 
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('author') }}"><i class="nav-icon la la-question"></i> Authors</a></li>
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('quote') }}"><i class="nav-icon la la-question"></i> Quotes</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('category') }}"><i class="nav-icon la la-question"></i> Categories</a></li>

@@ -27,4 +27,5 @@ Route::group([
     Route::get('charts/devices', 'Charts\DevicesChartController@response')->name('charts.devices.index');
     Route::crud('author', 'AuthorCrudController');
     Route::crud('quote', 'QuoteCrudController');
+    Route::crud('category', 'CategoryCrudController');
 }); // this should be the absolute last line of this file

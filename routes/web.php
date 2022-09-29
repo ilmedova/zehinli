@@ -2,6 +2,7 @@
 
 use App\Events\MyEvent;
 use App\Events\NewEvent;
+use App\Http\Controllers\Admin\Imports\ImportController;
 use App\Http\Controllers\Admin\LocalizationController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\ChatsController;
@@ -22,9 +23,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('test', [TestController::class, 'test']);
 Route::get('set-lang', [LocalizationController::class, 'setLang']);
-Route::get('test-mail', function(){
-    Mail::to('ilmedovamahri@gmail.com')->queue(new OTPMailer('hello'));
-});
+Route::get('import', [ImportController::class, 'import']);
+Route::post('import-from-excell', [ImportController::class, 'importdata']);
 
 
 Route::get('/', function(){
