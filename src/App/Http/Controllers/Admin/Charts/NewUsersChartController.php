@@ -23,7 +23,7 @@ class NewUsersChartController extends ChartController
         // ]);
         // MANDATORY. Set the labels for the dataset points
         $labels = [];
-        for ($days_backwards = 10; $days_backwards >= 0; $days_backwards--) {
+        for ($days_backwards = 30; $days_backwards >= 0; $days_backwards--) {
             if ($days_backwards == 1) {
             }
             $labels[] = $days_backwards.' days ago';
@@ -53,10 +53,10 @@ class NewUsersChartController extends ChartController
             //     ->color('rgba(205, 32, 31, 1)')
             //     ->backgroundColor('rgba(205, 32, 31, 0.4)');
 
-        for ($days_backwards = 10; $days_backwards >= 0; $days_backwards--) {
+        for ($days_backwards = 30; $days_backwards >= 0; $days_backwards--) {
             $users[] = User::whereDate('created_at', today()->subDays($days_backwards))->count();
         }
-        $this->chart->dataset('New registered users', 'line', $users)
+        $this->chart->dataset('New registered users', 'bar', $users)
                 ->color('rgb(0, 255, 0)')
                 ->backgroundColor('rgba(0, 255, 0, 0.4)');
     }
