@@ -10,7 +10,6 @@ use Domain\Users\Models\User;
 class RegisterController extends Controller
 {
 
-
     /**
      * @OA\Post(
      *     path="/api/auth/register",
@@ -73,7 +72,6 @@ class RegisterController extends Controller
      *     )
      * )
     */
-
 
     public function register(RegisterRequest $request){
         $user = new User();

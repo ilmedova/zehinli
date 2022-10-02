@@ -17,9 +17,3 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/quote/get-random', [RandomQuoteController::class, 'randomQuote']);
-
-
-
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});

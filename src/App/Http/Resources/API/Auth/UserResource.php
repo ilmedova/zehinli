@@ -15,14 +15,18 @@ class UserResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'        => $this->id,
-            'name'      => $this->name,
-            'surname'   => $this->surname,
-            'phone'     => $this->phone,
-            'email'     => $this->email ?? null,
-            'rank'      => $this->rank,
-            'league'    => $this->league,
-            'token'     => $this->token ?? null
+            'id'            => $this->id,
+            'name'          => $this->name,
+            'surname'       => $this->surname,
+            'phone'         => $this->phone,
+            'email'         => $this->email ?? null,
+            'rank'          => $this->rank,
+            'league'        => $this->league,
+            'token'         => $this->token ?? null,
+            'rank_progress' => $this->rank_progress,
+            'current_xp'    => $this->current_xp,
+            'total_xp'      => $this->total_xp,
+            'device'        => $this->device
         ];
     }
 

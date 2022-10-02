@@ -6,6 +6,55 @@
     },
     "paths": {
         "/api": {},
+        "/api/account": {
+            "get": {
+                "tags": [
+                    "User account"
+                ],
+                "summary": "Get the authorized user",
+                "operationId": "add7fb3a07f53d044a8c3961c0e2928b",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "en": {
+                                "summary": "English",
+                                "value": "en"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/auth/confirm-otp": {
             "post": {
                 "tags": [
@@ -264,55 +313,6 @@
                         }
                     }
                 }
-            }
-        },
-        "/api/user": {
-            "get": {
-                "tags": [
-                    "User"
-                ],
-                "summary": "Get the authorized user",
-                "operationId": "950784ea1734cb654c85e28bce1dc88e",
-                "parameters": [
-                    {
-                        "name": "X-Localization",
-                        "in": "header",
-                        "description": "Localization",
-                        "required": false,
-                        "schema": {
-                            "type": "string"
-                        },
-                        "examples": {
-                            "ru": {
-                                "summary": "Russian",
-                                "value": "ru"
-                            },
-                            "en": {
-                                "summary": "English",
-                                "value": "en"
-                            },
-                            "tk": {
-                                "summary": "Turkmen",
-                                "value": "tk"
-                            }
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
             }
         }
     },

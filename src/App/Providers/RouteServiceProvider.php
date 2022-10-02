@@ -39,6 +39,11 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/auth.php'));
 
+                Route::middleware(['api','localization', 'auth:sanctum'])
+                ->prefix('account')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/account.php'));
+
             });
 
 
