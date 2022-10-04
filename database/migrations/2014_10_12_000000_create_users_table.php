@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->foreignId('league_id')->nullable();
-            $table->foreignId('current_rank_id')->nullable();
+            $table->foreignId('rank_id')->nullable();
             $table->string('surname')->nullable();
             $table->string('email')->unique()->nullable();
             $table->string('phone')->unique()->nullable();

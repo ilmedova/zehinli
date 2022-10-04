@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Auth\RegisterRequest;
 use App\Http\Resources\API\Auth\UserResource;
+use Domain\Ranks\Models\Rank;
 use Domain\Users\Models\User;
 
 class RegisterController extends Controller
@@ -96,13 +97,16 @@ class RegisterController extends Controller
         $user = new User();
         $data = $request->only($user->getRequestable());
         $data['device'] = $request->header('X-device');
-        $data['rank_id'] = 1;
         $data['league_id'] = 1;
+        $data['rank_id'] = 1;
         $data['rank_progress'] = 0;
         $data['current_xp'] = 0;
         $data['total_xp'] = 0;
         $user->fill($data);
         $user->save();
+        $rank = Rank::orderBy('id', 'asc')->first();
+        //$user->rank()->associate($rank);
+        //return $user;
         return UserResource::make($user);
     }
 
