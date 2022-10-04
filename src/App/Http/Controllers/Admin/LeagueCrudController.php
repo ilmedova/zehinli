@@ -69,6 +69,31 @@ class LeagueCrudController extends CrudController
             'type'  => 'number',
             'label' => 'To'
         ]);
+        CRUD::addField([
+            'name'  => 'index_1',
+            'type'  => 'number',
+            'label' => 'Index 1'
+        ]);
+        CRUD::addField([
+            'name'  => 'index_2',
+            'type'  => 'number',
+            'label' => 'Index 2'
+        ]);
+        CRUD::addField([
+            'name'  => 'index_3',
+            'type'  => 'number',
+            'label' => 'Index 3'
+        ]);
+        CRUD::addField([
+            'name'  => 'index_4',
+            'type'  => 'number',
+            'label' => 'Index 4'
+        ]);
+        CRUD::addField([
+            'name'  => 'index_5',
+            'type'  => 'number',
+            'label' => 'Index 5'
+        ]);
     }
 
     /**

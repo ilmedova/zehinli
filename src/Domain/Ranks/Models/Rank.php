@@ -19,7 +19,9 @@ class Rank extends Model
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
-    // protected $fillable = [];
+    protected $fillable = [
+        'name', 'badge', 'threshold'
+    ];
     // protected $hidden = [];
     // protected $dates = [];
 

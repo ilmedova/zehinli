@@ -3,7 +3,9 @@
 namespace Domain\Prizes\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Domain\Quizes\Models\Quiz;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Prize extends Model
 {
@@ -19,9 +21,14 @@ class Prize extends Model
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
-    // protected $fillable = [];
+    protected $fillable = [
+        'quiz_id', 'title', 'image', 'amount'
+    ];
     // protected $hidden = [];
     // protected $dates = [];
+    protected $translatable = [
+        'title'
+    ];
 
     /*
     |--------------------------------------------------------------------------
@@ -34,6 +41,10 @@ class Prize extends Model
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    public function quiz(): BelongsTo
+    {
+        return $this->belongsTo(Quiz::class, 'quiz_id');
+    }
 
     /*
     |--------------------------------------------------------------------------

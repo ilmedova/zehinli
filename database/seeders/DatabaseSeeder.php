@@ -16,7 +16,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
-            SettingsSeeder::class
+            SettingsSeeder::class,
+            RankSeeder::class,
+            LeagueSeeder::class
         ]);
     }
 }

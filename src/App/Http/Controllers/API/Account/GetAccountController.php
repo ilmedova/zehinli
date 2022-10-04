@@ -27,6 +27,16 @@ class GetAccountController extends Controller
      *         @OA\Examples(example="en", value="en", summary="English"),
      *         @OA\Examples(example="tk", value="tk", summary="Turkmen"),
      *    ),
+     *    @OA\Parameter(
+     *         description="Device",
+     *         in="header",
+     *         name="X-device",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="android", value="android", summary="Android"),
+     *         @OA\Examples(example="ios", value="ios", summary="iOS"),
+     *         @OA\Examples(example="web", value="web", summary="Web"),
+     *    ),
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -38,6 +48,8 @@ class GetAccountController extends Controller
 
     public function account(Request $request){
         $user = $request->user();
+        $user->device = $request->header('X-device');
+        $user->save();
         return UserResource::make($user);
     }
 }

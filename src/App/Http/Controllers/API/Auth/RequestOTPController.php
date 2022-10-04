@@ -50,6 +50,16 @@ class RequestOTPController extends Controller
      *         @OA\Examples(example="ru", value="ru", summary="Russian"),
      *         @OA\Examples(example="tk", value="tk", summary="Turkmen"),
      *    ),
+     *  @OA\Parameter(
+     *         description="Device",
+     *         in="header",
+     *         name="X-device",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="android", value="android", summary="Android"),
+     *         @OA\Examples(example="ios", value="ios", summary="iOS"),
+     *         @OA\Examples(example="web", value="web", summary="Web"),
+     *    ),
      * )
     */
 
@@ -62,7 +72,6 @@ class RequestOTPController extends Controller
         if($user){
             $mailer = new Mailer;
             $response = $mailer->sendOtpMail($user);
-
             if($response){
                 return RequestOTPResource::make(['status'=>true,'message'=>'auth.sms_code_sent']);
             }
@@ -73,7 +82,6 @@ class RequestOTPController extends Controller
             if($user){
                 $sms_service = new SMS();
                 $response = $sms_service->sendOtpSMS($user);
-
                 if($response){
                     return RequestOTPResource::make(['status' => true, 'message' => 'auth.sms_code_sent']);
                 }

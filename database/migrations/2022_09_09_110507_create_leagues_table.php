@@ -18,6 +18,11 @@ return new class extends Migration
             $table->text('name')->nullable();
             $table->integer('from')->nullable();
             $table->integer('to')->nullable();
+            $table->integer('index_1')->nullable();
+            $table->integer('index_2')->nullable();
+            $table->integer('index_3')->nullable();
+            $table->integer('index_4')->nullable();
+            $table->integer('index_5')->nullable();
             $table->timestamps();
         });
     }

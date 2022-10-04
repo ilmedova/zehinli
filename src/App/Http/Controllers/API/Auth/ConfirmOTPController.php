@@ -70,6 +70,16 @@ class ConfirmOTPController extends Controller
      *         @OA\Examples(example="ru", value="ru", summary="Russian"),
      *         @OA\Examples(example="tk", value="tk", summary="Turkmen"),
      *    ),
+     *     @OA\Parameter(
+     *         description="Device",
+     *         in="header",
+     *         name="X-device",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="android", value="android", summary="Android"),
+     *         @OA\Examples(example="ios", value="ios", summary="iOS"),
+     *         @OA\Examples(example="web", value="web", summary="Web"),
+     *    ),
      * )
     */
 
@@ -83,6 +93,8 @@ class ConfirmOTPController extends Controller
                 }
                 $otp->status = true;
                 $user->tokens()->delete();
+                $user->device = $request->header('X-device');
+                $user->save();
                 $user->token = $user->createToken('auth_token')->plainTextToken;
                 return UserResource::make($user);
             }

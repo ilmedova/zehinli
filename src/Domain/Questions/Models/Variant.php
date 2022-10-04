@@ -19,7 +19,9 @@ class Variant extends Model
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
-    // protected $fillable = [];
+    protected $fillable = [
+        'question_id', 'text', 'type', 'is_correct'
+    ];
     // protected $hidden = [];
     // protected $dates = [];
 

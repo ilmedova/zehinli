@@ -4,6 +4,7 @@ namespace Domain\Questions\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
@@ -19,8 +20,13 @@ class Category extends Model
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
-    // protected $fillable = [];
+    protected $fillable = [
+        'name'
+    ];
     // protected $hidden = [];
+    protected $translatable = [
+        'name'
+    ];
     // protected $dates = [];
 
     /*
@@ -34,6 +40,10 @@ class Category extends Model
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class);
+    }
 
     /*
     |--------------------------------------------------------------------------
