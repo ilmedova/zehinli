@@ -18,7 +18,8 @@ class RankSeeder extends Seeder
         Rank::create([
             'name'      => 'starter',
             'badge'     => '/img/starter.png',
-            'threshold' => 1000
+            'threshold' => 1000,
+            'default'   => 1
         ]);
     }
 }

@@ -42,8 +42,7 @@ class RankCrudController extends CrudController
         CRUD::column('name');
         CRUD::column('badge');
         CRUD::column('threshold');
-        CRUD::column('created_at');
-        CRUD::column('updated_at');
+        CRUD::column('default');
 
         /**
          * Columns can be defined using the fluent syntax or array syntax:
@@ -65,6 +64,7 @@ class RankCrudController extends CrudController
         CRUD::field('name');
         CRUD::field('badge');
         CRUD::field('threshold');
+        CRUD::field('default');
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:

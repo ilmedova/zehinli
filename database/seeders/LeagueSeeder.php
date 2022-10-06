@@ -24,6 +24,7 @@ class LeagueSeeder extends Seeder
             'index_3'   => 2,
             'index_4'   => 2,
             'index_5'   => 2,
+            'default'   => 1
         ]);
     }
 }

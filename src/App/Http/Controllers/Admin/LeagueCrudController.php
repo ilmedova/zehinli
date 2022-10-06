@@ -41,6 +41,14 @@ class LeagueCrudController extends CrudController
     {
 
         CRUD::column('name');
+        CRUD::column('from');
+        CRUD::column('to');
+        CRUD::column('index_1');
+        CRUD::column('index_2');
+        CRUD::column('index_3');
+        CRUD::column('index_4');
+        CRUD::column('index_5');
+        CRUD::column('default');
 
     }
 
@@ -54,46 +62,15 @@ class LeagueCrudController extends CrudController
     {
         CRUD::setValidation(LeagueRequest::class);
 
-        CRUD::addField([
-            'name'  => 'name',
-            'type'  => 'text',
-            'label' => 'Name'
-        ]);
-        CRUD::addField([
-            'name'  => 'from',
-            'type'  => 'number',
-            'label' => 'From'
-        ]);
-        CRUD::addField([
-            'name'  => 'to',
-            'type'  => 'number',
-            'label' => 'To'
-        ]);
-        CRUD::addField([
-            'name'  => 'index_1',
-            'type'  => 'number',
-            'label' => 'Index 1'
-        ]);
-        CRUD::addField([
-            'name'  => 'index_2',
-            'type'  => 'number',
-            'label' => 'Index 2'
-        ]);
-        CRUD::addField([
-            'name'  => 'index_3',
-            'type'  => 'number',
-            'label' => 'Index 3'
-        ]);
-        CRUD::addField([
-            'name'  => 'index_4',
-            'type'  => 'number',
-            'label' => 'Index 4'
-        ]);
-        CRUD::addField([
-            'name'  => 'index_5',
-            'type'  => 'number',
-            'label' => 'Index 5'
-        ]);
+        CRUD::field('name');
+        CRUD::field('from');
+        CRUD::field('to');
+        CRUD::field('index_1');
+        CRUD::field('index_2');
+        CRUD::field('index_3');
+        CRUD::field('index_4');
+        CRUD::field('index_5');
+        CRUD::field('default');
     }
 
     /**

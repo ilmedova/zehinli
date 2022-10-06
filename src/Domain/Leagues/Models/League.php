@@ -22,7 +22,7 @@ class League extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'name', 'from', 'to', 'index_1', 'index_2', 'index_3', 'index_4', 'index_5'
+        'name', 'from', 'to', 'index_1', 'index_2', 'index_3', 'index_4', 'index_5', 'default'
     ];
     // protected $hidden = [];
     // protected $dates = [];

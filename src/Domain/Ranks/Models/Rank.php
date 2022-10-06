@@ -20,7 +20,7 @@ class Rank extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'name', 'badge', 'threshold'
+        'name', 'badge', 'threshold', 'default'
     ];
     // protected $hidden = [];
     // protected $dates = [];

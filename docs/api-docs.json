@@ -9,7 +9,7 @@
         "/api/account": {
             "get": {
                 "tags": [
-                    "User account"
+                    "Account"
                 ],
                 "summary": "Get the authorized user",
                 "operationId": "add7fb3a07f53d044a8c3961c0e2928b",
@@ -26,10 +26,6 @@
                             "ru": {
                                 "summary": "Russian",
                                 "value": "ru"
-                            },
-                            "en": {
-                                "summary": "English",
-                                "value": "en"
                             },
                             "tk": {
                                 "summary": "Turkmen",
@@ -67,6 +63,108 @@
                         "content": {
                             "application/json": {
                                 "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/account/update": {
+            "patch": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Update the authorized user",
+                "operationId": "0730bbf27166cbb4c9f52c7acdc6d371",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "surname": {
+                                        "type": "string"
+                                    },
+                                    "phone": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "name": "Mahri",
+                                    "surname": "Ilmedova",
+                                    "email": "ilmedovamahri@gmail.com"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "data": []
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -252,45 +350,14 @@
                         "description": "OK",
                         "content": {
                             "application/json": {
-                                "schema": {
-                                    "oneOf": [
-                                        {
-                                            "schema": "Result",
-                                            "title": "Sample result",
-                                            "properties": {
-                                                "id": {
-                                                    "type": "integer"
-                                                },
-                                                "name": {
-                                                    "type": "string"
-                                                },
-                                                "surname": {
-                                                    "type": "string"
-                                                },
-                                                "phone": {
-                                                    "type": "string"
-                                                },
-                                                "email": {
-                                                    "type": "string"
-                                                }
-                                            },
-                                            "type": "object"
-                                        },
-                                        {
-                                            "type": "boolean"
-                                        }
-                                    ]
-                                },
+                                "schema": {},
                                 "examples": {
-                                    "result": {
+                                    "Result": {
                                         "summary": "An result object.",
                                         "value": {
-                                            "success": true
+                                            "success": true,
+                                            "data": []
                                         }
-                                    },
-                                    "bool": {
-                                        "summary": "A boolean value.",
-                                        "value": false
                                     }
                                 }
                             }

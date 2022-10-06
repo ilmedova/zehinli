@@ -13,7 +13,7 @@ class GetAccountController extends Controller
      * @OA\Get(
      *     path="/api/account",
      *     summary="Get the authorized user",
-     *     tags = {"User account"},
+     *     tags = {"Account"},
      *      security={
      *          {"bearerAuth": {}}
      *      },
@@ -24,7 +24,6 @@ class GetAccountController extends Controller
      *         required=false,
      *         @OA\Schema(type="string"),
      *         @OA\Examples(example="ru", value="ru", summary="Russian"),
-     *         @OA\Examples(example="en", value="en", summary="English"),
      *         @OA\Examples(example="tk", value="tk", summary="Turkmen"),
      *    ),
      *    @OA\Parameter(
@@ -48,8 +47,6 @@ class GetAccountController extends Controller
 
     public function account(Request $request){
         $user = $request->user();
-        $user->device = $request->header('X-device');
-        $user->save();
         return UserResource::make($user);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Auth\RegisterRequest;
 use App\Http\Resources\API\Auth\UserResource;
+use Domain\Leagues\Models\League;
 use Domain\Ranks\Models\Rank;
 use Domain\Users\Models\User;
 
@@ -59,7 +60,8 @@ class RegisterController extends Controller
      *         response=200,
      *         description="OK",
      *         @OA\JsonContent(
-     *             oneOf={
+     *             @OA\MediaType(
+     *             mediaType="application/json",
      *                 @OA\Schema(
      *                      schema="Result",
      *                      title="Sample result",
@@ -79,15 +81,9 @@ class RegisterController extends Controller
      * 		                    property="phone",
      * 		                    type="string"
      * 	                    ),
-     *                      @OA\Property(
-     * 		                    property="email",
-     * 		                    type="string"
-     * 	                    )
      *                 ),
-     *                 @OA\Schema(type="boolean")
-     *             },
-     *             @OA\Examples(example="result", value={"success": true}, summary="An result object."),
-     *             @OA\Examples(example="bool", value=false, summary="A boolean value."),
+     *             ),
+     *             @OA\Examples(example="Result", value={"success": true, "data": {}}, summary="An result object."),
      *         )
      *     )
      * )
@@ -95,18 +91,27 @@ class RegisterController extends Controller
 
     public function register(RegisterRequest $request){
         $user = new User();
-        $data = $request->only($user->getRequestable());
+        $data = $request->only($user->getRegisterableFields());
+
+        //set device for first time, others will be set by middleware DeviceUpdate.php
         $data['device'] = $request->header('X-device');
-        $data['league_id'] = 1;
-        $data['rank_id'] = 1;
+
+        //get default league set by admin
+        $league = League::where('default', 1)->first();
+        $data['league_id'] = $league->id;
+
+        //get default rank set by admin
+        $rank = Rank::where('default', 1)->first();
+        $data['rank_id'] = $rank->id;
+
+        //set default progress for new user
         $data['rank_progress'] = 0;
         $data['current_xp'] = 0;
         $data['total_xp'] = 0;
+
         $user->fill($data);
         $user->save();
-        $rank = Rank::orderBy('id', 'asc')->first();
-        //$user->rank()->associate($rank);
-        //return $user;
+
         return UserResource::make($user);
     }
 

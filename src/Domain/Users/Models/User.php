@@ -59,10 +59,15 @@ class User extends Authenticatable
         'device'
     ];
 
-    protected $requestFields = [
+    protected $registerableFields = [
         'name',
         'surname',
         'phone',
+    ];
+
+    protected $updatableFields = [
+        'name',
+        'surname',
     ];
 
     /**
@@ -84,8 +89,12 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function getRequestable(){
+    public function getRegisterableFields(){
         return $this->requestFields;
+    }
+
+    public function getUpdatableFields(){
+        return $this->updatableFields;
     }
 
     /**

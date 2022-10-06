@@ -23,5 +23,13 @@ class UserSeeder extends Seeder
             'phone'     => '2553499',
             'password'  => Hash::make('Mahri001!')
         ]);
+
+        User::create([
+            'name'      => 'Kerim',
+            'surname'   => 'Amansaryyev',
+            'email'     => 'keamansaryyev@gmail.com',
+            'phone'     => '5561.83',
+            'password'  => Hash::make('kerimaaaaaa')
+        ]);
     }
 }

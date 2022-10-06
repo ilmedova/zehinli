@@ -23,6 +23,7 @@ return new class extends Migration
             $table->integer('index_3')->nullable();
             $table->integer('index_4')->nullable();
             $table->integer('index_5')->nullable();
+            $table->boolean('default')->nullable()->default(0);
             $table->timestamps();
         });
     }

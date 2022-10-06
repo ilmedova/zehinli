@@ -17,7 +17,7 @@ class Localization
     public function handle(Request $request, Closure $next)
     {
         // Check header request and determine localizaton
-        $locale = ($request->hasHeader('X-localization')) ? $request->header('X-localization') : 'en';
+        $locale = ($request->hasHeader('X-localization')) ? $request->header('X-localization') : 'tk';
         // set laravel localization
         app()->setLocale($locale);
 

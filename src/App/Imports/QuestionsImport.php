@@ -6,11 +6,8 @@ use Domain;
 use Domain\Questions\Models\Category;
 use Domain\Questions\Models\Question;
 use Domain\Questions\Models\Variant;
-use Illuminate\Support\Facades\Hash;
-use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Row;
 use Maatwebsite\Excel\Concerns\OnEachRow;
-use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 
 class QuestionsImport implements OnEachRow
 {
@@ -21,7 +18,6 @@ class QuestionsImport implements OnEachRow
      */
     public function onRow(Row $row)
     {
-        $drawing = new Drawing();
         $category = Category::where('name', (string)$row[2])->first();
         if($category == null){
             $category = Category::create([

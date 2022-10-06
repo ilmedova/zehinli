@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('name')->nullable();
             $table->string('badge')->nullable();
             $table->integer('threshold')->nullable();
+            $table->boolean('default')->nullable()->default(0);
             $table->timestamps();
         });
     }

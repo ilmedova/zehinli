@@ -18,7 +18,8 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             SettingsSeeder::class,
             RankSeeder::class,
-            LeagueSeeder::class
+            LeagueSeeder::class,
+            QuoteSeeder::class
         ]);
     }
 }
