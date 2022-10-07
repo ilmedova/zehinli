@@ -30,4 +30,11 @@ class HomeResource extends JsonResource
             'prizes'        => PrizeResource::collection($this['prizes']),
         ];
     }
+
+    public function with($request)
+    {
+        return [
+            'success' => true,
+        ];
+    }
 }

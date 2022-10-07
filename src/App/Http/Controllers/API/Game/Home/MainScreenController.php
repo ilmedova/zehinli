@@ -13,9 +13,12 @@ class MainScreenController extends Controller
 {
     /**
      * @OA\Get(
-     *     path="/api/api/game/index",
+     *     path="/api/game/index",
      *     summary="Get homepage data",
      *     tags={"Homepage"},
+     *      security={
+     *          {"bearerAuth": {}}
+     *      },
      *     @OA\Response(
      *         response=200,
      *         description="OK",
