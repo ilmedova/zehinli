@@ -130,7 +130,7 @@ class User extends Authenticatable
     {
         parent::boot();
         static::deleting(function($obj) {
-            \Storage::disk('public')->delete($obj->avatar);
+            !is_null($obj->avatar) && \Storage::disk('public')->delete($obj->avatar);
         });
     }
 }
