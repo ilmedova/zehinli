@@ -11,6 +11,38 @@ use Illuminate\Http\Request;
 
 class MainScreenController extends Controller
 {
+    /**
+     * @OA\Get(
+     *     path="/api/api/game/index",
+     *     summary="Get homepage data",
+     *     tags={"Homepage"},
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *         )
+     *     ),
+     *      @OA\Parameter(
+     *         description="Localization",
+     *         in="header",
+     *         name="X-Localization",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="ru", value="ru", summary="Russian"),
+     *         @OA\Examples(example="tk", value="tk", summary="Turkmen"),
+     *    ),
+     *    @OA\Parameter(
+     *         description="Device",
+     *         in="header",
+     *         name="X-device",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="android", value="android", summary="Android"),
+     *         @OA\Examples(example="ios", value="ios", summary="iOS"),
+     *         @OA\Examples(example="web", value="web", summary="Web"),
+     *    ),
+     * )
+    */
     public function index(){
         $quizzes     = Quiz::where('status', 1)->where('main_screen', 1)->take(5)->get();
         $challenges = Challenge::where('status', 1)->where('main_screen', 1)->take(5)->get();

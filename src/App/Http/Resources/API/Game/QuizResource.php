@@ -14,6 +14,14 @@ class QuizResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'title' => $this->title,
+            'description' => $this->description,
+            'type' => $this->type,
+            'from' => $this->from,
+            'to' => $this->to,
+            'image' => $this->image,
+            'limit_per_day' => $this->limit_per_day
+        ];
     }
 }

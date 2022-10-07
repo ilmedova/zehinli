@@ -25,9 +25,9 @@ class HomeResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'quizzes'       => $this['quizzes'],
-            'challenges'    => $this['challenges'],
-            'prizes'        => $this['prizes'],
+            'quizzes'       => QuizResource::collection($this['quizzes']),
+            'challenges'    => ChallengeResource::collection($this['challenges']),
+            'prizes'        => PrizeResource::collection($this['prizes']),
         ];
     }
 }

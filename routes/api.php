@@ -1,8 +1,6 @@
 <?php
 
-use App\Http\Controllers\API\Game\Home\MainScreenController;
 use App\Http\Controllers\API\Onboarding\Quotes\RandomQuoteController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,4 +16,3 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/quote/get-random', [RandomQuoteController::class, 'randomQuote']);
-Route::get('/game/index', [MainScreenController::class, 'index']);

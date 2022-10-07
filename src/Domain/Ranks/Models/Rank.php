@@ -3,11 +3,13 @@
 namespace Domain\Ranks\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 class Rank extends Model
 {
     use CrudTrait;
+    use HasTranslations;
 
     /*
     |--------------------------------------------------------------------------
@@ -24,6 +26,9 @@ class Rank extends Model
     ];
     // protected $hidden = [];
     // protected $dates = [];
+    protected $translatable = [
+        'name'
+    ];
 
     /*
     |--------------------------------------------------------------------------
