@@ -184,6 +184,7 @@ return [
         Illuminate\View\ViewServiceProvider::class,
         L5Swagger\L5SwaggerServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
+        Assada\Achievements\AchievementsServiceProvider::class,
 
         /*
          * Package Service Providers...

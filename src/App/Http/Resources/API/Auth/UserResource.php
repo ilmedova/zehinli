@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources\API\Auth;
 
+use App\Http\Resources\API\Game\LeagueResource;
+use App\Http\Resources\API\Game\RankResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class UserResource extends JsonResource
@@ -20,8 +22,9 @@ class UserResource extends JsonResource
             'surname'       => $this->surname,
             'phone'         => $this->phone,
             'email'         => $this->email ?? null,
-            'rank'          => $this->rank,
-            'league'        => $this->league,
+            'avatar'        => $this->avatar,
+            'rank'          => RankResource::make($this->rank),
+            'league'        => LeagueResource::make($this->league),
             'token'         => $this->token ?? null,
             'rank_progress' => $this->rank_progress,
             'current_xp'    => $this->current_xp,

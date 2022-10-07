@@ -22,6 +22,7 @@ return new class extends Migration
             $table->dateTime('to')->nullable();
             $table->string('image')->nullable();
             $table->boolean('status')->nullable()->default(0);
+            $table->boolean('main_screen')->nullable()->default(0);
             $table->timestamps();
         });
     }

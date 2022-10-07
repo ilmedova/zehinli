@@ -19,12 +19,12 @@ return new class extends Migration
             $table->foreignId('league_id')->nullable();
             $table->foreignId('rank_id')->nullable();
             $table->string('surname')->nullable();
+            $table->string('avatar')->nullable();
             $table->string('email')->unique()->nullable();
             $table->string('phone')->unique()->nullable();
             $table->bigInteger('last_otp_id')->nullable();
             $table->integer('rank_progress')->nullable()->default(0);
             $table->string('password')->nullable();
-            $table->integer('current_xp')->nullable()->default(0);
             $table->integer('total_xp')->nullable()->default(0);
             $table->enum('device',['android', 'ios', 'web'])->default('android');
             $table->rememberToken();

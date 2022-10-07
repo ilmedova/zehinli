@@ -74,6 +74,151 @@
                 ]
             }
         },
+        "/api/account/achievements": {
+            "get": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Get achievements of the authorized user",
+                "operationId": "dae43dd6280d0ec1d9f3b47d325a850f",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/account/achievements-create": {
+            "post": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Creates new achievement with provided data",
+                "operationId": "bcf3f2ed9b22170122b1b22d106e52d6",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "data": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/account/update": {
             "patch": {
                 "tags": [
@@ -135,16 +280,12 @@
                                     },
                                     "surname": {
                                         "type": "string"
-                                    },
-                                    "phone": {
-                                        "type": "string"
                                     }
                                 },
                                 "type": "object",
                                 "example": {
                                     "name": "Mahri",
-                                    "surname": "Ilmedova",
-                                    "email": "ilmedovamahri@gmail.com"
+                                    "surname": "Ilmedova"
                                 }
                             }
                         }
@@ -166,6 +307,71 @@
                                     }
                                 }
                             }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/account/upload-avatar": {
+            "post": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Save avatar",
+                "description": "Save avatar",
+                "operationId": "storeFile",
+                "parameters": [
+                    {
+                        "name": "accept",
+                        "in": "header",
+                        "description": "test",
+                        "schema": {
+                            "type": "string",
+                            "default": "multipart/form-data"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "avatar[]": {
+                                        "description": "file to upload",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "successful operation",
+                        "content": {
+                            "multipart/form-data": {}
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Credentials",
+                        "content": {
+                            "multipart/form-data": {}
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized User",
+                        "content": {
+                            "multipart/form-data": {}
                         }
                     }
                 },

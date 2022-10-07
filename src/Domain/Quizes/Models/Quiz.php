@@ -20,7 +20,7 @@ class Quiz extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'title', 'description', 'type', 'from', 'to', 'image', 'status'
+        'title', 'description', 'type', 'from', 'to', 'image', 'status', 'main_screen'
     ];
     // protected $hidden = [];
     // protected $dates = [];

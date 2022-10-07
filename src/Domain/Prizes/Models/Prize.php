@@ -22,7 +22,7 @@ class Prize extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'quiz_id', 'title', 'image', 'amount'
+        'quiz_id', 'title', 'image', 'amount', 'type', 'main_screen'
     ];
     // protected $hidden = [];
     // protected $dates = [];

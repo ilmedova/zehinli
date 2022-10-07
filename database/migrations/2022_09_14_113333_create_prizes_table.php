@@ -19,6 +19,8 @@ return new class extends Migration
             $table->text('title')->nullable();
             $table->string('image')->nullable();
             $table->integer('amount')->nullable();
+            $table->text('type')->nullable();
+            $table->boolean('main_screen')->nullable();
             $table->timestamps();
         });
     }

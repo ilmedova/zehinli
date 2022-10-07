@@ -2,17 +2,16 @@
 
 namespace Domain\Users\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-
+use Assada\Achievements\Achiever;
 use Domain\Leagues\Models\League;
 use Domain\Ranks\Models\Rank;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Backpack\CRUD\app\Models\Traits\CrudTrait; // <------------------------------- this one
+use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Spatie\Permission\Traits\HasRoles;// <---------------------- and this one
+use Spatie\Permission\Traits\HasRoles;
 
 
 /**
@@ -36,8 +35,9 @@ use Spatie\Permission\Traits\HasRoles;// <---------------------- and this one
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
-    use CrudTrait; // <----- this
-    use HasRoles; // <------ and this
+    use CrudTrait;
+    use HasRoles;
+    use Achiever;
 
     /**
      * The attributes that are mass assignable.
@@ -54,9 +54,9 @@ class User extends Authenticatable
         'rank_id',
         'last_otp_id',
         'rank_progress',
-        'current_xp',
         'total_xp',
-        'device'
+        'device',
+        'avatar'
     ];
 
     protected $registerableFields = [
@@ -113,5 +113,24 @@ class User extends Authenticatable
      */
     public function rank(): BelongsTo{
         return $this->belongsTo(Rank::class, 'rank_id');
+    }
+
+    public function setAvatarAttribute($value)
+    {
+        $attribute_name = "avatar";
+        $disk = "public";
+        $destination_path = "/uploads/users";
+
+        $this->uploadFileToDisk($value, $attribute_name, $disk, $destination_path);
+
+    // return $this->attributes[{$attribute_name}]; // uncomment if this is a translatable field
+    }
+
+    public static function boot()
+    {
+        parent::boot();
+        static::deleting(function($obj) {
+            \Storage::disk('public')->delete($obj->avatar);
+        });
     }
 }
