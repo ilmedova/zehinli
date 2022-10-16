@@ -55,6 +55,13 @@ class QuizCrudController extends CrudController
         CRUD::setValidation(QuizRequest::class);
 
         CRUD::addField([
+            'name'  => 'image',
+            'label' => 'Image',
+            'type'  => 'upload',
+            'upload' => true,
+            'disk'  => 'uploads'
+        ]);
+        CRUD::addField([
             'name' => 'title',
             'type' => 'text',
             'label' => 'Title'
