@@ -89,6 +89,11 @@ class QuizCrudController extends CrudController
             'type'  => 'checkbox',
             'label' => 'Status'
         ]);
+        CRUD::addField([
+            'name'  => 'main_screen',
+            'type'  => 'checkbox',
+            'label' => 'Main screen'
+        ]);
     }
 
     /**

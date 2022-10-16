@@ -15,10 +15,11 @@ class ChallengeResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'title' => $this->title,
-            'text' => $this->text,
-            'icon' => $this->icon,
-            'points' => $this->points,
+            'id'        => $this->id,
+            'title'     => $this->title,
+            'text'      => $this->text,
+            'icon'      => $this->icon,
+            'points'    => $this->points,
         ];
     }
 }
