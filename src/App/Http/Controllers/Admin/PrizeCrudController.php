@@ -41,10 +41,12 @@ class PrizeCrudController extends CrudController
     {
         CRUD::column('quiz_id');
         CRUD::column('title');
-        CRUD::column('image');
+        CRUD::addColumn([
+            'name'  => 'image',
+            'label' => 'Image',
+            'type'  => 'image',
+        ]);
         CRUD::column('amount');
-        CRUD::column('created_at');
-        CRUD::column('updated_at');
 
         /**
          * Columns can be defined using the fluent syntax or array syntax:
@@ -65,7 +67,13 @@ class PrizeCrudController extends CrudController
 
         CRUD::field('quiz_id');
         CRUD::field('title');
-        CRUD::field('image');
+        CRUD::addField([
+            'name'  => 'image',
+            'label' => 'Image',
+            'type'  => 'upload',
+            'upload' => true,
+            'disk'  => 'uploads'
+        ]);
         CRUD::field('amount');
 
         /**
