@@ -75,6 +75,7 @@ class PrizeCrudController extends CrudController
             'disk'  => 'uploads'
         ]);
         CRUD::field('amount');
+        CRUD::field('main_screen');
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:
