@@ -15,10 +15,11 @@ class PrizeResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'title' => $this->title,
-            'image' => $this->image,
-            'amount' => $this->amount,
-            'type' => $this->type,
+            'id'        => $this->id,
+            'title'     => $this->title,
+            'image'     => $this->image,
+            'amount'    => $this->amount,
+            'type'      => $this->type,
         ];
     }
 }

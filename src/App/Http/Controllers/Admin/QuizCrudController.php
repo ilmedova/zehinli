@@ -42,6 +42,11 @@ class QuizCrudController extends CrudController
 
         CRUD::column('title');
         CRUD::column('description');
+        CRUD::addColumn([
+            'name'  => 'image',
+            'label' => 'Image',
+            'type'  => 'image',
+        ]);
     }
 
     /**
