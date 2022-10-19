@@ -4,7 +4,10 @@ namespace Domain\Quizes\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
+use Domain\Prizes\Models\Prize;
+use Domain\Questions\Models\Question;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Quiz extends Model
 {
@@ -23,6 +26,7 @@ class Quiz extends Model
     protected $guarded = ['id'];
     protected $fillable = [
         'title',
+        'day',
         'description',
         'type',
         'from',
@@ -49,6 +53,9 @@ class Quiz extends Model
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    public function prizes():HasMany{
+        return $this->hasMany(Prize::class);
+    }
 
     /*
     |--------------------------------------------------------------------------

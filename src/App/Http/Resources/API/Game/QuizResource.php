@@ -16,13 +16,13 @@ class QuizResource extends JsonResource
     {
         return [
             'id'            => $this->id,
+            'day'           => $this->day,
             'title'         => $this->title,
             'description'   => $this->description,
-            'type'          => $this->type,
+            'is_active'     => $this->status,
             'from'          => $this->from,
             'to'            => $this->to,
-            'image'         => $this->image,
-            'limit_per_day' => $this->limit_per_day
+            'image'         => $this->image
         ];
     }
 }

@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('quizes', function (Blueprint $table) {
             $table->id();
             $table->text('title')->nullable();
+            $table->integer('day')->nullable()->default(0);
             $table->text('description')->nullable();
             $table->text('type')->nullable();
             $table->dateTime('from')->nullable();
