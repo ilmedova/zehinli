@@ -3,12 +3,14 @@
 namespace Domain\Prizes\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Domain\Quizes\Models\Quiz;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Prize extends Model
 {
+    use HasTranslations;
     use CrudTrait;
 
     /*
@@ -27,7 +29,7 @@ class Prize extends Model
     // protected $hidden = [];
     // protected $dates = [];
     protected $translatable = [
-        'title'
+        'title', 'type'
     ];
 
     /*
