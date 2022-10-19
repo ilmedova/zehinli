@@ -75,6 +75,7 @@ class PrizeCrudController extends CrudController
             'disk'  => 'uploads'
         ]);
         CRUD::field('amount');
+        CRUD::field('type');
         CRUD::field('main_screen');
 
         /**
