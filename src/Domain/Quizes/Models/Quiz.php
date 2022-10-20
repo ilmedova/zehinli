@@ -4,10 +4,12 @@ namespace Domain\Quizes\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
+use Carbon\Carbon;
 use Domain\Prizes\Models\Prize;
-use Domain\Questions\Models\Question;
+use Domain\Users\Models\UserQuiz;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Quiz extends Model
 {
@@ -57,11 +59,47 @@ class Quiz extends Model
         return $this->hasMany(Prize::class);
     }
 
+    /**
+     * Get all of the comments for the Quiz
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function user_quizzes(): HasMany
+    {
+        return $this->hasMany(UserQuiz::class, 'quiz_id', 'id');
+    }
+
     /*
     |--------------------------------------------------------------------------
     | SCOPES
     |--------------------------------------------------------------------------
     */
+    public function scopeIsActive($query)
+    {
+        return $query->where('status', 1);
+    }
+
+    public function scopeMainscreen($query)
+    {
+        return $query->where('main_screen', 1);
+    }
+
+    public function scopeThisWeek($query)
+    {
+        return $query->whereBetween('from', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
+    }
+
+    public function scopeUserHasNotParticipated($query){
+        $user = request()->user();
+        $user_quizzes = $user->user_quizzes()->get('quiz_id')->toArray();
+        return $query->whereNotIn('id', $user_quizzes);
+    }
+
+    public function scopeUserHasParticipated($query){
+        $user = request()->user();
+        $user_quizzes = $user->user_quizzes()->get('quiz_id')->toArray();
+        return $query->whereIn('id', $user_quizzes);
+    }
 
     /*
     |--------------------------------------------------------------------------

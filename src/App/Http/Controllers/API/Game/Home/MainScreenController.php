@@ -15,7 +15,7 @@ class MainScreenController extends Controller
      * @OA\Get(
      *     path="/api/game/index",
      *     summary="Get homepage data",
-     *     tags={"Homepage"},
+     *     tags={"HomePage - Game"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

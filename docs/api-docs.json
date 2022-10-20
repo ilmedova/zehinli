@@ -664,10 +664,78 @@
         "/api/game/index": {
             "get": {
                 "tags": [
-                    "Homepage"
+                    "HomePage - Game"
                 ],
                 "summary": "Get homepage data",
                 "operationId": "3afd53fab0238e1981e957ed258feb94",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/game/quiz-list": {
+            "get": {
+                "tags": [
+                    "HomePage - Game"
+                ],
+                "summary": "Get quiz list available this week with user stats if participated",
+                "operationId": "8edecfdb30ace8148eab00c7d4307784",
                 "parameters": [
                     {
                         "name": "X-Localization",

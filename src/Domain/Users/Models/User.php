@@ -11,6 +11,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Permission\Traits\HasRoles;
 
 
@@ -97,6 +98,7 @@ class User extends Authenticatable
         return $this->updatableFields;
     }
 
+
     /**
      * Get the league of user
      *
@@ -106,6 +108,8 @@ class User extends Authenticatable
         return $this->belongsTo(League::class, 'league_id');
     }
 
+
+
     /**
      * Get the current rank of user
      *
@@ -114,6 +118,20 @@ class User extends Authenticatable
     public function rank(): BelongsTo{
         return $this->belongsTo(Rank::class, 'rank_id');
     }
+
+
+
+    /**
+     * The roles that belong to the User
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function user_quizzes(): HasMany
+    {
+        return $this->hasMany(UserQuiz::class, 'user_id', 'id');
+    }
+
+
 
     public function setAvatarAttribute($value)
     {
