@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\Game\Quizes;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\Game\QuizResource;
 use App\Http\Resources\API\Game\QuizWithStatResource;
+use App\Http\Resources\ErrorResource;
 use Domain\Quizes\Models\Quiz;
 use Domain\Users\Models\UserQuiz;
 use Illuminate\Http\Request;
@@ -47,11 +48,16 @@ class IndexController extends Controller{
      * )
     */
     public function index(Request $request){
-        $quizzeses_of_this_week = Quiz::with(['user_quizzes' => function($q){
-            $user_id = request()->user()->id;
-            $q->where('user_id', $user_id)->first();
-        }])->thisWeek()->get();
-        return QuizWithStatResource::collection($quizzeses_of_this_week);
+        try{
+            $quizzeses_of_this_week = Quiz::with(['user_quizzes' => function($q){
+                $user_id = request()->user()->id;
+                $q->where('user_id', $user_id)->first();
+            }])->thisWeek()->get();
+            return QuizWithStatResource::collection($quizzeses_of_this_week)->additional(['success' => true]);
+        }
+        catch(\Exception $e){
+            return ErrorResource::make(['error_code' => $e->getCode(), 'message' => $e->getMessage()]);
+        }
     }
 
 }
