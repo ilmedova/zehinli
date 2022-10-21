@@ -40,11 +40,12 @@ class User extends Authenticatable
     use HasRoles;
     use Achiever;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
+    /*
+    |--------------------------------------------------------------------------
+    | GLOBAL VARIABLES
+    |--------------------------------------------------------------------------
+    */
+
     protected $fillable = [
         'name',
         'surname',
@@ -71,24 +72,20 @@ class User extends Authenticatable
         'surname',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | FUNCTIONS
+    |--------------------------------------------------------------------------
+    */
 
     public function getRegisterableFields(){
         return $this->requestFields;
@@ -98,40 +95,32 @@ class User extends Authenticatable
         return $this->updatableFields;
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | RELATIONS
+    |--------------------------------------------------------------------------
+    */
 
-    /**
-     * Get the league of user
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
     public function league(): BelongsTo{
         return $this->belongsTo(League::class, 'league_id');
     }
 
 
-
-    /**
-     * Get the current rank of user
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
     public function rank(): BelongsTo{
         return $this->belongsTo(Rank::class, 'rank_id');
     }
 
-
-
-    /**
-     * The roles that belong to the User
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
     public function user_quizzes(): HasMany
     {
         return $this->hasMany(UserQuiz::class, 'user_id', 'id');
     }
 
 
+     /*
+    |--------------------------------------------------------------------------
+    | MUTATORS
+    |--------------------------------------------------------------------------
+    */
 
     public function setAvatarAttribute($value)
     {
@@ -140,8 +129,6 @@ class User extends Authenticatable
         $destination_path = "/uploads/users";
 
         $this->uploadFileToDisk($value, $attribute_name, $disk, $destination_path);
-
-    // return $this->attributes[{$attribute_name}]; // uncomment if this is a translatable field
     }
 
     public static function boot()

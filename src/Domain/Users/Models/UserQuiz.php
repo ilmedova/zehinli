@@ -75,16 +75,7 @@ class UserQuiz extends Model
     | SCOPES
     |--------------------------------------------------------------------------
     */
-    public function scopeThisWeek($query)
-    {
-        return $query->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
-    }
 
-    public function scopeThisUser($query)
-    {
-        $user_id = request()->user()->id;
-        return $query->where('user_id', $user_id);
-    }
 
     /*
     |--------------------------------------------------------------------------

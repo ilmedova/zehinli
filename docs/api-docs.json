@@ -863,6 +863,39 @@
     },
     "components": {
         "schemas": {
+            "PRIZE": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "1"
+                    },
+                    "quiz_id": {
+                        "type": "string",
+                        "example": "1"
+                    },
+                    "title": {
+                        "type": "string",
+                        "example": "Toyota Corolla"
+                    },
+                    "image": {
+                        "type": "string",
+                        "example": "uploads/prizes/toyota.png"
+                    },
+                    "amount": {
+                        "type": "integer",
+                        "example": "2"
+                    },
+                    "type": {
+                        "type": "string",
+                        "example": "Hepdaning bayragy"
+                    },
+                    "main_screen": {
+                        "type": "boolean",
+                        "example": "1"
+                    }
+                },
+                "type": "object"
+            },
             "USER": {
                 "properties": {
                     "id": {

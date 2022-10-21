@@ -20,9 +20,10 @@ return new class extends Migration
             $table->integer('wrong_count')->nullable()->default(0);
             $table->integer('right_count')->nullable()->default(0);
             $table->double('time_spent')->nullable()->default(0);
-            $table->foreignId('prize_id')->references('id')->on('prizes')->nullable();
+            $table->foreignId('prize_id')->nullable();
             $table->integer('max_xp')->nullable()->default(0);
             $table->integer('actual_xp')->nullable()->default(0);
+
             $table->timestamps();
         });
     }

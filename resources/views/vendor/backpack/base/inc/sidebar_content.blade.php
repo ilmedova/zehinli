@@ -32,17 +32,6 @@
     </ul>
 </li>
 
-<!-- Game -->
-<li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-home"></i> Game</a>
-    <ul class="nav-dropdown-items">
-        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('league') }}"><i class="nav-icon la la-star-o"></i> Leagues</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz') }}"><i class="nav-icon la la-hourglass-2"></i> Quizzes</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('rank') }}"><i class="nav-icon la la-question"></i> Ranks</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('prize') }}"><i class="nav-icon la la-gift"></i> Prizes</a></li>
-    </ul>
-</li>
-
 <!-- Questions -->
 <li class="nav-item nav-dropdown">
     <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-home"></i> Questions</a>
@@ -57,6 +46,7 @@
 <li class="nav-item nav-dropdown">
     <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-home"></i> Achievements</a>
     <ul class="nav-dropdown-items">
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('achievement-type') }}"><i class="nav-icon la la-question"></i> Achievement types</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('achievement-detail') }}"><i class="nav-icon la la-question"></i> Achievements</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('challenge') }}"><i class="nav-icon la la-question"></i> Challenges</a></li>
     </ul>

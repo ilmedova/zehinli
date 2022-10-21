@@ -8,6 +8,18 @@ use Domain\Quizes\Models\Quiz;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @OA\Schema(
+ *   schema="PRIZE",
+ *   @OA\Property(property="id", type="string", example="1"),
+ *   @OA\Property(property="quiz_id", type="string", example="1"),
+ *   @OA\Property(property="title", type="string", example="Toyota Corolla"),
+ *   @OA\Property(property="image", type="string", example="uploads/prizes/toyota.png"),
+ *   @OA\Property(property="amount", type="integer", example="2"),
+ *   @OA\Property(property="type", type="string", example="Hepdaning bayragy"),
+ *   @OA\Property(property="main_screen", type="boolean", example="1"),
+ * )
+ */
 class Prize extends Model
 {
     use HasTranslations;
@@ -24,7 +36,7 @@ class Prize extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'quiz_id', 'title', 'image', 'amount', 'type', 'main_screen'
+        'quiz_id', 'title', 'image', 'amount', 'type', 'main_screen', 'is_main'
     ];
     // protected $hidden = [];
     // protected $dates = [];

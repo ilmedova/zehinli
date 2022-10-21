@@ -44,12 +44,6 @@ class AchievementDetailCrudController extends CrudController
         CRUD::column('points');
         CRUD::column('secret');
         CRUD::column('class_name');
-
-        /**
-         * Columns can be defined using the fluent syntax or array syntax:
-         * - CRUD::column('price')->type('number');
-         * - CRUD::addColumn(['name' => 'price', 'type' => 'number']);
-         */
     }
 
     /**
@@ -67,12 +61,14 @@ class AchievementDetailCrudController extends CrudController
         CRUD::field('points');
         CRUD::field('secret');
         CRUD::field('class_name');
-
-        /**
-         * Fields can be defined using the fluent syntax or array syntax:
-         * - CRUD::field('price')->type('number');
-         * - CRUD::addField(['name' => 'price', 'type' => 'number']));
-         */
+        CRUD::addField([   // SelectMultiple = n-n relationship (with pivot table)
+            'label'     => "Achievement Type",
+            'type'      => 'select',
+            'name'      => 'achivementtype_id', // the method that defines the relationship in your Model
+            'entity'    => 'achievementType', // the method that defines the relationship in your Model
+            'model'     => "Domain\Achievements\Models\AchievementType", // foreign key model
+            'attribute' => 'title', // foreign key attribute that is shown to user
+        ]);
     }
 
     /**

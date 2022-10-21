@@ -77,6 +77,11 @@ class PrizeCrudController extends CrudController
         CRUD::field('amount');
         CRUD::field('type');
         CRUD::field('main_screen');
+        CRUD::addField([
+            'name'  => 'is_main',
+            'type'  => 'checkbox',
+            'label' => 'Is main'
+        ]);
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:

@@ -67,6 +67,11 @@ class QuizCrudController extends CrudController
             'disk'  => 'uploads'
         ]);
         CRUD::addField([
+            'name' => 'day',
+            'type' => 'number',
+            'label' => 'Day'
+        ]);
+        CRUD::addField([
             'name' => 'title',
             'type' => 'text',
             'label' => 'Title'
@@ -105,6 +110,21 @@ class QuizCrudController extends CrudController
             'name'  => 'main_screen',
             'type'  => 'checkbox',
             'label' => 'Main screen'
+        ]);
+        CRUD::addField([
+            'name'  => 'has_started',
+            'type'  => 'checkbox',
+            'label' => 'Has started'
+        ]);
+        CRUD::addField([
+            'name'  => 'has_ended',
+            'type'  => 'checkbox',
+            'label' => 'Has ended'
+        ]);
+        CRUD::addField([
+            'name'  => 'can_participate',
+            'type'  => 'checkbox',
+            'label' => 'Can participate'
         ]);
     }
 

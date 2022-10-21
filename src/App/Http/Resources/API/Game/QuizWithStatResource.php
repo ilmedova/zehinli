@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\API\Game;
 
+use Domain\Prizes\Models\Prize;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class QuizWithStatResource extends JsonResource
@@ -23,7 +24,12 @@ class QuizWithStatResource extends JsonResource
             'from'              => $this->from,
             'to'                => $this->to,
             'image'             => $this->image,
-            'result_reference'  => QuizResultResource::collection($this->user_quizzes)
+            'has_started'       => $this->has_started,
+            'has_ended'         => $this->has_ended,
+            'can_participate'   => $this->can_participate,
+            'main_prize'        => PrizeResource::make(Prize::where('quiz_id', $this->id)->where('is_main', 1)->first()),
+            'prizes'            => PrizeResource::collection(Prize::where('quiz_id', $this->id)->whereNot('is_main', 1)->get()),
+            'result_reference'  => QuizResultResource::collection($this->user_quizzes),
         ];
     }
 

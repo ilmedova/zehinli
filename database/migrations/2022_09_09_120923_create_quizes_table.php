@@ -25,6 +25,9 @@ return new class extends Migration
             $table->boolean('status')->nullable()->default(0);
             $table->boolean('main_screen')->nullable()->default(0);
             $table->integer('limit_per_day')->nullable()->default(0);
+            $table->boolean('has_started')->default(0)->nullable();
+            $table->boolean('has_ended')->default('0')->nullable();
+            $table->boolean('can_participate')->default(0)->nullable();
             $table->timestamps();
         });
     }

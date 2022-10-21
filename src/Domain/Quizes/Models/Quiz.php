@@ -36,7 +36,10 @@ class Quiz extends Model
         'image',
         'status',
         'main_screen',
-        'limit_per_day'
+        'limit_per_day',
+        'has_started',
+        'has_ended',
+        'can_participate'
     ];
     // protected $hidden = [];
     // protected $dates = [];
