@@ -3,6 +3,7 @@
 
     <div class="col-md-5">
         <form method="post" action="/import-from-excell" method="post" enctype="multipart/form-data">
+            @csrf
             <div class="card">
                 <div class="card-body row">
                     <div class="form-group col-sm-12" element="div" bp-field-wrapper="true" bp-field-name="name" bp-field-type="text">

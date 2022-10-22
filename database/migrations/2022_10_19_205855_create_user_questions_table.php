@@ -17,6 +17,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreignId('question_id')->references('id')->on('questions')->onDelete('cascade');
+            $table->boolean('is_correct_answer')->default(0)->nullable();
+            $table->foreignId('quiz_id')->nullable();
             $table->timestamps();
         });
     }

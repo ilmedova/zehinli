@@ -3,8 +3,10 @@
 namespace Domain\Questions\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Domain\Users\Models\UserQuestion;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Question extends Model
 {
@@ -59,11 +61,36 @@ class Question extends Model
         return $this->belongsTo(Category::class, 'category_id');
     }
 
+    /**
+     * Get all of the comments for the Quiz
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function user_questions(): HasMany
+    {
+        return $this->hasMany(UserQuestion::class, 'question_id', 'id');
+    }
+
+    /**
+     * Get all of the variants for the Question
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function variants(): HasMany
+    {
+        return $this->hasMany(Variant::class);
+    }
+
     /*
     |--------------------------------------------------------------------------
     | SCOPES
     |--------------------------------------------------------------------------
     */
+    public function scopeUserHasNotAnswered($query){
+        $user = request()->user();
+        $user_questions = $user->user_questions()->get('question_id')->toArray();
+        return $query->whereNotIn('id', $user_questions);
+    }
 
     /*
     |--------------------------------------------------------------------------

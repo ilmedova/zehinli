@@ -115,6 +115,11 @@ class User extends Authenticatable
         return $this->hasMany(UserQuiz::class, 'user_id', 'id');
     }
 
+    public function user_questions(): HasMany
+    {
+        return $this->hasMany(UserQuestion::class, 'user_id', 'id');
+    }
+
 
      /*
     |--------------------------------------------------------------------------
