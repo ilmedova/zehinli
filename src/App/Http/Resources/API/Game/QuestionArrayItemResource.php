@@ -19,7 +19,7 @@ class QuestionArrayItemResource extends JsonResource
             'text'      => $this['text'],
             'index'     => $this['index'],
             'xp'        => $this['xp'],
-            'variants'  => VariantResource::collection($this['variants'])
+            'variants'  => VariantArrayItemResource::collection($this['variants'])
         ];
     }
 }
