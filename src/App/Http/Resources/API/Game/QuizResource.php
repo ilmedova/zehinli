@@ -16,19 +16,20 @@ class QuizResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'                => $this->id,
-            'day'               => $this->day,
-            'title'             => $this->title,
-            'description'       => $this->description,
-            'is_active'         => $this->status,
-            'from'              => $this->from,
-            'to'                => $this->to,
-            'image'             => $this->image,
-            'has_started'       => $this->has_started,
-            'has_ended'         => $this->has_ended,
-            'can_participate'   => $this->can_participate,
-            'main_prize'        => PrizeResource::make(Prize::where('quiz_id', $this->id)->where('is_main', 1)->first()),
-            'prizes'            => PrizeResource::collection(Prize::where('quiz_id', $this->id)->whereNot('is_main', 1)->get())
+            'id'                  => $this->id,
+            'day'                 => $this->day,
+            'title'               => $this->title,
+            'description'         => $this->description,
+            'is_active'           => $this->status,
+            'from'                => $this->from,
+            'to'                  => $this->to,
+            'image'               => $this->image,
+            'has_started'         => $this->has_started,
+            'has_ended'           => $this->has_ended,
+            'can_participate'     => $this->can_participate,
+            'duration_in_minutes' => $this->duration_in_minutes,
+            'main_prize'          => PrizeResource::make(Prize::where('quiz_id', $this->id)->where('is_main', 1)->first()),
+            'prizes'              => PrizeResource::collection(Prize::where('quiz_id', $this->id)->whereNot('is_main', 1)->get())
         ];
     }
 }

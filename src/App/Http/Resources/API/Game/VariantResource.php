@@ -14,6 +14,9 @@ class VariantResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'text' => $this->text,
+            'type' => $this->type
+        ];
     }
 }

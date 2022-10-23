@@ -798,12 +798,12 @@
             }
         },
         "/api/game/quiz-start": {
-            "get": {
+            "post": {
                 "tags": [
                     "HomePage - Game"
                 ],
                 "summary": "Get quiz list available this week with user stats if participated",
-                "operationId": "5ce8ab793a569c60264192b6552c7d04",
+                "operationId": "2749aeb0eb584d8bce66faffa30f248c",
                 "parameters": [
                     {
                         "name": "X-Localization",
@@ -848,6 +848,23 @@
                         }
                     }
                 ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "quiz_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "quiz_id": 1
+                                }
+                            }
+                        }
+                    }
+                },
                 "responses": {
                     "200": {
                         "description": "OK",

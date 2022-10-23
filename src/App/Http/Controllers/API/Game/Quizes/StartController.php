@@ -3,7 +3,13 @@
 namespace App\Http\Controllers\API\Game\Quizes;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\API\Game\StartQuizRequest;
+use App\Http\Resources\API\Game\StartQuizResource;
+use App\Http\Resources\ErrorResource;
 use Domain\Questions\Models\Question;
+use Domain\Quizes\Models\Quiz;
+use Domain\Users\Models\UserQuestion;
+use Domain\Users\Models\UserQuiz;
 use Illuminate\Http\Request;
 
 class StartController extends Controller
@@ -16,6 +22,18 @@ class StartController extends Controller
      *      security={
      *          {"bearerAuth": {}}
      *      },
+     *      @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="quiz_id",
+     *                     type="integer"
+     *                 ),
+     *                 example={"quiz_id": 1}
+     *             )
+     *         )
+     *     ),
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -43,14 +61,44 @@ class StartController extends Controller
      *    ),
      * )
     */
-    public function start(Request $request){
-        $user = $request->user();
-        $league = $user->league;
-        $questions = $this->generate_questions_for_user_league($league);
+    public function start(StartQuizRequest $request){
+        try{
+            $user = $request->user();
+            $league = $user->league;
+            $quiz = Quiz::find($request->quiz_id);
+            return Quiz::get();
+            $questions = $this->generate_questions_for_user_league($league);
 
-        //TODO: create user_quiz, user_questions
+            $total_xp_of_generated_question = 0;
 
-        return $questions;
+            foreach($questions as $question){
+                UserQuestion::create([
+                    'user_id'           => $user->id,
+                    'question_id'       => $question['id'],
+                    'is_correct_answer' => false,
+                    'quiz_id'           => $request->quiz_id
+                ]);
+                $total_xp_of_generated_question = $total_xp_of_generated_question + (int)$question['xp'];
+            }
+
+            UserQuiz::create([
+                'wrong_count'   => 0,
+                'right_count'   => 0,
+                'user_id'       => $user->id,
+                'quiz_id'       => $request->quiz_id,
+                'time_spent'    => 0,
+                'max_xp'        => $total_xp_of_generated_question,
+                'actual_xp'     => 0,
+                'prize_id'      => null
+            ]);
+
+            //TODO: create user_quiz, user_questions
+
+            return StartQuizResource::make($quiz, $questions)->additional(['success' => true]);
+        }
+        catch(\Exception $e){
+            return ErrorResource::make(['error_code' => $e->getCode(), 'message' => $e->getMessage()]);
+        }
     }
 
     public function generate_questions_for_user_league($league){

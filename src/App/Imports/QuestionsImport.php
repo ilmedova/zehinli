@@ -30,34 +30,34 @@ class QuestionsImport implements OnEachRow
             'xp'        => 0,
             'text'      => (string)$row[3],
             'category_id'   => $category->id,
-            'type'          => 'simple'
+            'type'          => 'text'
         ]);
 
         $variant1 = Variant::create([
             'question_id'   => $question->id,
             'text'          => (string)$row[4],
-            'type'          => 'simple',
+            'type'          => 'text',
             'is_correct'    => false
         ]);
 
         $variant2 = Variant::create([
             'question_id'   => $question->id,
             'text'          => (string)$row[5],
-            'type'          => 'simple',
+            'type'          => 'text',
             'is_correct'    => false
         ]);
 
         $variant3 = Variant::create([
             'question_id'   => $question->id,
             'text'          => (string)$row[6],
-            'type'          => 'simple',
+            'type'          => 'text',
             'is_correct'    => false
         ]);
 
         $variant4 = Variant::create([
             'question_id'   => $question->id,
             'text'          => (string)$row[7],
-            'type'          => 'simple',
+            'type'          => 'text',
             'is_correct'    => false
         ]);
 

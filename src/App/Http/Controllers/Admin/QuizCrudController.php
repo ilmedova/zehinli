@@ -77,6 +77,16 @@ class QuizCrudController extends CrudController
             'label' => 'Title'
         ]);
         CRUD::addField([
+            'name' => 'duration_in_minutes',
+            'type' => 'number',
+            'label' => 'Duration (minutes)'
+        ]);
+        CRUD::addField([
+            'name' => 'price',
+            'type' => 'number',
+            'label' => 'Price'
+        ]);
+        CRUD::addField([
             'name'  => 'description',
             'type'  => 'text',
             'label' => 'Description'

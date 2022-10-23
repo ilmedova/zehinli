@@ -14,6 +14,12 @@ class QuestionResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'id'        => $this->id,
+            'text'      => $this->text,
+            'index'     => $this->index,
+            'xp'        => $this->xp,
+            'variants'  => VariantResource::collection($this->variants)
+        ];
     }
 }
