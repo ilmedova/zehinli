@@ -24,7 +24,7 @@ class StartQuizResource extends JsonResource
     {
         return [
             'quiz'  => QuizResource::make($this['quiz']),
-            'questions' => QuestionResource::collection($this['questions'])
+            'questions' => QuestionArrayItemResource::collection($this['questions'])
         ];
     }
 }
