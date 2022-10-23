@@ -66,7 +66,6 @@ class StartController extends Controller
             $user = $request->user();
             $league = $user->league;
             $quiz = Quiz::find($request->quiz_id);
-            return Quiz::get();
             $questions = $this->generate_questions_for_user_league($league);
 
             $total_xp_of_generated_question = 0;
@@ -76,7 +75,7 @@ class StartController extends Controller
                     'user_id'           => $user->id,
                     'question_id'       => $question['id'],
                     'is_correct_answer' => false,
-                    'quiz_id'           => $request->quiz_id
+                    'quiz_id'           => $quiz->id
                 ]);
                 $total_xp_of_generated_question = $total_xp_of_generated_question + (int)$question['xp'];
             }
@@ -85,7 +84,7 @@ class StartController extends Controller
                 'wrong_count'   => 0,
                 'right_count'   => 0,
                 'user_id'       => $user->id,
-                'quiz_id'       => $request->quiz_id,
+                'quiz_id'       => $quiz->id,
                 'time_spent'    => 0,
                 'max_xp'        => $total_xp_of_generated_question,
                 'actual_xp'     => 0,
