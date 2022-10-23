@@ -41,7 +41,7 @@ class UserQuizCrudController extends CrudController
     {
 
         CRUD::column('user_id');
-        CRUD::column('wrond_count');
+        CRUD::column('wrong_count');
         CRUD::column('right_count');
     }
 
@@ -55,7 +55,7 @@ class UserQuizCrudController extends CrudController
     {
         CRUD::setValidation(UserQuizRequest::class);
 
-        CRUD::field('wrond_count');
+        CRUD::field('wrong_count');
         CRUD::field('right_count');
         CRUD::field('user_id');
         CRUD::field('quiz_id');
