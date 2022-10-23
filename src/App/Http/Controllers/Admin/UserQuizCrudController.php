@@ -40,7 +40,15 @@ class UserQuizCrudController extends CrudController
     protected function setupListOperation()
     {
 
-        CRUD::column('user_id');
+        CRUD::addColumn([   // SelectMultiple = n-n relationship (with pivot table)
+            'label'     => "User",
+            'type'      => 'select',
+            'name'      => 'user_id', // the method that defines the relationship in your Model
+            'entity'    => 'user', // the method that defines the relationship in your Model
+            'model'     => "Domain\Users\Models\User", // foreign key model
+            'attribute' => 'phone', // foreign key attribute that is shown to user
+            'prefix'    => '+9936'
+        ]);
         CRUD::column('wrong_count');
         CRUD::column('right_count');
     }

@@ -40,7 +40,7 @@ class UserQuestionCrudController extends CrudController
     protected function setupListOperation()
     {
 
-
+        $this->crud->setFromDb();
         /**
          * Columns can be defined using the fluent syntax or array syntax:
          * - CRUD::column('price')->type('number');
@@ -58,7 +58,7 @@ class UserQuestionCrudController extends CrudController
     {
         CRUD::setValidation(UserQuestionRequest::class);
 
-
+        $this->crud->setFromDb();
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:
