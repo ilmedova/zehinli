@@ -70,12 +70,13 @@ class QuestionCrudController extends CrudController
         CRUD::setValidation(QuestionRequest::class);
 
         CRUD::field('text');
-        CRUD::field('index');
         CRUD::addField([
-            'name'  => 'type',
-            'label' => 'Type',
-            'type'  => 'upload'
+            'name'  => 'index',
+            'label' => 'Index',
+            'type'  => 'number'
         ]);
+        CRUD::field('xp');
+        CRUD::field('type');
     }
 
     /**

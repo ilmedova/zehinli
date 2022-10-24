@@ -4,7 +4,7 @@ namespace App\Http\Controllers\API\Game\Quizes;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Game\StartQuizRequest;
-use App\Http\Resources\API\Game\StartQuizResource;
+use App\Http\Resources\API\Game\Quiz\StartQuizResource;
 use App\Http\Resources\ErrorResource;
 use Domain\Questions\Models\Question;
 use Domain\Quizes\Models\Quiz;
@@ -17,7 +17,7 @@ class StartController extends Controller
     /**
      * @OA\Post(
      *     path="/api/game/quiz-start",
-     *     summary="Get quiz list available this week with user stats if participated",
+     *     summary="Start the quiz",
      *     tags={"HomePage - Game"},
      *      security={
      *          {"bearerAuth": {}}
@@ -66,6 +66,14 @@ class StartController extends Controller
             $user = $request->user();
             $league = $user->league;
             $quiz = Quiz::find($request->quiz_id);
+
+            $user_quiz_existence_check = UserQuiz::where('quiz_id', $quiz->id)->where('user_id', $user->id)->first();
+            if($user_quiz_existence_check != null){
+                $error['error_code'] = 500;
+                $error['message'] = 'already exists';
+                return ErrorResource::make($error);
+            }
+
             $questions = $this->generate_questions_for_user_league($league);
 
             $total_xp_of_generated_question = 0;
@@ -90,8 +98,6 @@ class StartController extends Controller
                 'actual_xp'     => 0,
                 'prize_id'      => null
             ]);
-
-            //TODO: create user_quiz, user_questions
 
             return StartQuizResource::make($quiz, $questions)->additional(['success' => true]);
         }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\API\Game;
 
+use App\Http\Resources\API\Game\Quiz\QuizWithStatResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class HomeResource extends JsonResource

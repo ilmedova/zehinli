@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API\Game\Quizes;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\API\Game\Quiz\QuizWithStatResource as QuizQuizWithStatResource;
 use App\Http\Resources\API\Game\QuizResource;
 use App\Http\Resources\API\Game\QuizWithStatResource;
 use App\Http\Resources\ErrorResource;
@@ -53,7 +54,7 @@ class IndexController extends Controller{
                 $user_id = request()->user()->id;
                 $q->where('user_id', $user_id)->first();
             }])->thisWeek()->get();
-            return QuizWithStatResource::collection($quizzeses_of_this_week)->additional(['success' => true]);
+            return QuizQuizWithStatResource::collection($quizzeses_of_this_week)->additional(['success' => true]);
         }
         catch(\Exception $e){
             return ErrorResource::make(['error_code' => $e->getCode(), 'message' => $e->getMessage()]);

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Resources\API\Game;
+namespace App\Http\Resources\API\Game\Quiz;
 
+use App\Http\Resources\API\Game\QuestionArrayItemResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class StartQuizResource extends JsonResource

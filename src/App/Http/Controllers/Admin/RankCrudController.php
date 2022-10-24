@@ -65,6 +65,7 @@ class RankCrudController extends CrudController
         CRUD::field('badge');
         CRUD::field('threshold');
         CRUD::field('default');
+        CRUD::field('order');
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:

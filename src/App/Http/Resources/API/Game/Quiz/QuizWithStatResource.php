@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Resources\API\Game;
+namespace App\Http\Resources\API\Game\Quiz;
 
+use App\Http\Resources\API\Game\PrizeResource;
 use Domain\Prizes\Models\Prize;
 use Domain\Users\Models\UserQuiz;
 use Illuminate\Http\Resources\Json\JsonResource;
