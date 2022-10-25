@@ -12,4 +12,4 @@ Route::get('/index', [MainScreenController::class, 'index']);
 Route::get('/quiz-list', [IndexController::class, 'index']);
 Route::post('/quiz-start', [StartController::class, 'start']);
 Route::post('/quiz-end', [EndQuizController::class, 'end']);
-Route::get('/quiz-result', [DetailController::class, 'detail']);
+Route::get('/quiz-details', [DetailController::class, 'detail']);

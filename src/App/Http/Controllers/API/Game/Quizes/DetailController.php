@@ -11,7 +11,7 @@ class DetailController extends Controller
 {
     /**
      * @OA\Get(
-     *     path="/api/game/quiz-result",
+     *     path="/api/game/quiz-details",
      *     summary="Get quiz list available this week with user stats if participated",
      *     tags={"HomePage - Game"},
      *      security={

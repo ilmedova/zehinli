@@ -39,13 +39,7 @@ class BillingCrudController extends CrudController
      */
     protected function setupListOperation()
     {
-
-
-        /**
-         * Columns can be defined using the fluent syntax or array syntax:
-         * - CRUD::column('price')->type('number');
-         * - CRUD::addColumn(['name' => 'price', 'type' => 'number']);
-         */
+        $this->crud->setFromDb();
     }
 
     /**
@@ -58,11 +52,13 @@ class BillingCrudController extends CrudController
     {
         CRUD::setValidation(BillingRequest::class);
 
-        CRUD::addFields([
-            [
-
-            ]
-        ]);
+        CRUD::field('quiz_id');
+        CRUD::field('user_id');
+        CRUD::field('is_paid');
+        CRUD::field('amount');
+        CRUD::field('form_url');
+        CRUD::field('error_code');
+        CRUD::field('error_message');
     }
 
     /**
