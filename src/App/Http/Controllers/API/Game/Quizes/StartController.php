@@ -75,6 +75,11 @@ class StartController extends Controller
             }
 
             $questions = $this->generate_questions_for_user_league($league);
+            if(count($questions) < 10){
+                $error['error_code'] = 500;
+                $error['message'] = 'not enoguh questions were generated';
+                return ErrorResource::make($error);
+            }
 
             $total_xp_of_generated_question = 0;
 
