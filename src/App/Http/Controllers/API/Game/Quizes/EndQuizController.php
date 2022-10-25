@@ -70,6 +70,12 @@ class EndQuizController extends Controller
             $user = $request->user();
             $user_quiz_reference = UserQuiz::where('user_id', $request->user()->id)->where('quiz_id', $quiz->id)->first();
 
+            if($user_quiz_reference == null){
+                $e['error_code'] = 'NOT_FOUND';
+                $e['message'] = 'reference not found';
+                return ErrorResource::make($e);
+            }
+
             $correct_answers = 0;
             $actual_xp = 0;
             foreach($request->answers as $answer){

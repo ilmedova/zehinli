@@ -25,7 +25,7 @@ class EndQuizRequest extends FormRequest
     {
         return [
             'quiz_id' => 'required',
-            'answers' => 'required|array|max:10|min:10'
+            'answers' => 'required|array|max:10'
         ];
     }
 }
