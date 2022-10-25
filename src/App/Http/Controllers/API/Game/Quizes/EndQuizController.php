@@ -80,7 +80,7 @@ class EndQuizController extends Controller
             $actual_xp = 0;
             foreach($request->answers as $answer){
                 $selected_variant = Variant::where('id', $answer['variant_id'])->where('question_id', $answer['question_id'])->first();
-                if($selected_variant != null && $selected_variant->is_correct = 1){
+                if($selected_variant != null && $selected_variant->is_correct == 1){
                     $user_question = UserQuestion::where('question_id', $answer['question_id'])->first();
                     $user_question->is_correct_answer = true;
                     $user_question->save();

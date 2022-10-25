@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('billings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('quiz_id')->references('id')->on('quizes');
-            $table->foreignId('user_id')->references('id')->on('user');
+            $table->foreignId('user_id')->references('id')->on('users');
             $table->boolean('is_paid')->nullable();
             $table->string('error_code')->nullable();
             $table->string('error_message')->nullable();
