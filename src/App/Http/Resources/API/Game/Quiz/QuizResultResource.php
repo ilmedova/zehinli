@@ -25,4 +25,11 @@ class QuizResultResource extends JsonResource
             'prize'                 => PrizeResource::make($this->prize)
         ];
     }
+
+    public function with($request)
+    {
+        return [
+            'success' => true,
+        ];
+    }
 }
