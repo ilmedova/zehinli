@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API\Game\Quizes;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\Game\Quiz\QuizWithStatResource;
+use App\Http\Resources\ErrorResource;
 use Domain\Quizes\Models\Quiz;
 use Illuminate\Http\Request;
 
@@ -54,9 +55,17 @@ class DetailController extends Controller
      * )
     */
     public function detail(Request $request){
-        return QuizWithStatResource::make(Quiz::with(['user_quizzes' => function($q){
+        $quiz = Quiz::with(['user_quizzes' => function($q){
             $user_id = request()->user()->id;
             $q->where('user_id', $user_id)->first();
-        }])->find($request->quiz_id));
+        }])->find($request->quiz_id);
+        if($quiz){
+            return QuizWithStatResource::make();
+        }
+        else{
+            $error['code'] = 'NOT_FOUND';
+            $error['message'] = 'NOT_FOUND';
+            return ErrorResource::make($error);
+        }
     }
 }
