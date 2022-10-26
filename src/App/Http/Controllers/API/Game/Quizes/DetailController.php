@@ -60,7 +60,7 @@ class DetailController extends Controller
             $q->where('user_id', $user_id)->first();
         }])->find($request->quiz_id);
         if($quiz){
-            return QuizWithStatResource::make();
+            return QuizWithStatResource::make($quiz);
         }
         else{
             $error['code'] = 'NOT_FOUND';
