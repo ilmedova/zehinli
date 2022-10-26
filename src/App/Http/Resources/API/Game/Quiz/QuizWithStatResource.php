@@ -36,4 +36,11 @@ class QuizWithStatResource extends JsonResource
         ];
     }
 
+    public function with($request)
+    {
+        return [
+            'success' => true,
+        ];
+    }
+
 }

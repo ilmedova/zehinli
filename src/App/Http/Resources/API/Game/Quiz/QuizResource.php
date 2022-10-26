@@ -33,4 +33,11 @@ class QuizResource extends JsonResource
             'prizes'              => PrizeResource::collection(Prize::where('quiz_id', $this->id)->whereNot('is_main', 1)->get())
         ];
     }
+
+    public function with($request)
+    {
+        return [
+            'success' => true,
+        ];
+    }
 }
