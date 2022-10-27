@@ -30,7 +30,8 @@ class QuizResource extends JsonResource
             'can_participate'     => $this->can_participate,
             'duration_in_minutes' => $this->duration_in_minutes,
             'main_prize'          => PrizeResource::make(Prize::where('quiz_id', $this->id)->where('is_main', 1)->first()),
-            'prizes'              => PrizeResource::collection(Prize::where('quiz_id', $this->id)->whereNot('is_main', 1)->get())
+            'prizes'              => PrizeResource::collection(Prize::where('quiz_id', $this->id)->orderBy('is_main','DESC')->get()),
+            'questions_count'     => 10,
         ];
     }
 

@@ -22,7 +22,8 @@ class QuizResultResource extends JsonResource
             'time_spent_in_minutes' => ceil($this->time_spent/60000),
             'max_xp'                => $this->max_xp,
             'actual_xp'             => $this->actual_xp,
-            'prize'                 => PrizeResource::make($this->prize)
+            'prize'                 => PrizeResource::make($this->prize),
+            'questions_count'       => 10,
         ];
     }
 
