@@ -19,7 +19,7 @@ class QuizResultResource extends JsonResource
             'wrong_answers_count'   => $this->wrong_count,
             'right_answers_count'   => $this->right_count,
             'questions_count'       => 10,
-            'time_spent_in_minutes' => ceil($this->time_spent/60000),
+            'time_spent_in_minutes' => ceil($this->time_spent/1000),
             'max_xp'                => $this->max_xp,
             'actual_xp'             => $this->actual_xp,
             'prize'                 => PrizeResource::make($this->prize),
