@@ -4,7 +4,9 @@ namespace App\Http\Controllers\API\Billing;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\Billing\BillingResource;
+use App\Http\Resources\ErrorResource;
 use Domain\Billings\Models\Billing;
+use Domain\Quizes\Models\Quiz;
 use Illuminate\Http\Request;
 
 class GenerateController extends Controller
@@ -22,11 +24,7 @@ class GenerateController extends Controller
      *                     property="quiz_id",
      *                     type="integer"
      *                 ),
-     *                 @OA\Property(
-     *                     property="amount",
-     *                     type="integer"
-     *                 ),
-     *                 example={"quiz_id": "1", "amount":"1"}
+     *                 example={"quiz_id": "1"}
      *             )
      *         )
      *     ),
@@ -58,16 +56,30 @@ class GenerateController extends Controller
      * )
     */
     public function generate(Request $request){
-        $user = $request->user();
-        $billing = Billing::create([
-            'user_id'       => $user->id,
-            'quiz_id'       => $request->quiz_id,
-            'is_paid'       => false,
-            'error_code'    => null,
-            'error_message' => null,
-            'amount'        => $request->amount,
-            'form_url'      => null,
-        ]);
-        return BillingResource::make($billing);
+        try{
+            $user = $request->user();
+            $quiz = Quiz::find($request->quiz_id);
+            if($quiz){
+                $billing = Billing::create([
+                    'user_id'       => $user->id,
+                    'quiz_id'       => $quiz->id,
+                    'is_paid'       => false,
+                    'error_code'    => null,
+                    'error_message' => null,
+                    'amount'        => $quiz->price,
+                    'form_url'      => null,
+                ]);
+                return BillingResource::make($billing);
+            }
+            else{
+                $error['code'] = "404";
+                $error['message'] = "NOT_FOUND";
+                return ErrorResource::make($error);
+            }
+        }
+        catch(\Exception $e){
+            return ErrorResource::make($e);
+        }
+
     }
 }
