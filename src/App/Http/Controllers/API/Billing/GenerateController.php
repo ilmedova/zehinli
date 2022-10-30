@@ -81,7 +81,9 @@ class GenerateController extends Controller
             }
         }
         catch(\Exception $e){
-            return ErrorResource::make($e);
+            $error['error_code'] = $e->getCode();
+            $error['message'] = $e->getMessage();
+            return ErrorResource::make($error);
         }
 
     }
