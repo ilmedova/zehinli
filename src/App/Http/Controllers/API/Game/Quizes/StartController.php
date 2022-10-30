@@ -70,8 +70,8 @@ class StartController extends Controller
 
             $payed_quiz = Billing::where('user_id', $user->id)->where('quiz_id', $quiz->id)->where('is_paid', 1)->first();
             if($payed_quiz == null){
-                $error['error_code'] = 'QUiZ_NOT_PAID';
-                $error['message'] = 'QUiZ_NOT_PAID';
+                $error['error_code'] = 'QUIZ_NOT_PAID';
+                $error['message'] = 'QUIZ_NOT_PAID';
                 return ErrorResource::make($error);
             }
 

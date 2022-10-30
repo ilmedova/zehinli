@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API\Billing;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\Billing\BillingResource;
+use App\Http\Resources\ErrorResource;
 use Domain\Billings\Models\Billing;
 use Illuminate\Http\Request;
 
@@ -54,6 +55,12 @@ class DetailController extends Controller
      * )
     */
     public function detail(Request $request){
-        return BillingResource::make(Billing::where('id', $request->billing_id)->where('user_id', $request->user()->id)->first());
+        $billing = Billing::where('id', $request->billing_id)->where('user_id', $request->user()->id)->first();
+        if($billing){
+            return BillingResource::make();
+        }
+        $error['error_code'] = "404";
+        $error['message'] = "NOT_FOUND";
+        return ErrorResource::make($error);
     }
 }
