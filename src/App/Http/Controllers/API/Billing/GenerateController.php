@@ -16,6 +16,9 @@ class GenerateController extends Controller
      *     path="/api/billing/generate",
      *     summary="Generate bill",
      *     tags={"Billing"},
+     *      security={
+     *          {"bearerAuth": {}}
+     *      },
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
