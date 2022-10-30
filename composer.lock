@@ -75,7 +75,7 @@
             },
             "dist": {
                 "type": "zip",
-                "url": "file:///var/www/zehinli/CRUD-5.zip",
+                "url": "file:///var/www/zehinli/CRUD.zip",
                 "reference": "6dfaaf36c919be3b2873b66169dbb942df1245d5",
                 "shasum": ""
             },

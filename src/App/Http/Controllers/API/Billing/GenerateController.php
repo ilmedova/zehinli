@@ -12,24 +12,21 @@ class GenerateController extends Controller
     /**
      * @OA\Post(
      *     path="/api/billing/generate",
-     *     summary="Confirm received otp",
-     *     tags={"Auth"},
+     *     summary="Generate bill",
+     *     tags={"Billing"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
      *             @OA\Schema(
      *                 @OA\Property(
-     *                     property="login",
-     *                     oneOf={
-     *                          @OA\Schema(type="email", description="email"),
-     *                          @OA\Schema(type="string", description="phone"),
-     *                     }
+     *                     property="quiz_id",
+     *                     type="integer"
      *                 ),
      *                 @OA\Property(
-     *                     property="otp",
-     *                     type="string"
+     *                     property="amount",
+     *                     type="integer"
      *                 ),
-     *                 example={"login": "2553499", "otp": 34567}
+     *                 example={"quiz_id": "1", "amount":"1"}
      *             )
      *         )
      *     ),
