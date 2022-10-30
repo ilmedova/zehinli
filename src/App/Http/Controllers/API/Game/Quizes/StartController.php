@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Game\StartQuizRequest;
 use App\Http\Resources\API\Game\Quiz\StartQuizResource;
 use App\Http\Resources\ErrorResource;
+use Domain\Billings\Models\Billing;
 use Domain\Questions\Models\Question;
 use Domain\Quizes\Models\Quiz;
 use Domain\Users\Models\UserQuestion;
@@ -66,6 +67,13 @@ class StartController extends Controller
             $user = $request->user();
             $league = $user->league;
             $quiz = Quiz::find($request->quiz_id);
+
+            $payed_quiz = Billing::where('user_id', $user->id)->where('quiz_id', $quiz->id)->where('is_paid', 1)->first();
+            if($payed_quiz == null){
+                $error['error_code'] = 'QUiZ_NOT_PAID';
+                $error['message'] = 'QUiZ_NOT_PAID';
+                return ErrorResource::make($error);
+            }
 
             $user_quiz_existence_check = UserQuiz::where('quiz_id', $quiz->id)->where('user_id', $user->id)->first();
             if($user_quiz_existence_check != null){

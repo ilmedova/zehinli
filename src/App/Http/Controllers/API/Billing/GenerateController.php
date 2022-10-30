@@ -72,7 +72,7 @@ class GenerateController extends Controller
                 return BillingResource::make($billing);
             }
             else{
-                $error['code'] = "404";
+                $error['error_code'] = "404";
                 $error['message'] = "NOT_FOUND";
                 return ErrorResource::make($error);
             }
