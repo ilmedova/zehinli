@@ -71,7 +71,7 @@ class PayController extends Controller
                 'currency' => 934,
                 'language' => 'ru',
                 'amount' => $billing->amount*100,// summa v kopeykah
-                'returnUrl' => route('payment-status', $billing->id),
+                'returnUrl' => route('complete-payment', $billing->id),
             ]
         ]);
         $data = json_decode($response->getBody(), true);
