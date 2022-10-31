@@ -62,6 +62,10 @@ class GenerateController extends Controller
         try{
             $user = $request->user();
             $quiz = Quiz::find($request->quiz_id);
+            $existing_bill = Billing::where('quiz_id', $quiz->id)->where('user_id', $user->id)->first();
+            if($existing_bill){
+                return BillingResource::make($existing_bill);
+            }
             if($quiz){
                 $billing = Billing::create([
                     'user_id'       => $user->id,
