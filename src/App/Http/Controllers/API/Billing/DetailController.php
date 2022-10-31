@@ -55,9 +55,9 @@ class DetailController extends Controller
      * )
     */
     public function detail(Request $request){
-        $billing = Billing::where('id', $request->billing_id)->where('user_id', $request->user()->id)->first();
+        $billing = Billing::where('id', $request->bill_id)->where('user_id', $request->user()->id)->first();
         if($billing){
-            return BillingResource::make();
+            return BillingResource::make($billing);
         }
         $error['error_code'] = "404";
         $error['message'] = "NOT_FOUND";

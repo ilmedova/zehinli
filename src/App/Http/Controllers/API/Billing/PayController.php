@@ -65,8 +65,8 @@ class PayController extends Controller
             'timeout' => 15,
             'verify' => false,
             'form_params' => [
-                'userName' => env('PAYMENT_GATEWAY_LOGIN'),
-                'password' => env('PAYMENT_GATEWAY_PASSWORD'),
+                'userName' => env('101211007762'),
+                'password' => env('Snd623Jhs7Psv36'),
                 'orderNumber' => $billing->id,
                 'currency' => 934,
                 'language' => 'ru',
