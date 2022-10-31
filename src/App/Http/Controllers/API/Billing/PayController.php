@@ -82,7 +82,7 @@ class PayController extends Controller
             return $data['formUrl'];
         }
         else{
-            return $data['errorCode'];
+            return $data;
         }
     }
 }
