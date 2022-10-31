@@ -10,6 +10,53 @@ use Illuminate\Support\Facades\Redirect;
 
 class PayController extends Controller
 {
+    /**
+     * @OA\Post(
+     *     path="/api/billing/register-payment",
+     *     summary="Generate bill",
+     *     tags={"Billing"},
+     *      security={
+     *          {"bearerAuth": {}}
+     *      },
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="id",
+     *                     type="integer"
+     *                 ),
+     *                 example={"id": "1"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *         )
+     *     ),
+     *      @OA\Parameter(
+     *         description="Localization",
+     *         in="header",
+     *         name="X-Localization",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="ru", value="ru", summary="Russian"),
+     *         @OA\Examples(example="tk", value="tk", summary="Turkmen"),
+     *    ),
+     *     @OA\Parameter(
+     *         description="Device",
+     *         in="header",
+     *         name="X-device",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="android", value="android", summary="Android"),
+     *         @OA\Examples(example="ios", value="ios", summary="iOS"),
+     *         @OA\Examples(example="web", value="web", summary="Web"),
+     *    ),
+     * )
+    */
     public function pay(Request $request){
         $billing = Billing::find($request->id);
         $client = new Client();
@@ -32,7 +79,7 @@ class PayController extends Controller
             $billing->form_url = $data['formUrl'];
             $billing->error_code = 'REGISTERED';
             $billing->save();
-            return Redirect::to($data['formUrl']);
+            return $data['formUrl'];
         }
         else{
             return $data['errorCode'];
