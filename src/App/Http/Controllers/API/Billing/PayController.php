@@ -60,19 +60,23 @@ class PayController extends Controller
     public function pay(Request $request){
         $billing = Billing::find($request->id);
         $client = new Client();
-        $response = $client->request('POST', 'https://mpi.gov.tm/payment/rest/register.do', [
+        $response = $client->post('https://mpi.gov.tm/payment/rest/register.do', [
+            'verify' => false,
             'connect_timeout' => 15,
             'timeout' => 15,
-            'verify' => false,
             'form_params' => [
-                'userName' => env('101211007762'),
-                'password' => env('Snd623Jhs7Psv36'),
-                'orderNumber' => $billing->id,
-                'currency' => 934,
-                'language' => 'ru',
-                'amount' => $billing->amount*100,// summa v kopeykah
-                'returnUrl' => route('complete-payment', $billing->id),
-            ]
+                'password'  => 'Snd623Jhs7Psv36',
+                'userName'  => '101211007762',
+                'pageView'  => 'MOBILE',
+                'sessionTimeoutSecs' => 600,
+                'description' => 'pension_payment',
+                'orderNumber' => $billing->id ,
+                'amount'    => 0.1 * 100,
+                'currency'  => '934',
+                'language'  => 'ru',
+                'returnUrl' => 'https://onlinetoleg.com.tm/payment-result/', $billing->id,
+                'failUrl'   => 'https://onlinetoleg.com.tm/payment-result/',
+            ],
         ]);
         $data = json_decode($response->getBody(), true);
         if($data['errorCode'] == 0){
