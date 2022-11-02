@@ -7,6 +7,7 @@ use App\Http\Resources\API\Billing\BillingResource;
 use App\Http\Resources\ErrorResource;
 use Domain\Billings\Models\Billing;
 use Domain\Quizes\Models\Quiz;
+use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 
 class GenerateController extends Controller
