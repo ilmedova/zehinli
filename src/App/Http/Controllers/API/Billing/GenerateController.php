@@ -62,27 +62,60 @@ class GenerateController extends Controller
         try{
             $user = $request->user();
             $quiz = Quiz::find($request->quiz_id);
-            $existing_bill = Billing::where('quiz_id', $quiz->id)->where('user_id', $user->id)->first();
-            if($existing_bill){
-                return BillingResource::make($existing_bill);
+            $billing = Billing::where('quiz_id', $quiz->id)->where('user_id', $user->id)->first();
+            if($billing == null){
+                if($quiz){
+                    $billing = Billing::create([
+                        'user_id'       => $user->id,
+                        'quiz_id'       => $quiz->id,
+                        'is_paid'       => false,
+                        'error_code'    => null,
+                        'error_message' => null,
+                        'amount'        => $quiz->price,
+                        'form_url'      => null,
+                    ]);
+                }
+                else{
+                    $error['error_code'] = "404";
+                    $error['message'] = "NOT_FOUND";
+                    return ErrorResource::make($error);
+                }
             }
-            if($quiz){
-                $billing = Billing::create([
-                    'user_id'       => $user->id,
-                    'quiz_id'       => $quiz->id,
-                    'is_paid'       => false,
-                    'error_code'    => null,
-                    'error_message' => null,
-                    'amount'        => $quiz->price,
-                    'form_url'      => null,
+            if($billing){
+                $client = new Client();
+                $response = $client->post('https://mpi.gov.tm/payment/rest/register.do', [
+                    'verify' => false,
+                    'connect_timeout' => 15,
+                    'timeout' => 15,
+                    'form_params' => [
+                        'password'  => 'Snd623Jhs7Psv36',
+                        'userName'  => '101211007762',
+                        'pageView'  => 'MOBILE',
+                        'sessionTimeoutSecs' => 600,
+                        'description' => 'pension_payment',
+                        'orderNumber' => $billing->id ,
+                        'amount'    => 0.1 * 100,
+                        'currency'  => '934',
+                        'language'  => 'ru',
+                        'returnUrl' => route('complete-payment', $billing->id),
+                        'failUrl'   => 'https://onlinetoleg.com.tm/payment-result/',
+                    ],
                 ]);
-                return BillingResource::make($billing);
+                $data = json_decode($response->getBody(), true);
+                if($data['errorCode'] == 0){
+                    $billing->form_url = $data['formUrl'];
+                    $billing->error_code = 'REGISTERED';
+                    $billing->save();
+                    return BillingResource::make($billing);
+                }
+                else{
+                    return $data;
+                }
             }
-            else{
-                $error['error_code'] = "404";
-                $error['message'] = "NOT_FOUND";
-                return ErrorResource::make($error);
-            }
+            $error['error_code'] = "404";
+            $error['message'] = "NOT_FOUND";
+            return ErrorResource::make($error);
+
         }
         catch(\Exception $e){
             $error['error_code'] = $e->getCode();
