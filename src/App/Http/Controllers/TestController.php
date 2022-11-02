@@ -13,4 +13,8 @@ class TestController extends Controller
         event(new MyEvent($message));
         return 'ok';
     }
+
+    public function failed(){
+        return view('payment.failed');
+    }
 }

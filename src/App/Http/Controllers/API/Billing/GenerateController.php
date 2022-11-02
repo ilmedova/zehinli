@@ -74,6 +74,8 @@ class GenerateController extends Controller
                         'error_message' => null,
                         'amount'        => $quiz->price,
                         'form_url'      => null,
+                        'status'        => 'pending',
+                        'orderNumber'   => null
                     ]);
                 }
                 else{
@@ -83,35 +85,41 @@ class GenerateController extends Controller
                 }
             }
             if($billing){
-                $client = new Client();
-                $response = $client->post('https://mpi.gov.tm/payment/rest/register.do', [
-                    'verify' => false,
-                    'connect_timeout' => 15,
-                    'timeout' => 15,
-                    'form_params' => [
-                        'password'  => 'Snd623Jhs7Psv36',
-                        'userName'  => '101211007762',
-                        'pageView'  => 'MOBILE',
-                        'sessionTimeoutSecs' => 600,
-                        'description' => 'pension_payment',
-                        'orderNumber' => $billing->id ,
-                        'amount'    => 0.1 * 100,
-                        'currency'  => '934',
-                        'language'  => 'ru',
-                        'returnUrl' => route('complete-payment', $billing->id),
-                        'failUrl'   => 'https://onlinetoleg.com.tm/payment-result/',
-                    ],
-                ]);
-                $data = json_decode($response->getBody(), true);
-                if($data['errorCode'] == 0){
-                    $billing->form_url = $data['formUrl'];
-                    $billing->error_code = 'REGISTERED';
-                    $billing->save();
-                    return BillingResource::make($billing);
+                if($billing->form_url == null){
+                    $client = new Client();
+                    $response = $client->post('https://mpi.gov.tm/payment/rest/register.do', [
+                        'verify' => false,
+                        'connect_timeout' => 15,
+                        'timeout' => 15,
+                        'form_params' => [
+                            'password'  => 'Snd623Jhs7Psv36',
+                            'userName'  => '101211007762',
+                            'pageView'  => 'DESKTOP',
+                            'sessionTimeoutSecs' => 600,
+                            'description' => 'zehinli_payment',
+                            'orderNumber' => $billing->id ,
+                            'amount'    => 0.1 * 100,
+                            'currency'  => '934',
+                            'language'  => 'ru',
+                            'returnUrl' => 'http://zehinli.com.tm/api/billing/complete-payment'.$billing->id,
+                            'failUrl'   => 'http://zehinli.com.tm/failed-payment'
+                        ],
+                    ]);
+                    $data = json_decode($response->getBody(), true);
+                    if($data['errorCode'] == 0){
+                        $billing->form_url = $data['formUrl'];
+                        $billing->error_code = 'REGISTERED';
+                        $billing->save();
+                        return $data;
+                        return BillingResource::make($billing);
+                    }
+                    else{
+                        $error['error_code'] = $data['errorCode'];
+                        $error['message'] = $data['errorMessage'];
+                        return ErrorResource::make($error);
+                    }
                 }
-                else{
-                    return $data;
-                }
+                return BillingResource::make($billing);
             }
             $error['error_code'] = "404";
             $error['message'] = "NOT_FOUND";

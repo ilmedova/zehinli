@@ -25,6 +25,7 @@ Route::get('test', [TestController::class, 'test']);
 Route::get('set-lang', [LocalizationController::class, 'setLang']);
 Route::get('import', [ImportController::class, 'import']);
 Route::post('import-from-excell', [ImportController::class, 'importdata']);
+Route::get('failed-payment', [TestController::class, 'failed'])->name('failed-payment');
 
 
 Route::get('/', function(){

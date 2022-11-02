@@ -9,5 +9,5 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/generate', [GenerateController::class, 'generate']);
 Route::post('/register-payment', [PayController::class, 'pay']);
-Route::post('/complete-payment', [PaymentController::class, 'completePayment'])->name('complete-payment');
+Route::get('/complete-payment', [PaymentController::class, 'completePayment'])->name('complete-payment');
 Route::get('/detail', [DetailController::class, 'detail']);

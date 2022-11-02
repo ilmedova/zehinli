@@ -23,7 +23,7 @@ class Billing extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'quiz_id', 'user_id', 'is_paid', 'error_code', 'error_message', 'form_url', 'amount'
+        'quiz_id', 'user_id', 'is_paid', 'error_code', 'error_message', 'form_url', 'amount', 'status', 'orderNumber'
     ];
     // protected $hidden = [];
     // protected $dates = [];
