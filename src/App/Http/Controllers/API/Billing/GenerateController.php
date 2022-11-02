@@ -108,9 +108,10 @@ class GenerateController extends Controller
                     $data = json_decode($response->getBody(), true);
                     if($data['errorCode'] == 0){
                         $billing->form_url = $data['formUrl'];
+                        $billing->orderNumber = $data['orderId'];
                         $billing->error_code = 'REGISTERED';
+                        $billing->status = 'pending';
                         $billing->save();
-                        return $data;
                         return BillingResource::make($billing);
                     }
                     else{

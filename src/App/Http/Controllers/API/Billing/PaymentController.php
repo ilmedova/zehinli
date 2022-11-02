@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\API\Billing;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\API\Billing\BillingResource;
+use App\Http\Resources\ErrorResource;
 use Domain\Billings\Models\Billing;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
@@ -54,8 +56,8 @@ class PaymentController extends Controller
      *    ),
      * )
     */
-    public function completePayment(Request $request){
-        $bill = Billing::find($request->id);
+    public function completePayment($id){
+        $bill = Billing::find($id);
         if($bill){
             $client = new Client();
             $response = $client->request('POST', 'https://mpi.gov.tm/payment/rest/getOrderStatus.do', [
@@ -65,11 +67,23 @@ class PaymentController extends Controller
                 'form_params' => [
                     'userName' => "101211007762",
                     'password' => "Snd623Jhs7Psv36",
-                    'orderId' => '8a306ff0-4700-4c24-a527-dcbb1bc199f1',
+                    'orderId' => $bill->orderNumber,
                 ]
             ]);
             $data = json_decode($response->getBody(), true);
-            return $data;
+            if($data['ErrorCode'] == 0){
+                $billing->is_paid = true;
+                $billing->status = 'paid';
+                $billing->error_code = $data['ErrorCode'];
+                $billing->error_message = $data['ErrorMessage'];
+                $billing->save();
+                return BillingResource::make($billing);
+            }
+            else{
+                $error['error_code'] = $data['ErrorCode'];
+                $error['message'] = $data['ErrorMessage'];
+                return ErrorResource::make($error);
+            }
         }
         $error['error_code'] = "404";
         $error['message'] = "NOT_FOUND";
