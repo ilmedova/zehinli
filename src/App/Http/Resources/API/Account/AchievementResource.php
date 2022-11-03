@@ -15,10 +15,17 @@ class AchievementResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'            => $this->details->id,
-            'name'          => $this->details->name,
-            'description'   => $this->details->description,
-            'xp'            => $this->details->points,
+            'id'            => $this->id,
+            'name'          => $this->name,
+            'description'   => $this->description,
+            'xp'            => $this->points,
+        ];
+    }
+
+    public function with($request)
+    {
+        return [
+            'success' => true,
         ];
     }
 }

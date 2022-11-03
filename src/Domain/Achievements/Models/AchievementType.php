@@ -2,6 +2,7 @@
 
 namespace Domain\Achievements\Models;
 
+use Assada\Achievements\Model\AchievementDetails;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
@@ -41,6 +42,9 @@ class AchievementType extends Model
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    public function achievements(){
+        return $this->hasMany(AchievementDetails::class, 'achivementtype_id', 'id');
+    }
 
     /*
     |--------------------------------------------------------------------------
