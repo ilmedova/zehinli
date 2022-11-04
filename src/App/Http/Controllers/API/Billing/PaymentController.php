@@ -80,9 +80,12 @@ class PaymentController extends Controller
                 return BillingResource::make($billing);
             }
             else{
-                $error['error_code'] = $data['ErrorCode'];
-                $error['message'] = $data['ErrorMessage'];
-                return ErrorResource::make($error);
+                $billing->is_paid = false;
+                $billing->status = 'failed';
+                $billing->error_code = $data['ErrorCode'];
+                $billing->error_message = $data['ErrorMessage'];
+                $billing->save();
+                return BillingResource::make($billing);
             }
         }
         $error['error_code'] = "404";
