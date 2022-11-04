@@ -101,7 +101,7 @@ class GenerateController extends Controller
                             'amount'    => 0.1 * 100,
                             'currency'  => '934',
                             'language'  => 'ru',
-                            'returnUrl' => 'http://zehinli.com.tm/api/billing/complete-payment',
+                            'returnUrl' => 'http://zehinli.com.tm/billing/complete-payment',
                             'failUrl'   => 'http://zehinli.com.tm/failed-payment'
                         ],
                     ]);

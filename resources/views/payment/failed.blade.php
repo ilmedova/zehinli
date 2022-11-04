@@ -2,5 +2,5 @@
 
 
 @section('content')
-    <h1>Payment failed</h1>
+    <h1 style="text-align: center; color: green">Payment Success!</h1>
 @endsection

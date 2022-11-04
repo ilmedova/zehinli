@@ -75,7 +75,7 @@ class PaymentController extends Controller
                 $bill->error_code = $data['ErrorCode'];
                 $bill->error_message = $data['ErrorMessage'];
                 $bill->save();
-                return BillingResource::make($bill);
+                return view('payment.success');
             }
             else{
                 $bill->is_paid = false;
@@ -83,7 +83,7 @@ class PaymentController extends Controller
                 $bill->error_code = $data['ErrorCode'];
                 $bill->error_message = $data['ErrorMessage'];
                 $bill->save();
-                return BillingResource::make($bill);
+                return view('payment.failed');
             }
         }
         $error['error_code'] = "404";
