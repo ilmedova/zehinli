@@ -56,8 +56,8 @@ class PaymentController extends Controller
      *    ),
      * )
     */
-    public function completePayment($id){
-        $bill = Billing::find($id);
+    public function completePayment(Request $request){
+        $bill = Billing::where('orderNumber', $request->orderId)->first();
         if($bill){
             $client = new Client();
             $response = $client->request('POST', 'https://mpi.gov.tm/payment/rest/getOrderStatus.do', [
