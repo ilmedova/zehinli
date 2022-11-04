@@ -967,25 +967,17 @@
                 "operationId": "86fd273324f88c010c57c048c2f0db2c",
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "orderId",
                         "in": "query",
-                        "description": "id",
+                        "description": "orderId",
                         "required": true,
                         "schema": {
                             "type": "string"
                         },
                         "examples": {
-                            "1": {
-                                "summary": "1",
-                                "value": "1"
-                            },
-                            "2": {
-                                "summary": "2",
-                                "value": "2"
-                            },
-                            "3": {
-                                "summary": "3",
-                                "value": "3"
+                            "ef4acd8c-8a9f-496c-9a19-7e9cfcbe9dcc": {
+                                "summary": "ef4acd8c-8a9f-496c-9a19-7e9cfcbe9dcc",
+                                "value": "ef4acd8c-8a9f-496c-9a19-7e9cfcbe9dcc"
                             }
                         }
                     },

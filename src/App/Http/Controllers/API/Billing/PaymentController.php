@@ -31,9 +31,7 @@ class PaymentController extends Controller
      *         name="orderId",
      *         required=true,
      *         @OA\Schema(type="string"),
-     *         @OA\Examples(example="1", value="1", summary="1"),
-     *         @OA\Examples(example="2", value="2", summary="2"),
-     *         @OA\Examples(example="3", value="3", summary="3"),
+     *         @OA\Examples(example="ef4acd8c-8a9f-496c-9a19-7e9cfcbe9dcc", value="ef4acd8c-8a9f-496c-9a19-7e9cfcbe9dcc", summary="ef4acd8c-8a9f-496c-9a19-7e9cfcbe9dcc")
      *     ),
      *      @OA\Parameter(
      *         description="Localization",
