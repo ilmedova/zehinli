@@ -20,5 +20,5 @@ class FirstWin extends Achievement
     /*
      * A small description for the achievement
      */
-    public $description = '';
+    public $description = 'Congratulations on your first win!';
 }

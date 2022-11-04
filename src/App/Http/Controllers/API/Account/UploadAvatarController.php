@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API\Account;
 
+use App\Achievements\ImageUploaded;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Account\UploadAvatarRequest;
 use App\Http\Resources\API\Auth\UserResource;
@@ -69,6 +70,9 @@ class UploadAvatarController extends Controller
         $user->avatar =$request->file('avatar');;
 
         $user->save();
+
+        $user->unlock(new ImageUploaded());
+
         return UserResource::make($user);
     }
 

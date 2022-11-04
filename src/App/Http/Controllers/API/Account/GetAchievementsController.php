@@ -57,9 +57,7 @@ class GetAchievementsController extends Controller
             $user_achievements_ids = $user->achievements()->get('achievement_id')->toArray();
             $q->whereIn('id', $user_achievements_ids)->take(5)->get();
         }])->get();
-        //return $achivement_types_of_user_with_achievements;
         return AchievementTypeResource::collection($achivement_types_of_user_with_achievements);
-        //return AchievementResource::collection($user->achievements);
     }
 
     /**
