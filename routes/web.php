@@ -4,6 +4,7 @@ use App\Events\MyEvent;
 use App\Events\NewEvent;
 use App\Http\Controllers\Admin\Imports\ImportController;
 use App\Http\Controllers\Admin\LocalizationController;
+use App\Http\Controllers\API\Billing\PaymentController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\ChatsController;
 use App\Mail\OTPMailer;
