@@ -26,9 +26,9 @@ class PaymentController extends Controller
      *         )
      *      ),
      *      @OA\Parameter(
-     *         description="id",
+     *         description="orderId",
      *         in="query",
-     *         name="id",
+     *         name="orderId",
      *         required=true,
      *         @OA\Schema(type="string"),
      *         @OA\Examples(example="1", value="1", summary="1"),
