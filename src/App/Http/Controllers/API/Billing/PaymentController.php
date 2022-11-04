@@ -70,20 +70,20 @@ class PaymentController extends Controller
             ]);
             $data = json_decode($response->getBody(), true);
             if($data['ErrorCode'] == 0){
-                $billing->is_paid = true;
-                $billing->status = 'paid';
-                $billing->error_code = $data['ErrorCode'];
-                $billing->error_message = $data['ErrorMessage'];
-                $billing->save();
-                return BillingResource::make($billing);
+                $bill->is_paid = true;
+                $bill->status = 'paid';
+                $bill->error_code = $data['ErrorCode'];
+                $bill->error_message = $data['ErrorMessage'];
+                $bill->save();
+                return BillingResource::make($bill);
             }
             else{
-                $billing->is_paid = false;
-                $billing->status = 'failed';
-                $billing->error_code = $data['ErrorCode'];
-                $billing->error_message = $data['ErrorMessage'];
-                $billing->save();
-                return BillingResource::make($billing);
+                $bill->is_paid = false;
+                $bill->status = 'failed';
+                $bill->error_code = $data['ErrorCode'];
+                $bill->error_message = $data['ErrorMessage'];
+                $bill->save();
+                return BillingResource::make($bill);
             }
         }
         $error['error_code'] = "404";
