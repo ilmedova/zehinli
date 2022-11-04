@@ -53,6 +53,7 @@ class BillingCrudController extends CrudController
         CRUD::setValidation(BillingRequest::class);
 
         CRUD::field('quiz_id');
+        CRUD::field('orderNumber');
         CRUD::field('user_id');
         CRUD::field('is_paid');
         CRUD::field('amount');
