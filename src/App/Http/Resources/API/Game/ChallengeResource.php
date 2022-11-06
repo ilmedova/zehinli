@@ -22,4 +22,11 @@ class ChallengeResource extends JsonResource
             'points'    => $this->points,
         ];
     }
+
+    public function with($request)
+    {
+        return [
+            'success' => true,
+        ];
+    }
 }

@@ -79,7 +79,7 @@ class ListAchievementsController extends Controller
         $user_achievements_ids = $user->achievements()->get('achievement_id')->toArray();
 
         $achievements = AchievementDetails::where('achivementtype_id', $request->category_id)
-                            ->whereIn('id', $user_achievements_ids)->orderBy('id', 'desc')
+                            ->whereIn('id', $user_achievements_ids)->orderBy('id', 'asc')
                             ->where('id', '<=', $request->last_item_id)->paginate($request->per_page ?? 10);
 
         if($achievements){

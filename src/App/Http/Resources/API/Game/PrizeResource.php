@@ -22,4 +22,11 @@ class PrizeResource extends JsonResource
             'type'      => $this->type,
         ];
     }
+
+    public function with($request)
+    {
+        return [
+            'success' => true,
+        ];
+    }
 }

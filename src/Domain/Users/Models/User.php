@@ -10,6 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Domain\Billings\Models\Billing;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Permission\Traits\HasRoles;
@@ -118,6 +119,11 @@ class User extends Authenticatable
     public function user_questions(): HasMany
     {
         return $this->hasMany(UserQuestion::class, 'user_id', 'id');
+    }
+
+    public function bills(): HasMany
+    {
+        return $this->hasMany(Billing::class, 'billing_id', 'id');
     }
 
 

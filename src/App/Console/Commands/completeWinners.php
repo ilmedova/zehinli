@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Domain\Users\Models\UserQuiz;
 use Illuminate\Console\Command;
 
 class completeWinners extends Command
@@ -27,6 +28,7 @@ class completeWinners extends Command
      */
     public function handle()
     {
+        $quiz_results = UserQuiz::whereDate('created_at', Carbon::now()->addDay(-1))->orderBy()->get();
         return Command::SUCCESS;
     }
 }
