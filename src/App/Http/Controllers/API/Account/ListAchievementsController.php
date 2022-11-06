@@ -80,7 +80,7 @@ class ListAchievementsController extends Controller
         $achievements = AchievementDetails::where('achivementtype_id', $request->category_id)
                              ->whereIn('id', $user_achievements_ids)->orderBy('id', 'asc');
 
-        if($request->last_item_id != null){
+        if($request->last_item_id){
             $achievements = $achievements->where('id', '<=', $request->last_item_id);
         }
 
