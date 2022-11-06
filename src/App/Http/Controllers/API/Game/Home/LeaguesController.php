@@ -11,6 +11,6 @@ class LeaguesController extends Controller
 {
     public function leagues(Request $request){
         $leagues = League::get();
-        return LeagueResource::collection($leagues);
+        return LeagueResource::collection($leagues)->additional(['success' => true]);
     }
 }

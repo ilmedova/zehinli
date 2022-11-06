@@ -11,7 +11,7 @@ class HistoryController extends Controller
 {
     /**
      * @OA\Get(
-     *     path="/api/billing/list-bills",
+     *     path="/api/billing/history",
      *     summary="Get list of bills",
      *     tags = {"Billing"},
      *      security={
@@ -65,7 +65,13 @@ class HistoryController extends Controller
     public function history(Request $request){
         $user = request()->user();
         $user_bills_ids = $user->bills()->get('id')->toArray();
-        $bills = Billing::whereIn('id', $user_bills_ids)->where('id', '>=', $request->last_item_id)->orderBy('created_at', 'desc')->paginate($request->per_page ?? 10);
-        return BillingResource::collection($bills);
+
+        $bills = Billing::whereIn('id', $user_bills_ids)->orderBy('created_at', 'desc');
+
+        if($request->last_item_id){
+            $bills = $bills->where('id', '>=', $request->last_item_id);
+        }
+
+        return BillingResource::collection($bills->paginate($request->per_page ?? 10));
     }
 }
