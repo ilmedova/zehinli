@@ -69,6 +69,13 @@ class AchievementDetailCrudController extends CrudController
             'model'     => "Domain\Achievements\Models\AchievementType", // foreign key model
             'attribute' => 'title', // foreign key attribute that is shown to user
         ]);
+        CRUD::addField([
+            'name'  => 'image',
+            'label' => 'Image',
+            'type'  => 'upload',
+            'upload' => true,
+            'disk'  => 'uploads'
+        ]);
     }
 
     /**
