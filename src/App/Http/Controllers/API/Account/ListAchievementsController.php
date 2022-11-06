@@ -81,12 +81,14 @@ class ListAchievementsController extends Controller
         $achievements = AchievementDetails::where('achivementtype_id', $request->category_id)
                             ->whereIn('id', $user_achievements_ids)->orderBy('id', 'asc');
 
-        if($request->last_item_id){
+        if($request->last_item_id != null){
             $achievements = $achievements->where('id', '<=', $request->last_item_id);
         }
 
+        $achievements = $achievements->paginate($request->per_page ?? 10);
+
         if($achievements){
-            return AchievementResource::collection($achievements->paginate($request->per_page ?? 10))->additional(['success' => true]);;
+            return AchievementResource::collection($achievements)->additional(['success' => true]);;
         }
         $error['error_code'] = "404";
         $error['message'] = "NOT_FOUND";
