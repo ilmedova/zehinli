@@ -18,6 +18,7 @@ class AchievementResource extends JsonResource
             'id'            => $this->id,
             'name'          => $this->name,
             'description'   => $this->description,
+            'icon'          => $this->icon,
             'xp'            => $this->points,
         ];
     }

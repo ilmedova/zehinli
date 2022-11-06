@@ -83,10 +83,10 @@ class ListAchievementsController extends Controller
                             ->where('id', '<=', $request->last_item_id)->paginate($request->per_page ?? 10);
 
         if($achievements){
-            return AchievementResource::collection($achievements);
+            return AchievementResource::collection($achievements)->additional(['success' => true]);;
         }
         $error['error_code'] = "404";
         $error['message'] = "NOT_FOUND";
-        return ErrorResource::make($error);
+        return ErrorResource::make($error)->additional(['success' => false]);;
     }
 }
