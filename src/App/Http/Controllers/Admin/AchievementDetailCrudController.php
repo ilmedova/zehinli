@@ -70,8 +70,8 @@ class AchievementDetailCrudController extends CrudController
             'attribute' => 'title', // foreign key attribute that is shown to user
         ]);
         CRUD::addField([
-            'name'  => 'image',
-            'label' => 'Image',
+            'name'  => 'icon',
+            'label' => 'Icon',
             'type'  => 'upload',
             'upload' => true,
             'disk'  => 'uploads'
