@@ -81,7 +81,7 @@ class ListAchievementsController extends Controller
                              ->whereIn('id', $user_achievements_ids)->orderBy('id', 'asc');
 
         if($request->last_item_id){
-            $achievements = $achievements->where('id', '<=', $request->last_item_id);
+            $achievements = $achievements->where('id', '>', $request->last_item_id);
         }
 
         if($achievements){

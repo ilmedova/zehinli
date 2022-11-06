@@ -66,7 +66,7 @@ class ChallengesController extends Controller
         $challenges = Challenge::orderBy('id', 'asc');
 
         if($request->last_item_id){
-            $challenges = $challenges->where('id', '<=', $request->last_item_id);
+            $challenges = $challenges->where('id', '>', $request->last_item_id);
         }
         return ChallengeResource::collection($challenges->paginate($request->per_page ?? 10))->additional(['success' => true]);
     }
