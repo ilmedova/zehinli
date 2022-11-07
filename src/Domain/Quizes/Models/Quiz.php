@@ -89,7 +89,6 @@ class Quiz extends Model
 
     public function scopeThisWeek($query)
     {
-
         return $query->whereBetween('from', [Carbon::now('GMT+5')->startOfWeek(), Carbon::now('GMT+5')->endOfWeek()]);
     }
 

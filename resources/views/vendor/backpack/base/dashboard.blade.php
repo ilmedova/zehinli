@@ -2,11 +2,6 @@
 
 @php
     use Backpack\CRUD\app\Library\Widget;
-    // for ($days_backwards = 30; $days_backwards >= 0; $days_backwards--) {
-    //     $users[] = \Domain\Users\Models\User::whereDate('created_at', today()->subDays($days_backwards))->get();
-    // }
-
-    // dd($users[30]);
 
     Widget::add([
         'type'    => 'div',
@@ -169,43 +164,23 @@
                   <table class="table table-responsive-sm table-bordered">
                     <thead>
                       <tr>
-                        <th>Username</th>
-                        <th>Date registered</th>
-                        <th>Role</th>
-                        <th>Status</th>
+                        <th>Day</th>
+                        <th>Quiz</th>
+                        <th>Date</th>
+                        <th>Users participated</th>
+                        <th>Winners</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>Pompeius René</td>
-                        <td>2012/01/01</td>
-                        <td>Member</td>
-                        <td><span class="badge badge-success">Active</span></td>
-                      </tr>
-                      <tr>
-                        <td>Paĉjo Jadon</td>
-                        <td>2012/02/01</td>
-                        <td>Staff</td>
-                        <td><span class="badge badge-danger">Banned</span></td>
-                      </tr>
-                      <tr>
-                        <td>Micheal Mercurius</td>
-                        <td>2012/02/01</td>
-                        <td>Admin</td>
-                        <td><span class="badge badge-secondary">Inactive</span></td>
-                      </tr>
-                      <tr>
-                        <td>Ganesha Dubhghall</td>
-                        <td>2012/03/01</td>
-                        <td>Member</td>
-                        <td><span class="badge badge-warning">Pending</span></td>
-                      </tr>
-                      <tr>
-                        <td>Hiroto Šimun</td>
-                        <td>2012/01/21</td>
-                        <td>Staff</td>
-                        <td><span class="badge badge-success">Active</span></td>
-                      </tr>
+                        @foreach (Domain\Quizes\Models\Quiz::with('user_quizzes')->thisWeek()->get() as $quiz)
+                            <tr>
+                                <td>{{ $quiz->day }}</td>
+                                <td>{{ $quiz->title }}</td>
+                                <td>{{ $quiz->from }}</td>
+                                <td>{{ count($quiz->user_quizzes()) }}</td>
+                                <td>0</td>
+                            </tr>
+                        @endforeach
                     </tbody>
                   </table>
                   <ul class="pagination">
