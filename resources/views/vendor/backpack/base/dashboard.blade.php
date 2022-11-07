@@ -177,7 +177,7 @@
                                 <td>{{ $quiz->day }}</td>
                                 <td>{{ $quiz->title }}</td>
                                 <td>{{ $quiz->from }}</td>
-                                <td>{{ count($quiz->user_quizzes()) }}</td>
+                                <td>{{ count($quiz->user_quizzes) }}</td>
                                 <td>0</td>
                             </tr>
                         @endforeach
