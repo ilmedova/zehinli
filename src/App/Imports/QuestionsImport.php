@@ -18,6 +18,8 @@ class QuestionsImport implements OnEachRow
      */
     public function onRow(Row $row)
     {
+        app()->setLocale('tk');
+
         $category = Category::where('name', (string)$row[2])->first();
         if($category == null){
             $category = Category::create([
@@ -27,7 +29,7 @@ class QuestionsImport implements OnEachRow
 
         $question = Question::create([
             'index'     => (integer)$row[1],
-            'xp'        => 0,
+            'xp'        => (integer)$row[13],
             'text'      => (string)$row[3],
             'category_id'   => $category->id,
             'type'          => 'simple'
@@ -35,45 +37,63 @@ class QuestionsImport implements OnEachRow
 
         $variant1 = Variant::create([
             'question_id'   => $question->id,
-            'text'          => (string)$row[4],
-            'type'          => 'simple',
-            'is_correct'    => false
-        ]);
-
-        $variant2 = Variant::create([
-            'question_id'   => $question->id,
             'text'          => (string)$row[5],
             'type'          => 'simple',
             'is_correct'    => false
         ]);
 
-        $variant3 = Variant::create([
-            'question_id'   => $question->id,
-            'text'          => (string)$row[6],
-            'type'          => 'simple',
-            'is_correct'    => false
-        ]);
 
-        $variant4 = Variant::create([
+        $variant2 = Variant::create([
             'question_id'   => $question->id,
             'text'          => (string)$row[7],
             'type'          => 'simple',
             'is_correct'    => false
         ]);
 
-        if((integer)$row[8] == 1){
+        $variant3 = Variant::create([
+            'question_id'   => $question->id,
+            'text'          => (string)$row[9],
+            'type'          => 'simple',
+            'is_correct'    => false
+        ]);
+
+        $variant4 = Variant::create([
+            'question_id'   => $question->id,
+            'text'          => (string)$row[11],
+            'type'          => 'simple',
+            'is_correct'    => false
+        ]);
+
+        app()->setLocale('ru');
+
+        $question->text = (string)$row[4];
+        $question->save();
+
+        $variant1->text = (string)$row[6];
+        $variant1->save();
+
+        $variant2->text = (string)$row[8];
+        $variant2->save();
+
+        $variant3->text = (string)$row[10];
+        $variant3->save();
+
+        $variant4->text = (string)$row[12];
+        $variant4->save();
+
+        if((integer)$row[14] == 1){
             $variant1->is_correct = true;
             $variant1->save();
         }
-        if((integer)$row[8] == 2){
+        if((integer)$row[14] == 2){
             $variant2->is_correct = true;
             $variant2->save();
         }
-        if((integer)$row[8] == 3){
+        if((integer)$row[14] == 3){
             $variant3->is_correct = true;
             $variant3->save();
         }
-        if((integer)$row[8] == 4){
+        if((integer)$row[14] == 4){
             $variant4->is_correct = true;
             $variant4->save();
         }
