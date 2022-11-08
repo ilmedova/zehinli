@@ -14,18 +14,14 @@ class QuestionArrayItemResource extends JsonResource
      */
     public function toArray($request)
     {
+        $text = json_decodde($this['text']);
         return [
             'id'        => $this['id'],
             //'text'      => $this['text'],
-            'text'      => getTextTranslations(app()->getLocale()),
+            'text'      => $text[app()->getLocale()],
             'index'     => $this['index'],
             'xp'        => $this['xp'],
             'variants'  => VariantArrayItemResource::collection($this['variants'])
         ];
-    }
-
-    public function getTranslations($locale){
-        $text = json_decodde($this['text']);
-        return $text[$locale];
     }
 }
