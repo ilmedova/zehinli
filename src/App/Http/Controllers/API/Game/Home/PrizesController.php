@@ -70,6 +70,6 @@ class PrizesController extends Controller
             $prizes = $prizes->where('id', '>', $request->last_item_id);
         }
 
-        return PrizeResource::collection($prizes->paginate($request->per_page ?? 10));
+        return PrizeResource::collection($prizes->paginate($request->per_page ?? 10))->additional(['success' => true]);
     }
 }
