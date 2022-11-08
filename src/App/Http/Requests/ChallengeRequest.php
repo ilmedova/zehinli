@@ -28,7 +28,7 @@ class ChallengeRequest extends FormRequest
             'icon'          => 'required',
             'points'        => 'required',
             'title'         => 'required',
-            'description'   => 'required'
+            'text'          => 'required'
         ];
     }
 
