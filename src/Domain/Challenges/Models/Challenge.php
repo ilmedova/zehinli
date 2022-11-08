@@ -59,4 +59,22 @@ class Challenge extends Model
     | MUTATORS
     |--------------------------------------------------------------------------
     */
+    public function setIconAttribute($value)
+    {
+        $attribute_name = "icon";
+        $disk = "public";
+        $destination_path = "/uploads/challenges";
+
+        $this->uploadFileToDisk($value, $attribute_name, $disk, $destination_path);
+
+    // return $this->attributes[{$attribute_name}]; // uncomment if this is a translatable field
+    }
+
+    public static function boot()
+    {
+        parent::boot();
+        static::deleting(function($obj) {
+            !is_null($obj->image) && \Storage::disk('public')->delete($obj->icon);
+        });
+    }
 }

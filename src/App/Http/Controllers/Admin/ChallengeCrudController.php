@@ -63,7 +63,9 @@ class ChallengeCrudController extends CrudController
         CRUD::addField([
             'name'  => 'icon',
             'label' => 'Icon',
-            'type'  => 'upload'
+            'type'  => 'upload',
+            'upload' => true,
+            'disk'  => 'uploads'
         ]);
     }
 
