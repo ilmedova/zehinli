@@ -75,16 +75,21 @@ class QuestionCrudController extends CrudController
             'label' => 'Index',
             'type'  => 'number'
         ]);
+        CRUD::addField([
+            'name'  => 'category_id',
+            'label' => 'Category',
+            'type'  => 'number'
+        ]);
         CRUD::field('xp');
         CRUD::field('type');
-        CRUD::addField([   // SelectMultiple = n-n relationship (with pivot table)
-            'label'     => "Category",
-            'type'      => 'select',
-            'name'      => 'category_id', // the method that defines the relationship in your Model
-            'entity'    => 'category', // the method that defines the relationship in your Model
-            'model'     => "Domain\Questions\Models\Question", // foreign key model
-            'attribute' => 'name', // foreign key attribute that is shown to user
-        ]);
+        // CRUD::addField([   // SelectMultiple = n-n relationship (with pivot table)
+        //     'label'     => "Category",
+        //     'type'      => 'select',
+        //     'name'      => 'category_id', // the method that defines the relationship in your Model
+        //     'entity'    => 'category', // the method that defines the relationship in your Model
+        //     'model'     => "Domain\Questions\Models\Question", // foreign key model
+        //     'attribute' => 'name', // foreign key attribute that is shown to user
+        // ]);
     }
 
     /**
