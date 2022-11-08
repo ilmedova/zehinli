@@ -7,6 +7,7 @@
     "require": {
         "php": "^7.2|^8.0",
         "assada/laravel-achievements": "^2.5",
+        "backpack/backupmanager": "^4.0",
         "backpack/filemanager": "^2.0",
         "backpack/logmanager": "^4.0",
         "backpack/permissionmanager": "^6.0",
