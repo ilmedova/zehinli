@@ -17,7 +17,7 @@ class QuestionArrayItemResource extends JsonResource
         return [
             'id'        => $this['id'],
             //'text'      => $this['text'],
-            'text'      => $this->getTextTranslations(app()->getLocale()),
+            'text'      => getTextTranslations(app()->getLocale()),
             'index'     => $this['index'],
             'xp'        => $this['xp'],
             'variants'  => VariantArrayItemResource::collection($this['variants'])
