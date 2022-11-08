@@ -17,10 +17,15 @@ class QuestionArrayItemResource extends JsonResource
         return [
             'id'        => $this['id'],
             //'text'      => $this['text'],
-            'text'      => $this->getTranslations('text', app()->getLocale()),
+            'text'      => $this->getTextTranslations(app()->getLocale()),
             'index'     => $this['index'],
             'xp'        => $this['xp'],
             'variants'  => VariantArrayItemResource::collection($this['variants'])
         ];
+    }
+
+    public function getTranslations($locale){
+        $text = json_decodde($this['text']);
+        return $text[$locale];
     }
 }
