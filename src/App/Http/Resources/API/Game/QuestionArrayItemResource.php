@@ -14,7 +14,7 @@ class QuestionArrayItemResource extends JsonResource
      */
     public function toArray($request)
     {
-        $text = json_decodde($this['text']);
+        $text = json_decode($this['text']);
         return [
             'id'        => $this['id'],
             //'text'      => $this['text'],
