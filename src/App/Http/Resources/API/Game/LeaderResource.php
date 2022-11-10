@@ -15,10 +15,10 @@ class LeaderResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'        => $this->id,
-            'avatar'    => $this->avatar,
-            'name'      => $this->name,
-            'surname'   => $this->surname
+            'id'        => $this['id'],
+            'avatar'    => $this['avatar'],
+            'name'      => $this['name'],
+            'surname'   => $this['surname']
         ];
     }
 }
