@@ -123,7 +123,7 @@ class User extends Authenticatable
 
     public function bills(): HasMany
     {
-        return $this->hasMany(Billing::class, 'billing_id', 'id');
+        return $this->hasMany(Billing::class);
     }
 
 
