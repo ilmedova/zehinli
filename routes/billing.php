@@ -12,3 +12,4 @@ Route::post('/generate', [GenerateController::class, 'generate']);
 Route::post('/register-payment', [PayController::class, 'pay']);
 Route::get('/list-bills', [HistoryController::class, 'history']);
 Route::get('/detail', [DetailController::class, 'detail']);
+Route::get('/history', [HistoryController::class, 'history']);
