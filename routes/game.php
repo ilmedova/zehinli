@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\API\Game\Home\ChallengesController;
+use App\Http\Controllers\API\Game\Home\LeaderboardController;
+use App\Http\Controllers\API\Game\Home\LeaguesController;
 use App\Http\Controllers\API\Game\Home\MainScreenController;
 use App\Http\Controllers\API\Game\Home\PrizesController;
 use App\Http\Controllers\API\Game\Quizes\DetailController;
@@ -17,3 +19,5 @@ Route::post('/quiz-end', [EndQuizController::class, 'end']);
 Route::get('/quiz-details', [DetailController::class, 'detail']);
 Route::get('/list-challenges', [ChallengesController::class, 'challenges']);
 Route::get('/list-prizes', [PrizesController::class, 'prizes']);
+Route::get('/list-leagues', [LeaguesController::class, 'leagues']);
+Route::get('/leaderboard', [LeaderboardController::class, 'leaderboard']);

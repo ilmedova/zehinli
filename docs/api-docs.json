@@ -958,13 +958,13 @@
                 ]
             }
         },
-        "/api/billing/list-bills": {
+        "/api/billing/history": {
             "get": {
                 "tags": [
                     "Billing"
                 ],
                 "summary": "Get list of bills",
-                "operationId": "b77860f7e1aa3fb4a9d9c4c2ba83f8eb",
+                "operationId": "98c1e6ebf6b763fb49f4307c802a3cd5",
                 "parameters": [
                     {
                         "name": "last_item_id",
@@ -1193,6 +1193,218 @@
                             }
                         }
                     },
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/game/leaderboard": {
+            "get": {
+                "tags": [
+                    "HomePage - Game"
+                ],
+                "summary": "Get list of prizes",
+                "operationId": "e0a6cf95351350538f8048cb8caeb998",
+                "parameters": [
+                    {
+                        "name": "league_id",
+                        "in": "query",
+                        "description": "league_id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "last_item_id",
+                        "in": "query",
+                        "description": "last_item_id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "per_page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "cursor",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "next": {
+                                "summary": "next",
+                                "value": "next"
+                            },
+                            "previous": {
+                                "summary": "previous",
+                                "value": "previous"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/game/list-leagues": {
+            "get": {
+                "tags": [
+                    "HomePage - Game"
+                ],
+                "summary": "Get list of leagues",
+                "operationId": "b8aaeee64e0fee39c84907682ecdfcb8",
+                "parameters": [
                     {
                         "name": "X-Localization",
                         "in": "header",
@@ -1750,6 +1962,46 @@
                         "bearerAuth": []
                     }
                 ]
+            }
+        },
+        "/api/web/leaderboard": {
+            "get": {
+                "tags": [
+                    "Web"
+                ],
+                "summary": "Get leaderboard of given league_id",
+                "operationId": "2f684254f5adcb8f88dcd2f5a2e138a5",
+                "parameters": [
+                    {
+                        "name": "league_id",
+                        "in": "query",
+                        "description": "league_id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
             }
         },
         "/api/quote/get-random": {

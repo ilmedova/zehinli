@@ -5,6 +5,7 @@ use App\Events\NewEvent;
 use App\Http\Controllers\Admin\Imports\ImportController;
 use App\Http\Controllers\Admin\LocalizationController;
 use App\Http\Controllers\API\Billing\PaymentController;
+use App\Http\Controllers\API\Game\Web\LeaderboardController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\ChatsController;
 use App\Mail\OTPMailer;
@@ -28,6 +29,8 @@ Route::get('import', [ImportController::class, 'import']);
 Route::post('import-from-excell', [ImportController::class, 'importdata']);
 Route::get('failed-payment', [TestController::class, 'failed'])->name('failed-payment');
 Route::get('/billing/complete-payment', [PaymentController::class, 'completePayment'])->name('complete-payment');
+Route::get('/api/web/leaderboard', [LeaderboardController::class, 'leaderboard']);
+Route::get('/api/web/leagues', [LeaguesController::class, 'leagues']);
 
 Route::get('/', function(){
     return view('welcome');
