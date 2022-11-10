@@ -72,6 +72,6 @@ class HistoryController extends Controller
             $bills = $bills->where('id', '>', $request->last_item_id);
         }
 
-        return BillingResource::collection($bills->paginate($request->per_page ?? 10));
+        return BillingResource::collection($bills->paginate($request->per_page ?? 10))->additional(['success'=>true]);
     }
 }
