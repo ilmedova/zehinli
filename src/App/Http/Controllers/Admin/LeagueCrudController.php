@@ -16,8 +16,6 @@ class LeagueCrudController extends CrudController
     use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\UpdateOperation;
-    use \Backpack\CRUD\app\Http\Controllers\Operations\DeleteOperation;
-    use \Backpack\CRUD\app\Http\Controllers\Operations\ShowOperation;
 
     /**
      * Configure the CrudPanel object. Apply settings to all operations.
@@ -49,7 +47,14 @@ class LeagueCrudController extends CrudController
         CRUD::column('index_4');
         CRUD::column('index_5');
         CRUD::column('default');
-
+        CRUD::addColumn([
+            'name'  => 'users',
+            'label' => 'Users of league',
+            'type'  => 'closure',
+            'function' => function($entry) {
+                return count($entry->users);
+            }
+        ]);
     }
 
     /**

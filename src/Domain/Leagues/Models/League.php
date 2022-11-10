@@ -4,7 +4,9 @@ namespace Domain\Leagues\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
+use Domain\Users\Models\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class League extends Model
 {
@@ -41,6 +43,15 @@ class League extends Model
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    /**
+     * Get all of the users for the League
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
 
     /*
     |--------------------------------------------------------------------------
