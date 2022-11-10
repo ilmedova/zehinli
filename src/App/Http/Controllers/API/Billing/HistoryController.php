@@ -65,6 +65,7 @@ class HistoryController extends Controller
     public function history(Request $request){
         $user = request()->user();
         $user_bills_ids = $user->bills()->get('id')->toArray();
+        return $user_bills_ids;
 
         $bills = Billing::whereIn('id', $user_bills_ids)->orderBy('created_at', 'desc');
 
