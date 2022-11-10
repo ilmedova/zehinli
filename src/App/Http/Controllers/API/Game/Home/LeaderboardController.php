@@ -84,7 +84,7 @@ class LeaderboardController extends Controller
         $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->get();
         if($request->last_item_id){
             $last_index = $leaders->search(function($leader) {
-                return $user->id === $request->last_item_id;
+                return $leader->id === $request->last_item_id;
             });
             $leaders = $leaders->toArray();
             switch($request->cursor){
