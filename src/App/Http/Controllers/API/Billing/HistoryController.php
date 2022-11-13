@@ -69,7 +69,7 @@ class HistoryController extends Controller
         $bills = Billing::whereIn('id', $user_bills_ids)->orderBy('created_at', 'desc');
 
         if($request->last_item_id){
-            $bills = $bills->where('id', '>', $request->last_item_id);
+            $bills = $bills->where('id', '<', $request->last_item_id);
         }
 
         return BillingResource::collection($bills->paginate($request->per_page ?? 10))->additional(['success'=>true]);
