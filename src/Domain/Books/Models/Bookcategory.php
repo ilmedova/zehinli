@@ -3,11 +3,14 @@
 namespace Domain\Books\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Bookcategory extends Model
 {
     use CrudTrait;
+    use HasTranslations;
 
     /*
     |--------------------------------------------------------------------------
@@ -19,9 +22,14 @@ class Bookcategory extends Model
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
-    // protected $fillable = [];
+    protected $fillable = [
+        'name'
+    ];
     // protected $hidden = [];
     // protected $dates = [];
+    protected $translatable = [
+        'name'
+    ];
 
     /*
     |--------------------------------------------------------------------------
@@ -34,6 +42,15 @@ class Bookcategory extends Model
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    /**
+     * Get all of the comments for the Bookcategory
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function books(): HasMany
+    {
+        return $this->hasMany(Book::class);
+    }
 
     /*
     |--------------------------------------------------------------------------

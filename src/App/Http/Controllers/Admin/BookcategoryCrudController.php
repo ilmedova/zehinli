@@ -17,7 +17,6 @@ class BookcategoryCrudController extends CrudController
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\UpdateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\DeleteOperation;
-    use \Backpack\CRUD\app\Http\Controllers\Operations\ShowOperation;
 
     /**
      * Configure the CrudPanel object. Apply settings to all operations.
@@ -40,8 +39,6 @@ class BookcategoryCrudController extends CrudController
     protected function setupListOperation()
     {
         CRUD::column('name');
-        CRUD::column('created_at');
-        CRUD::column('updated_at');
 
         /**
          * Columns can be defined using the fluent syntax or array syntax:
@@ -60,7 +57,11 @@ class BookcategoryCrudController extends CrudController
     {
         CRUD::setValidation(BookcategoryRequest::class);
 
-        CRUD::field('name');
+        CRUD::addField([
+            'name' => 'name',
+            'type'  => 'text',
+            'label' => 'Name'
+        ]);
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:

@@ -17,7 +17,6 @@ class BookCrudController extends CrudController
     use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\UpdateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\DeleteOperation;
-    use \Backpack\CRUD\app\Http\Controllers\Operations\ShowOperation;
 
     /**
      * Configure the CrudPanel object. Apply settings to all operations.
@@ -26,6 +25,9 @@ class BookCrudController extends CrudController
      */
     public function setup()
     {
+        if(backpack_user()->hasPermissionTo('books')){
+            $this->crud->denyAccess(['delete', 'edit']);
+        }
         CRUD::setModel(\Domain\Books\Models\Book::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/book');
         CRUD::setEntityNameStrings('book', 'books');
@@ -39,13 +41,21 @@ class BookCrudController extends CrudController
      */
     protected function setupListOperation()
     {
-        CRUD::column('name');
-        CRUD::column('description');
-        CRUD::column('image');
-        CRUD::column('file');
-        CRUD::column('bookcategory_id');
-        CRUD::column('created_at');
-        CRUD::column('updated_at');
+        $this->crud->addColumns([
+            [
+                'name'  => 'name',
+                'type'  => 'text',
+                'label' => 'Name'
+            ],
+            [
+                'name'      => 'bookcategory_id',
+                'entity'    => 'bookcategory',
+                'type'      => 'select',
+                'model'     => 'Domain\Books\Models\Bookcategory',
+                'label'     => 'Category',
+                'attribute' => 'name'
+            ]
+        ]);
 
         /**
          * Columns can be defined using the fluent syntax or array syntax:
@@ -64,11 +74,40 @@ class BookCrudController extends CrudController
     {
         CRUD::setValidation(BookRequest::class);
 
-        CRUD::field('name');
-        CRUD::field('description');
-        CRUD::field('image');
-        CRUD::field('file');
-        CRUD::field('bookcategory_id');
+        $this->crud->addFields([
+            [
+                'name'  => 'name',
+                'type'  => 'text',
+                'label' => 'Name'
+            ],
+            [
+                'name'  => 'description',
+                'type'  => 'textarea',
+                'label' => 'Description'
+            ],
+            [
+                'name'      => 'image',
+                'label'     => 'Image',
+                'type'      => 'upload',
+                'upload'    => true,
+                'disk'      => 'uploads'
+            ],
+            [
+                'name'      => 'file',
+                'label'     => 'File',
+                'type'      => 'upload',
+                'upload'    => true,
+                'disk'      => 'uploads'
+            ],
+            [
+                'name'      => 'bookcategory_id',
+                'entity'    => 'bookcategory',
+                'type'      => 'select',
+                'model'     => 'Domain\Books\Models\Bookcategory',
+                'label'     => 'Category',
+                'attribute' => 'name'
+            ]
+        ]);
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:

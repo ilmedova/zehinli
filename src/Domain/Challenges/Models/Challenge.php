@@ -74,7 +74,7 @@ class Challenge extends Model
     {
         parent::boot();
         static::deleting(function($obj) {
-            !is_null($obj->image) && \Storage::disk('public')->delete($obj->icon);
+            !is_null($obj->icon) && \Storage::disk('public')->delete($obj->icon);
         });
     }
 }
