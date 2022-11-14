@@ -34,4 +34,6 @@ Route::group([
     Route::crud('user-question', 'UserQuestionCrudController');
     Route::crud('achievement-type', 'AchievementTypeCrudController');
     Route::crud('billing', 'BillingCrudController');
+    Route::crud('book', 'BookCrudController');
+    Route::crud('bookcategory', 'BookcategoryCrudController');
 }); // this should be the absolute last line of this file

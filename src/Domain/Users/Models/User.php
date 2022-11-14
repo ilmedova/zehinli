@@ -59,7 +59,8 @@ class User extends Authenticatable
         'rank_progress',
         'total_xp',
         'device',
-        'avatar'
+        'avatar',
+        'fcm_token'
     ];
 
     protected $registerableFields = [

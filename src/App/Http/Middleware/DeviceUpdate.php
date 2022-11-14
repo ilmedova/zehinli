@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use Domain\Users\Models\User;
 use Illuminate\Http\Request;
 
 class DeviceUpdate
@@ -19,6 +20,12 @@ class DeviceUpdate
         $user = $request->user();
         if($user){
             $user->device = ($request->hasHeader('X-device')) ? $request->header('X-device') : 'android';
+            $user_with_token = User::where('fcm_token', $request->header('X-fcm-token'))->first();
+            if($user_with_token){
+                $user_with_token->fcm_token = null;
+                $user_with_token->save();
+            }
+            $user->fcm_token = ($request->hasHeader('X-fcm-token')) ? $request->header('X-fcm-token') : null;
         }
         return $next($request);
     }
