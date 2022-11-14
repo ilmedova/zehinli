@@ -60,7 +60,8 @@ class User extends Authenticatable
         'total_xp',
         'device',
         'avatar',
-        'fcm_token'
+        'fcm_token',
+        'median_xp'
     ];
 
     protected $registerableFields = [

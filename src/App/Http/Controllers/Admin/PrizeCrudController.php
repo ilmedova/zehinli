@@ -41,6 +41,7 @@ class PrizeCrudController extends CrudController
     {
         CRUD::column('quiz_id');
         CRUD::column('title');
+        CRUD::field('place');
         CRUD::addColumn([
             'name'  => 'image',
             'label' => 'Image',
@@ -75,6 +76,7 @@ class PrizeCrudController extends CrudController
             'disk'  => 'uploads'
         ]);
         CRUD::field('amount');
+        CRUD::field('place');
         CRUD::field('type');
         CRUD::field('main_screen');
         CRUD::addField([

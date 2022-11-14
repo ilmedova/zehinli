@@ -108,6 +108,7 @@ class RegisterController extends Controller
         $data['rank_progress'] = 0;
         $data['current_xp'] = 0;
         $data['total_xp'] = 0;
+        $data['median_xp'] = 0;
 
         $user->fill($data);
         $user->save();

@@ -2,7 +2,10 @@
 
 namespace App\Console\Commands;
 
+use Domain\Leagues\Models\League;
+use Domain\Users\Models\User;
 use Domain\Users\Models\UserQuiz;
+use Domain\Wins\Models\Win;
 use Illuminate\Console\Command;
 
 class completeWinners extends Command
@@ -28,7 +31,19 @@ class completeWinners extends Command
      */
     public function handle()
     {
-        $quiz_results = UserQuiz::whereDate('created_at', Carbon::now()->addDay(-1))->orderBy()->get();
+        $quiz_results = UserQuiz::with('user')->whereDate('created_at', Carbon::now()->addDay(-1))
+                        ->orderBy('right_count', 'desc')->orderBy('time_spent', 'desc')->take(1000)->get();
+        for($i=0; $i<count($quiz_results);$i++){
+            Win::create([
+                'userquiz_id'   => $quiz_results[$i]->id,
+                'place'         => $i+1
+            ]);
+            $user = User::find($quiz_results[$i]->user_id);
+            $user->median_xp = ($user->median_xp + $quiz_results[$i]->actual_xp)/2;
+            $league = League::orderBy('from', 'asc')->where('from', '<=', $user->median_xp)->where('to', '>=', $user->median_xp)->first();
+            $user->league_id = $league->id;
+            $user->save();
+        }
         return Command::SUCCESS;
     }
 }

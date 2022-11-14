@@ -94,6 +94,7 @@ class ConfirmOTPController extends Controller
                 $otp->status = true;
                 $user->tokens()->delete();
                 $user->device = $request->header('X-device');
+                $user->fcm_token = $request->header('X-fcm-token');
                 $user->save();
                 $user->token = $user->createToken('auth_token')->plainTextToken;
                 return UserResource::make($user);
