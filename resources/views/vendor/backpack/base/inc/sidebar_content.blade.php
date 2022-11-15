@@ -55,7 +55,7 @@
     <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-book"></i> Books</a>
     <ul class="nav-dropdown-items">
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('bookcategory') }}"><i class="nav-icon la la-book"></i>Book Categories</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('book') }}"><i class="nav-icon la la-notebook"></i> Books</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('book') }}"><i class="nav-icon la la-book"></i> Books</a></li>
     </ul>
 </li>
 
