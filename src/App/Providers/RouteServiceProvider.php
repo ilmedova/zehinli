@@ -34,22 +34,22 @@ class RouteServiceProvider extends ServiceProvider
                 'prefix' => 'api',
             ], function () {
 
-                Route::middleware(['api','localization'])
+                Route::middleware(['api','localization', 'device'])
                 ->prefix('auth')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/auth.php'));
 
-                Route::middleware(['api','localization', 'auth:sanctum'])
+                Route::middleware(['api','localization', 'auth:sanctum', 'device'])
                 ->prefix('account')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/account.php'));
 
-                Route::middleware(['api','localization', 'auth:sanctum'])
+                Route::middleware(['api','localization', 'auth:sanctum', 'device'])
                 ->prefix('game')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/game.php'));
 
-                Route::middleware(['api','localization', 'auth:sanctum'])
+                Route::middleware(['api','localization', 'auth:sanctum', 'device'])
                 ->prefix('billing')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/billing.php'));
@@ -57,7 +57,7 @@ class RouteServiceProvider extends ServiceProvider
             });
 
 
-            Route::middleware(['api','localization'])
+            Route::middleware(['api','localization', 'device'])
                 ->prefix('api')
                 ->group(base_path('routes/api.php'));
 
