@@ -1147,6 +1147,237 @@
                 ]
             }
         },
+        "/api/books": {
+            "get": {
+                "tags": [
+                    "Books"
+                ],
+                "summary": "Get list of books",
+                "operationId": "cde0351a1cab51a5f3dd2e9607f1d13a",
+                "parameters": [
+                    {
+                        "name": "last_item_id",
+                        "in": "query",
+                        "description": "last_item_id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "category_id",
+                        "in": "query",
+                        "description": "category_id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "per_page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/books/categories": {
+            "get": {
+                "tags": [
+                    "Books"
+                ],
+                "summary": "Get list of book categories",
+                "operationId": "774ee65f89bf324bb50ac084d23ce872",
+                "parameters": [
+                    {
+                        "name": "last_item_id",
+                        "in": "query",
+                        "description": "last_item_id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "per_page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/game/list-challenges": {
             "get": {
                 "tags": [

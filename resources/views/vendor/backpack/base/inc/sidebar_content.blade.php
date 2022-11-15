@@ -1,6 +1,6 @@
 <!-- This file is used to store sidebar items, starting with Backpack\Base 0.9.0 -->
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('dashboard') }}"><i class="la la-speed nav-icon"></i> {{ trans('backpack::base.dashboard') }}</a></li>
-
+<li class='nav-item'><a class='nav-link' href='{{ backpack_url('billing') }}'><i class='nav-icon la la-question'></i> Billings</a></li>
 <!-- Users, Roles, Permissions -->
 <li class="nav-item nav-dropdown">
     <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Authentication</a>
@@ -35,7 +35,7 @@
             <ul class="nav-dropdown-items">
                 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('category') }}"><i class="nav-icon la la-border-all"></i> Categories</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('question') }}"><i class="nav-icon la la-question"></i> Questions</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ backpack_url('variant') }}"><i class="nav-icon la la-list"></i> Variants</a></li>
+                {{-- <li class="nav-item"><a class="nav-link" href="{{ backpack_url('variant') }}"><i class="nav-icon la la-list"></i> Variants</a></li> --}}
             </ul>
         </li>
         <!-- Results -->
@@ -43,13 +43,21 @@
             <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Results</a>
             <ul class="nav-dropdown-items">
                 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-quiz') }}"><i class="nav-icon la la-clipboard"></i> Quiz results</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ backpack_url('win') }}"><i class="nav-icon la la-question"></i> Wins</a></li>
                 {{-- <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-question') }}"><i class="nav-icon la la-question"></i> User questions</a></li> --}}
             </ul>
         </li>
     </ul>
 </li>
 
-
+<!-- Books -->
+<li class="nav-item nav-dropdown">
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-book"></i> Books</a>
+    <ul class="nav-dropdown-items">
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('bookcategory') }}"><i class="nav-icon la la-book"></i>Book Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('book') }}"><i class="nav-icon la la-notebook"></i> Books</a></li>
+    </ul>
+</li>
 
 <!-- Achievements -->
 <li class="nav-item nav-dropdown">
@@ -63,10 +71,4 @@
 
 <li class='nav-item'><a class='nav-link' href='{{ backpack_url('setting') }}'><i class='nav-icon la la-cog'></i> <span>Settings</span></a></li>
 <li class='nav-item'><a class='nav-link' href='{{ backpack_url('log') }}'><i class='nav-icon la la-terminal'></i> Logs</a></li>
-
-
-<li class='nav-item'><a class='nav-link' href='{{ backpack_url('billing') }}'><i class='nav-icon la la-question'></i> Billings</a></li>
 <li class='nav-item'><a class='nav-link' href='{{ backpack_url('backup') }}'><i class='nav-icon la la-hdd-o'></i> Backups</a></li>
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('bookcategory') }}"><i class="nav-icon la la-question"></i> Bookcategories</a></li>
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('book') }}"><i class="nav-icon la la-question"></i> Books</a></li>
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('win') }}"><i class="nav-icon la la-question"></i> Wins</a></li>

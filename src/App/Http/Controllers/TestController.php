@@ -14,7 +14,8 @@ class TestController extends Controller
         // $message = json_encode(['message' => $request->message]);
         // event(new MyEvent($message));
         // return 'ok';
-        return QuestionResource::collection(Question::with('variants')->get());
+
+        return 'ok';
     }
 
     public function failed(){

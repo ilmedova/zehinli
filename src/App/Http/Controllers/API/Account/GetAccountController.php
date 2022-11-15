@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\Account;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\Auth\UserResource;
 use Illuminate\Http\Request;
+use Services\FCM\FcmNotification;
 
 class GetAccountController extends Controller
 {
@@ -47,6 +48,16 @@ class GetAccountController extends Controller
 
     public function account(Request $request){
         $user = $request->user();
+
+
+        $notification = new FcmNotification();
+        $notification_body = [
+            'title' => 'Hello!',
+            'body' => 'Hello world!'
+        ];
+        $notification->send($user->fcm_token, $notification_body);
+
+
         return UserResource::make($user);
     }
 }

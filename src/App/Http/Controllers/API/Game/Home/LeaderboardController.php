@@ -96,17 +96,4 @@ class LeaderboardController extends Controller
         }
         return LeaderResource::collection($leaders)->additional(['success' => true]);
     }
-    /**
-     * @OA\Get(
-     *     path="/api/web/leagues",
-     *     summary="Get a list of leagues",
-     *     tags = {"Web"},
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *         )
-     *     ),
-     * )
-    */
 }
