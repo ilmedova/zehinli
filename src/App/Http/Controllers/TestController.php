@@ -11,11 +11,11 @@ use Domain\Questions\Models\Question;
 class TestController extends Controller
 {
     public function test(Request $request){
-        // $message = json_encode(['message' => $request->message]);
-        // event(new MyEvent($message));
-        // return 'ok';
+        $message = json_encode(['message' => $request->message]);
+        event(new MyEvent($message));
+        return $message;
 
-        return 'ok';
+        //return 'ok';
     }
 
     public function failed(){

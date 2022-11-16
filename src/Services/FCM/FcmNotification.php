@@ -7,13 +7,12 @@ use Kreait\Firebase\Messaging\CloudMessage;
 
 class FcmNotification
 {
-    public function send($device_token, $notification_body){
+    public function send($device_token, $notification_body, $data){
         $messaging = app('firebase.messaging');
 
-
         $message = CloudMessage::withTarget('token', $device_token)
-            ->withNotification($notification_body);
-            //->withData($data); // optional
+            ->withNotification($notification_body)
+            ->withData($data); // optional
 
         $messaging->send($message);
     }

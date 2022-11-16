@@ -50,7 +50,10 @@ class completeWinners extends Command
                 'title' => 'Hello!',
                 'body' => 'Hello world!'
             ];
-            $notification->send($user->fcm_token, $notification_body);
+            $data = [
+                id, title, body, image
+            ];
+            $notification->send($user->fcm_token, $notification_body, $data);
         }
 
         return Command::SUCCESS;

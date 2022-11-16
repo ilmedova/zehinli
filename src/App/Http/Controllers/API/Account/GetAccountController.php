@@ -50,12 +50,12 @@ class GetAccountController extends Controller
         $user = $request->user();
 
 
-        $notification = new FcmNotification();
-        $notification_body = [
-            'title' => 'Hello!',
-            'body' => 'Hello world!'
-        ];
-        $notification->send($user->fcm_token, $notification_body);
+        // $notification = new FcmNotification();
+        // $notification_body = [
+        //     'title' => 'Hello!',
+        //     'body' => 'Hello world!'
+        // ];
+        // $notification->send($user->fcm_token, $notification_body);
 
 
         return UserResource::make($user);

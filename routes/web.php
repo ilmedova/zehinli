@@ -33,5 +33,5 @@ Route::get('/api/web/leaderboard', [LeaderboardController::class, 'leaderboard']
 Route::get('/api/web/leagues', [LeaguesController::class, 'leagues']);
 
 Route::get('/', function(){
-    return view('welcome');
+    return view('index');
 });
