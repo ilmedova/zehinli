@@ -11,7 +11,7 @@ class FcmNotification
         $messaging = app('firebase.messaging');
 
 
-        $message = CloudMessage::withTarget($device_token, $device_token)
+        $message = CloudMessage::withTarget('token', $device_token)
             ->withNotification($notification_body);
             //->withData($data); // optional
 
