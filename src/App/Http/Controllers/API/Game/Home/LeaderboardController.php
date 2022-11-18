@@ -26,10 +26,10 @@ class LeaderboardController extends Controller
      *         @OA\Examples(example="1", value="1", summary="1"),
      *         @OA\Examples(example="2", value="2", summary="2"),
      *    ),
-     *      @OA\Parameter(
-     *         description="last_item_id",
+     *    @OA\Parameter(
+     *         description="page",
      *         in="query",
-     *         name="last_item_id",
+     *         name="page",
      *         required=false,
      *         @OA\Schema(type="integer"),
      *         @OA\Examples(example="1", value="1", summary="1"),
@@ -81,23 +81,7 @@ class LeaderboardController extends Controller
      * )
     */
     public function leaderboard(Request $request){
-        $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->take(100)->get();
-        if($request->last_item_id){
-            $last_index = $leaders->search(function($leader) {
-                return $leader->id === request()->last_item_id;
-            });
-            $leaders = $leaders->toArray();
-            switch($request->cursor){
-                case 'previous':
-                    $leaders = array_slice($leaders, $last_index-$request->per_page, $request->per_page);
-                case 'next':
-                    $leaders = array_slice($leaders, $last_index, $request->per_page);
-            }
-        }
-        else{
-            $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->take($request->per_page)->get();
-            $leaders = $leaders->toArray();
-        }
+        $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->paginate($request->per_page ?? 10);
         return LeaderResource::collection($leaders)->additional(['success' => true]);
     }
 }

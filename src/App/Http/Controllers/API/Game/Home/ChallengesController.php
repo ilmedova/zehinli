@@ -18,9 +18,9 @@ class ChallengesController extends Controller
      *          {"bearerAuth": {}}
      *      },
      *      @OA\Parameter(
-     *         description="last_item_id",
+     *         description="page",
      *         in="query",
-     *         name="last_item_id",
+     *         name="page",
      *         required=false,
      *         @OA\Schema(type="integer"),
      *         @OA\Examples(example="1", value="1", summary="1"),
@@ -63,11 +63,7 @@ class ChallengesController extends Controller
      * )
     */
     public function challenges(Request $request){
-        $challenges = Challenge::orderBy('id', 'asc');
-
-        if($request->last_item_id){
-            $challenges = $challenges->where('id', '>', $request->last_item_id);
-        }
-        return ChallengeResource::collection($challenges->paginate($request->per_page ?? 10))->additional(['success' => true]);
+        $challenges = Challenge::orderBy('id', 'asc')->paginate($request->per_page ?? 10);
+        return ChallengeResource::collection($challenges)->additional(['success' => true]);
     }
 }

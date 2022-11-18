@@ -18,9 +18,9 @@ class CategoriesController extends Controller
      *          {"bearerAuth": {}}
      *      },
      *      @OA\Parameter(
-     *         description="last_item_id",
+     *         description="page",
      *         in="query",
-     *         name="last_item_id",
+     *         name="page",
      *         required=false,
      *         @OA\Schema(type="integer"),
      *         @OA\Examples(example="1", value="1", summary="1"),
@@ -63,10 +63,7 @@ class CategoriesController extends Controller
      * )
     */
     public function categories(Request $request){
-        $bookcategories = Bookcategory::orderBy('id', 'asc');
-        if($request->last_item_id){
-            $bookcategories = $bookcategories->where('id', '>', $request->last_item_id);
-        }
-        return BookcategoryResource::collection($bookcategories->paginate($request->per_page ?? 10))->additional(['success' => true]);;
+        $bookcategories = Bookcategory::orderBy('id', 'asc')->paginate($request->per_page ?? 10);
+        return BookcategoryResource::collection($bookcategories)->additional(['success' => true]);
     }
 }

@@ -18,9 +18,9 @@ class BooksController extends Controller
      *          {"bearerAuth": {}}
      *      },
      *      @OA\Parameter(
-     *         description="last_item_id",
+     *         description="page",
      *         in="query",
-     *         name="last_item_id",
+     *         name="page",
      *         required=false,
      *         @OA\Schema(type="integer"),
      *         @OA\Examples(example="1", value="1", summary="1"),
@@ -72,10 +72,7 @@ class BooksController extends Controller
      * )
     */
     public function books(Request $request){
-        $books  = Book::where('bookcategory_id', $request->category_id)->orderBy('id', 'asc');
-        if($request->last_item_id){
-            $books = $books->where('id', '>', $request->last_item_id);
-        }
-        return BookResource::collection($books->paginate($request->per_page ?? 10))->additional(['success' => true]);
+        $books  = Book::where('bookcategory_id', $request->category_id)->orderBy('id', 'asc')->paginate($request->per_page ?? 10);
+        return BookResource::collection($books)->additional(['success' => true]);
     }
 }

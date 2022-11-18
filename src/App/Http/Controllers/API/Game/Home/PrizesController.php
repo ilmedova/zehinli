@@ -63,13 +63,7 @@ class PrizesController extends Controller
      * )
     */
     public function prizes(Request $request){
-
-        $prizes = Prize::where('main_screen', 1)->orderBy('id', 'asc');
-
-        if($request->last_item_id){
-            $prizes = $prizes->where('id', '>', $request->last_item_id);
-        }
-
-        return PrizeResource::collection($prizes->paginate($request->per_page ?? 10))->additional(['success' => true]);
+        $prizes = Prize::where('main_screen', 1)->orderBy('id', 'asc')->paginate($request->per_page ?? 10);
+        return PrizeResource::collection($prizes)->additional(['success' => true]);
     }
 }

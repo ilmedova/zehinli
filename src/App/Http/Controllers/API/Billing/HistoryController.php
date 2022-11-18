@@ -18,9 +18,9 @@ class HistoryController extends Controller
      *          {"bearerAuth": {}}
      *      },
      *      @OA\Parameter(
-     *         description="last_item_id",
+     *         description="page",
      *         in="query",
-     *         name="last_item_id",
+     *         name="page",
      *         required=false,
      *         @OA\Schema(type="integer"),
      *         @OA\Examples(example="1", value="1", summary="1"),
@@ -66,12 +66,8 @@ class HistoryController extends Controller
         $user = $request->user();
         $user_bills_ids = $user->bills()->get('id')->toArray();
 
-        $bills = Billing::whereIn('id', $user_bills_ids)->orderBy('created_at', 'desc');
+        $bills = Billing::whereIn('id', $user_bills_ids)->orderBy('created_at', 'desc')->paginate($request->per_page ?? 10);
 
-        if($request->last_item_id){
-            $bills = $bills->where('id', '<', $request->last_item_id);
-        }
-
-        return BillingResource::collection($bills->paginate($request->per_page ?? 10))->additional(['success'=>true]);
+        return BillingResource::collection($bills)->additional(['success'=>true]);
     }
 }

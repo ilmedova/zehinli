@@ -247,9 +247,9 @@
                         }
                     },
                     {
-                        "name": "last_item_id",
+                        "name": "page",
                         "in": "query",
-                        "description": "last_item_id",
+                        "description": "page",
                         "required": false,
                         "schema": {
                             "type": "integer"
@@ -1065,9 +1065,9 @@
                 "operationId": "98c1e6ebf6b763fb49f4307c802a3cd5",
                 "parameters": [
                     {
-                        "name": "last_item_id",
+                        "name": "page",
                         "in": "query",
-                        "description": "last_item_id",
+                        "description": "page",
                         "required": false,
                         "schema": {
                             "type": "integer"
@@ -1254,9 +1254,9 @@
                 "operationId": "cde0351a1cab51a5f3dd2e9607f1d13a",
                 "parameters": [
                     {
-                        "name": "last_item_id",
+                        "name": "page",
                         "in": "query",
-                        "description": "last_item_id",
+                        "description": "page",
                         "required": false,
                         "schema": {
                             "type": "integer"
@@ -1379,9 +1379,9 @@
                 "operationId": "774ee65f89bf324bb50ac084d23ce872",
                 "parameters": [
                     {
-                        "name": "last_item_id",
+                        "name": "page",
                         "in": "query",
-                        "description": "last_item_id",
+                        "description": "page",
                         "required": false,
                         "schema": {
                             "type": "integer"
@@ -1485,9 +1485,9 @@
                 "operationId": "c255ba703ffcf25aa4c34818375b212c",
                 "parameters": [
                     {
-                        "name": "last_item_id",
+                        "name": "page",
                         "in": "query",
-                        "description": "last_item_id",
+                        "description": "page",
                         "required": false,
                         "schema": {
                             "type": "integer"
@@ -1610,9 +1610,9 @@
                         }
                     },
                     {
-                        "name": "last_item_id",
+                        "name": "page",
                         "in": "query",
-                        "description": "last_item_id",
+                        "description": "page",
                         "required": false,
                         "schema": {
                             "type": "integer"
@@ -2305,6 +2305,44 @@
                         "name": "league_id",
                         "in": "query",
                         "description": "league_id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "per_page",
                         "required": false,
                         "schema": {
                             "type": "integer"

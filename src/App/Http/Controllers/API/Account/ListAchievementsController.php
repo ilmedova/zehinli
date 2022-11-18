@@ -28,9 +28,9 @@ class ListAchievementsController extends Controller
      *         @OA\Examples(example="2", value="2", summary="2"),
      *    ),
      *      @OA\Parameter(
-     *         description="last_item_id",
+     *         description="page",
      *         in="query",
-     *         name="last_item_id",
+     *         name="page",
      *         required=false,
      *         @OA\Schema(type="integer"),
      *         @OA\Examples(example="1", value="1", summary="1"),
@@ -78,17 +78,13 @@ class ListAchievementsController extends Controller
         $user_achievements_ids = $user->achievements()->get('achievement_id')->toArray();
 
         $achievements = AchievementDetails::where('achivementtype_id', $request->category_id)
-                             ->whereIn('id', $user_achievements_ids)->orderBy('id', 'asc');
-
-        if($request->last_item_id){
-            $achievements = $achievements->where('id', '>', $request->last_item_id);
-        }
+                            ->whereIn('id', $user_achievements_ids)->orderBy('id', 'asc')->paginate($request->per_page ?? 10);
 
         if($achievements){
-            return AchievementResource::collection($achievements->paginate($request->per_page ?? 10))->additional(['success' => true]);
+            return AchievementResource::collection($achievements)->additional(['success' => true]);
         }
-        $error['error_code'] = "404";
-        $error['message'] = "NOT_FOUND";
+        $error['error_code'] = "500";
+        $error['message'] = "EMPTY ARRAY! NOTHING IN THE LIST";
         return ErrorResource::make($error)->additional(['success' => false]);;
     }
 }
