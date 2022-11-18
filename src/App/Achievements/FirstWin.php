@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Achievements;
 
 use Assada\Achievements\Achievement;
+use Services\FCM\FcmNotification;
 
 /**
  * Class Registered
@@ -21,4 +22,11 @@ class FirstWin extends Achievement
      * A small description for the achievement
      */
     public $description = 'Congratulations on your first win!';
+
+    public function whenUnlocked($progress)
+    {
+        $user = auth()->user();
+        $notification_sender = new FcmNotification();
+
+    }
 }
