@@ -34,6 +34,7 @@ class completeWinners extends Command
     {
         $quiz_results = UserQuiz::with('user')->whereDate('created_at', Carbon::now()->addDay(-1))
                         ->orderBy('right_count', 'desc')->orderBy('time_spent', 'desc')->take(1000)->get();
+        $notification_sender = new FcmNotification();
         for($i=0; $i < count($quiz_results); $i++){
             Win::create([
                 'userquiz_id'   => $quiz_results[$i]->id,
@@ -45,15 +46,17 @@ class completeWinners extends Command
             $user->league_id = $league->id;
             $user->save();
 
-            $notification = new FcmNotification();
             $notification_body = [
                 'title' => 'Hello!',
                 'body' => 'Hello world!'
             ];
             $data = [
-                id, title, body, image
+                'id'    => '',
+                'title' => '',
+                'body'  => '',
+                'image' => ''
             ];
-            $notification->send($user->fcm_token, $notification_body, $data);
+            $notification_sender->send($user->fcm_token, $notification_body, $data);
         }
 
         return Command::SUCCESS;

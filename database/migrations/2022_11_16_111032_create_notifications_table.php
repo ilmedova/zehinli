@@ -20,6 +20,8 @@ return new class extends Migration
             $table->text('title')->nullable();
             $table->text('body')->nullable();
             $table->string('image')->nullable();
+            $table->enum('type', ['achievement','place'])->nullable()->default('achievement');
+            $table->text('value')->nullable();
             $table->timestamps();
         });
     }

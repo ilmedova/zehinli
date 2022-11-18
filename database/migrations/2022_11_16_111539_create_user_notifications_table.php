@@ -15,6 +15,8 @@ return new class extends Migration
     {
         Schema::create('user_notifications', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreignId('notification_id')->references('id')->on('notifications')->onDelete('cascade');
             $table->timestamps();
         });
     }

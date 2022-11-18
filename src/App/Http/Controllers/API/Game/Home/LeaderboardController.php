@@ -94,6 +94,10 @@ class LeaderboardController extends Controller
                     $leaders = array_slice($leaders, $last_index, $request->per_page);
             }
         }
+        else{
+            $leaders = $leaders->toArray();
+            $leaders = array_slice($leaders, 0, $request->per_page);
+        }
         return LeaderResource::collection($leaders)->additional(['success' => true]);
     }
 }

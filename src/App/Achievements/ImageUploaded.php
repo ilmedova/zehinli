@@ -21,4 +21,9 @@ class ImageUploaded extends Achievement
      * A small description for the achievement
      */
     public $description = 'Congratulations you have uploaded your image!';
+
+    public function whenUnlocked($progress)
+    {
+
+    }
 }
