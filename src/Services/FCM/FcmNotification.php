@@ -7,6 +7,9 @@ use Kreait\Firebase\Messaging\CloudMessage;
 
 class FcmNotification
 {
+    /**
+     * Send notification for given user's device_token with notification_body and data.
+     */
     public function send($device_token, $notification_body, $data){
         $messaging = app('firebase.messaging');
 

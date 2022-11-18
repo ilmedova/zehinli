@@ -16,7 +16,7 @@ class completeWinners extends Command
      *
      * @var string
      */
-    protected $signature = 'command:name';
+    protected $signature = 'winners:generate';
 
     /**
      * The console command description.

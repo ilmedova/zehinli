@@ -81,7 +81,7 @@ class LeaderboardController extends Controller
      * )
     */
     public function leaderboard(Request $request){
-        $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->get();
+        $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->take(100)->get();
         if($request->last_item_id){
             $last_index = $leaders->search(function($leader) {
                 return $leader->id === request()->last_item_id;
@@ -95,8 +95,8 @@ class LeaderboardController extends Controller
             }
         }
         else{
+            $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->take($request->per_page)->get();
             $leaders = $leaders->toArray();
-            $leaders = array_slice($leaders, 0, $request->per_page);
         }
         return LeaderResource::collection($leaders)->additional(['success' => true]);
     }

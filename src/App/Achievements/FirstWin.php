@@ -18,6 +18,8 @@ class FirstWin extends Achievement
      */
     public $name = 'FirstWin';
 
+    public $points = 5;
+
     /*
      * A small description for the achievement
      */
@@ -27,6 +29,5 @@ class FirstWin extends Achievement
     {
         $user = auth()->user();
         $notification_sender = new FcmNotification();
-
     }
 }

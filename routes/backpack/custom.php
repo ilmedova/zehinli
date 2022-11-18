@@ -37,4 +37,5 @@ Route::group([
     Route::crud('book', 'BookCrudController');
     Route::crud('bookcategory', 'BookcategoryCrudController');
     Route::crud('win', 'WinCrudController');
+    Route::crud('notification', 'NotificationCrudController');
 }); // this should be the absolute last line of this file
