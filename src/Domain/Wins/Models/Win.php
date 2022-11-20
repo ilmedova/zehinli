@@ -3,11 +3,15 @@
 namespace Domain\Wins\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Domain\Users\Models\UserQuiz;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 class Win extends Model
 {
     use CrudTrait;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -30,12 +34,19 @@ class Win extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     /*
     |--------------------------------------------------------------------------
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    public function userquiz(){
+        return $this->belongsTo(UserQuiz::class, 'userquiz_id');
+    }
 
     /*
     |--------------------------------------------------------------------------

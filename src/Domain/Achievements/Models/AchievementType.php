@@ -6,11 +6,14 @@ use Assada\Achievements\Model\AchievementDetails;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 class AchievementType extends Model
 {
     use CrudTrait;
     use HasTranslations;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -36,6 +39,10 @@ class AchievementType extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     /*
     |--------------------------------------------------------------------------

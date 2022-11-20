@@ -11,9 +11,12 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Domain\Billings\Models\Billing;
+use Domain\Wins\Models\Win;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Permission\Traits\HasRoles;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 
 /**
@@ -40,6 +43,9 @@ class User extends Authenticatable
     use CrudTrait;
     use HasRoles;
     use Achiever;
+    use LogActivities;
+
+
 
     /*
     |--------------------------------------------------------------------------
@@ -89,6 +95,10 @@ class User extends Authenticatable
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     public function getRegisterableFields(){
         return $this->requestFields;

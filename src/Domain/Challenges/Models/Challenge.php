@@ -5,11 +5,14 @@ namespace Domain\Challenges\Models;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 class Challenge extends Model
 {
     use CrudTrait;
     use HasTranslations;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -35,6 +38,10 @@ class Challenge extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     /*
     |--------------------------------------------------------------------------

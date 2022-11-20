@@ -7,6 +7,8 @@ use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Domain\Quizes\Models\Quiz;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 /**
  * @OA\Schema(
@@ -24,6 +26,7 @@ class Prize extends Model
 {
     use HasTranslations;
     use CrudTrait;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -49,6 +52,10 @@ class Prize extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     /*
     |--------------------------------------------------------------------------

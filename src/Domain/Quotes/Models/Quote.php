@@ -6,11 +6,14 @@ use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 class Quote extends Model
 {
     use HasTranslations;
     use CrudTrait;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -36,6 +39,10 @@ class Quote extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     /*
     |--------------------------------------------------------------------------

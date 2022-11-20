@@ -8,11 +8,14 @@ use Domain\Users\Models\UserQuestion;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 class Question extends Model
 {
     use CrudTrait;
     use HasTranslations;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -48,6 +51,11 @@ class Question extends Model
         return '<a class="btn btn-success text-light btn-link" href="/import" data-toggle="tooltip">
         <span class="la la-file-excel-o"></span>
         Import imaged questions</a>';
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
     }
 
     /*

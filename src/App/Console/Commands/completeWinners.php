@@ -3,11 +3,13 @@
 namespace App\Console\Commands;
 
 use Domain\Leagues\Models\League;
+use Domain\Notifications\Models\Notification;
 use Domain\Users\Models\User;
 use Domain\Users\Models\UserQuiz;
 use Domain\Wins\Models\Win;
 use Illuminate\Console\Command;
 use Services\FCM\FcmNotification;
+use Services\OTP\SMS;
 
 class completeWinners extends Command
 {
@@ -16,14 +18,14 @@ class completeWinners extends Command
      *
      * @var string
      */
-    protected $signature = 'winners:generate';
+    protected $signature = 'winners-daily:finish';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Command description';
+    protected $description = 'Make winners of yesterdays quiz';
 
     /**
      * Execute the console command.
@@ -33,8 +35,9 @@ class completeWinners extends Command
     public function handle()
     {
         $quiz_results = UserQuiz::with('user')->whereDate('created_at', Carbon::now()->addDay(-1))
-                        ->orderBy('right_count', 'desc')->orderBy('time_spent', 'desc')->take(1000)->get();
+                        ->orderBy('right_count', 'desc')->orderBy('time_spent', 'desc')->take(15)->get();
         $notification_sender = new FcmNotification();
+        $sms_sender = new SMS();
         for($i=0; $i < count($quiz_results); $i++){
             Win::create([
                 'userquiz_id'   => $quiz_results[$i]->id,
@@ -47,16 +50,12 @@ class completeWinners extends Command
             $user->save();
 
             $notification_body = [
-                'title' => 'Hello!',
-                'body' => 'Hello world!'
+                'title' => 'Siz utdunyz!',
+                'body' => 'Utushynyz bilen gutlayarys!'
             ];
-            $data = [
-                'id'    => '',
-                'title' => '',
-                'body'  => '',
-                'image' => ''
-            ];
+            $notification = Notification::first();
             $notification_sender->send($user->fcm_token, $notification_body, $data);
+            $sms_sender->sendOtpSMS('Sizi utush bilen gutlayaryn! Siz Zehinli basleshikde ' . $i+1 . '-nji(y) yere mynasyp boldunyz!');
         }
 
         return Command::SUCCESS;

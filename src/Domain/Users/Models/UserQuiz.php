@@ -8,10 +8,13 @@ use Domain\Prizes\Models\Prize;
 use Domain\Quizes\Models\Quiz;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 class UserQuiz extends Model
 {
     use CrudTrait;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -34,6 +37,10 @@ class UserQuiz extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     /*
     |--------------------------------------------------------------------------

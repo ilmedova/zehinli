@@ -25,6 +25,7 @@
         "phpoffice/phpspreadsheet": "^1.25",
         "predis/predis": "^2.0",
         "pusher/pusher-php-server": "7.0.2",
+        "spatie/laravel-activitylog": "^4.7",
         "spatie/laravel-translatable": "^6.0"
     },
     "require-dev": {

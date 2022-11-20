@@ -4,10 +4,13 @@ namespace Domain\Users\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 class UserQuestion extends Model
 {
     use CrudTrait;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -30,6 +33,10 @@ class UserQuestion extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     /*
     |--------------------------------------------------------------------------

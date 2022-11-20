@@ -10,11 +10,14 @@ use Domain\Users\Models\UserQuiz;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 class Quiz extends Model
 {
     use CrudTrait;
     use HasTranslations;
+    use LogActivities;
 
     /*
     |--------------------------------------------------------------------------
@@ -52,6 +55,10 @@ class Quiz extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults();
+    }
 
     /*
     |--------------------------------------------------------------------------
