@@ -54,6 +54,6 @@ class LeaguesController extends Controller
             $league['leaders'] = $leaders;
             array_push($final_response, $league);
         }
-        return APILeagueResource::collection($leagues)->additional(['success' => true]);
+        return APILeagueResource::collection($final_response)->additional(['success' => true]);
     }
 }
