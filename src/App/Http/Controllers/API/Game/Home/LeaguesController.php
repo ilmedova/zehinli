@@ -50,7 +50,7 @@ class LeaguesController extends Controller
         $leagues = League::get()->toArray();
         $final_response = [];
         foreach($leagues as $league){
-            $leaders = User::where('league_id', $league['id'])->orderBy('total_xp', 'desc')->paginate($request->per_page ?? 10);
+            $leaders = User::where('league_id', $league['id'])->orderBy('total_xp', 'desc')->take(3)->get();
             $league['leaders'] = $leaders;
             array_push($final_response, $league);
         }
