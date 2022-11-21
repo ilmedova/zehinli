@@ -23,8 +23,8 @@ class APILeaderResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'leaders'               => $this->leaders,
-            'lead_position_holders' => $this->lead_position_holders
+            'leaders'               => LeaderResource::collection($this->leaders),
+            'lead_position_holders' => LeaderResource::collection($this->lead_position_holders)
         ];
     }
 }
