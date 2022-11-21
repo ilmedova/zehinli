@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\API\Game\Home\APILeagueResource;
 use App\Http\Resources\API\Game\LeagueResource;
 use Domain\Leagues\Models\League;
+use Domain\Users\Models\User;
 use Illuminate\Http\Request;
 
 class LeaguesController extends Controller
