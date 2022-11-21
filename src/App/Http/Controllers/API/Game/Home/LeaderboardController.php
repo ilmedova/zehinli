@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\API\Game\Home;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\API\Game\APILeaderResource;
+use App\Http\Resources\API\Game\LeaderResource;
 use Domain\Users\Models\User;
 use Illuminate\Http\Request;
 
@@ -73,7 +73,6 @@ class LeaderboardController extends Controller
     */
     public function leaderboard(Request $request){
         $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->paginate($request->per_page ?? 10);
-        $lead_position_holders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->take('3')->get();
-        return APILeaderResource::collection($leaders, $lead_position_holders)->additional(['success' => true]);
+        return LeaderResource::collection($leaders, $lead_position_holders)->additional(['success' => true]);
     }
 }

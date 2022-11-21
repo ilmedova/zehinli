@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API\Game\Home;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\API\Game\Home\APILeagueResource;
 use App\Http\Resources\API\Game\LeagueResource;
 use Domain\Leagues\Models\League;
 use Illuminate\Http\Request;
@@ -45,7 +46,13 @@ class LeaguesController extends Controller
      * )
     */
     public function leagues(Request $request){
-        $leagues = League::get();
-        return LeagueResource::collection($leagues)->additional(['success' => true]);
+        $leagues = League::get()->toArray();
+        $final_response = [];
+        foreach($leagues as $league){
+            $leaders = User::where('league_id', $league['id'])->orderBy('total_xp', 'desc')->paginate($request->per_page ?? 10);
+            $league['leaders'] = $leaders;
+            array_push($final_response, $league);
+        }
+        return APILeagueResource::collection($leagues)->additional(['success' => true]);
     }
 }
