@@ -73,6 +73,6 @@ class LeaderboardController extends Controller
     */
     public function leaderboard(Request $request){
         $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->paginate($request->per_page ?? 10);
-        return LeaderResource::collection($leaders, $lead_position_holders)->additional(['success' => true]);
+        return LeaderResource::collection($leaders)->additional(['success' => true]);
     }
 }

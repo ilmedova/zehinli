@@ -16,7 +16,7 @@ class APILeagueResource extends JsonResource
     {
         return [
             'id'        => $this['id'],
-            'name'      => $this['name'],
+            'name'      => $this['name'][app()->getLocale()],
             'leaders'   => LeaderResource::collection($this['leaders'])
         ];
     }
