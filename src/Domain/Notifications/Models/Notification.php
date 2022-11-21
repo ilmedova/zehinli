@@ -25,7 +25,7 @@ class Notification extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'title', 'body', 'image'
+        'title', 'body', 'image', 'type', 'value'
     ];
     // protected $hidden = [];
     // protected $dates = [];

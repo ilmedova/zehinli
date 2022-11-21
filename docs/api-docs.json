@@ -1648,25 +1648,6 @@
                         }
                     },
                     {
-                        "name": "cursor",
-                        "in": "query",
-                        "description": "cursor",
-                        "required": false,
-                        "schema": {
-                            "type": "string"
-                        },
-                        "examples": {
-                            "next": {
-                                "summary": "next",
-                                "value": "next"
-                            },
-                            "previous": {
-                                "summary": "previous",
-                                "value": "previous"
-                            }
-                        }
-                    },
-                    {
                         "name": "X-Localization",
                         "in": "header",
                         "description": "Localization",

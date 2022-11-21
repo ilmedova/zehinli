@@ -5,6 +5,7 @@ namespace Domain\Leagues\Models;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Domain\Users\Models\User;
+use Domain\Wins\Models\Win;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Activitylog\LogOptions;
@@ -58,6 +59,10 @@ class League extends Model
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
+    }
+
+    public function wins(){
+        return $this->hasMany(Win::class);
     }
 
     /*

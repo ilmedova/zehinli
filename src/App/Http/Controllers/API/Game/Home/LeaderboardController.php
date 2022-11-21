@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\API\Game\Home;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\API\Game\LeaderResource;
+use App\Http\Resources\API\Game\APILeaderResource;
 use Domain\Users\Models\User;
 use Illuminate\Http\Request;
 
@@ -44,15 +44,6 @@ class LeaderboardController extends Controller
      *         @OA\Examples(example="1", value="1", summary="1"),
      *         @OA\Examples(example="2", value="2", summary="2"),
      *    ),
-     *      @OA\Parameter(
-     *         description="cursor",
-     *         in="query",
-     *         name="cursor",
-     *         required=false,
-     *         @OA\Schema(type="string"),
-     *         @OA\Examples(example="next", value="next", summary="next"),
-     *         @OA\Examples(example="previous", value="previous", summary="previous"),
-     *    ),
      *     @OA\Parameter(
      *         description="Localization",
      *         in="header",
@@ -82,6 +73,7 @@ class LeaderboardController extends Controller
     */
     public function leaderboard(Request $request){
         $leaders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->paginate($request->per_page ?? 10);
-        return LeaderResource::collection($leaders)->additional(['success' => true]);
+        $lead_position_holders = User::where('league_id', $request->league_id)->orderBy('total_xp', 'desc')->take('3')->get();
+        return APILeaderResource::collection($leaders, $lead_position_holders)->additional(['success' => true]);
     }
 }

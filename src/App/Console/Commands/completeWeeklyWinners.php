@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Domain\Leagues\Models\League;
 use Domain\Wins\Models\Win;
 use Illuminate\Console\Command;
 
@@ -28,12 +29,11 @@ class completeWeeklyWinners extends Command
      */
     public function handle()
     {
-        $winners = Win::with(['userquiz' => function($q){
-            $user = request()->user();
-            $user_achievements_ids = $user->achievements()->get('achievement_id')->toArray();
-            $q->whereIn('id', $user_achievements_ids)->take(5)->get();
-        }])
-                    ->whereDate('created_at', '<',  Carbon::now()->addDay(-1))->whereDate('created_at', '>',  Carbon::now()->addDay(-8))->get();
+        $leagues = League::get();
+        foreach($leagues as $league){
+
+        }
+        //$winners = Win::with()->whereDate('created_at', '<',  Carbon::now()->addDay(-1))->whereDate('created_at', '>',  Carbon::now()->addDay(-8))->get();
         return Command::SUCCESS;
     }
 }

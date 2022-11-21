@@ -3,6 +3,7 @@
 namespace Domain\Wins\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Domain\Leagues\Models\League;
 use Domain\Users\Models\UserQuiz;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\LogOptions;
@@ -24,7 +25,7 @@ class Win extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'userquiz_id', 'place'
+        'userquiz_id', 'place', 'league_id'
     ];
     // protected $hidden = [];
     // protected $dates = [];
@@ -46,6 +47,10 @@ class Win extends Model
     */
     public function userquiz(){
         return $this->belongsTo(UserQuiz::class, 'userquiz_id');
+    }
+
+    public function league(){
+        return $this->belongsTo(League::class, 'league_id');
     }
 
     /*
