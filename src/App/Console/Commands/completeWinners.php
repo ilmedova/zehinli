@@ -46,7 +46,10 @@ class completeWinners extends Command
                 Win::create([
                     'userquiz_id'   => $quiz_results[$i]->id,
                     'place'         => $i + 1,
-                    'league_id'     => $current_league->id
+                    'league_id'     => $current_league->id,
+                    'type'          => 'daily',
+                    'user_id'       => $quiz_results[$i]->user_id,
+                    'earned_xp'     => $quiz_results[$i]->actual_xp
                 ]);
                 $user = User::find($quiz_results[$i]->user_id);
                 $user->median_xp = ($user->median_xp + $quiz_results[$i]->actual_xp)/2;
@@ -61,7 +64,7 @@ class completeWinners extends Command
                 $notification = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
                 $notification_sender->send($user->fcm_token, $notification_body, $data);
                 if($i > 0 && $i < 4){
-                    $sms_sender->sendOtpSMS('Sizi utush bilen gutlayaryn! Siz Zehinli basleshikde ' . $i+1 . '-nji yere mynasyp boldunyz!');
+                    $sms_sender->sendOtpSMS('Sizi utush bilen gutlayaryn! Siz Zehinli basleshikde ' . $i+1 . '-nji yere mynasyp boldunyz! Bayragynyzy almak uchin biz bilen habarlashyn!');
                 }
             }
         }

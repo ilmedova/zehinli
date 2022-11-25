@@ -138,6 +138,11 @@ class User extends Authenticatable
         return $this->hasMany(Billing::class);
     }
 
+    public function wins(): HasMany
+    {
+        return $this->hasMany(Win::class);
+    }
+
 
      /*
     |--------------------------------------------------------------------------

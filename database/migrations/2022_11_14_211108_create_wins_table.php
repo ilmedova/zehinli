@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('wins', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('userquiz_id')->references('id')->on('user_quizzes');
+            $table->foreignId('userquiz_id')->nullable();
             $table->integer('place');
             $table->timestamps();
         });

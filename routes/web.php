@@ -8,6 +8,7 @@ use App\Http\Controllers\API\Billing\PaymentController;
 use App\Http\Controllers\API\Game\Web\LeaderboardController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\ChatsController;
+use App\Http\Controllers\MakeWinnersController;
 use App\Mail\OTPMailer;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -31,7 +32,12 @@ Route::get('failed-payment', [TestController::class, 'failed'])->name('failed-pa
 Route::get('/billing/complete-payment', [PaymentController::class, 'completePayment'])->name('complete-payment');
 Route::get('/api/web/leaderboard', [LeaderboardController::class, 'leaderboard']);
 Route::get('/api/web/leagues', [LeaguesController::class, 'leagues']);
+Route::get('daily', [MakeWinnersController::class, 'dailyWinners']);
+Route::get('weekly', [MakeWinnersController::class, 'weeklyWinners']);
 
 Route::get('/', function(){
+    return view('index');
+});
+Route::get('/home', function(){
     return view('index');
 });

@@ -4,6 +4,7 @@ namespace Domain\Wins\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Domain\Leagues\Models\League;
+use Domain\Users\Models\User;
 use Domain\Users\Models\UserQuiz;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\LogOptions;
@@ -25,7 +26,7 @@ class Win extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'userquiz_id', 'place', 'league_id'
+        'userquiz_id', 'place', 'league_id', 'type', 'user_id', 'earned_xp'
     ];
     // protected $hidden = [];
     // protected $dates = [];
@@ -51,6 +52,10 @@ class Win extends Model
 
     public function league(){
         return $this->belongsTo(League::class, 'league_id');
+    }
+
+    public function user(){
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     /*
