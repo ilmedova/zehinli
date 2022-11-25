@@ -26,7 +26,7 @@ class BookCrudController extends CrudController
     public function setup()
     {
         if(backpack_user()->hasPermissionTo('books')){
-            $this->crud->denyAccess(['delete', 'edit']);
+            $this->crud->denyAccess(['delete', 'update']);
         }
         CRUD::setModel(\Domain\Books\Models\Book::class);
         CRUD::setRoute(config('backpack.base.route_prefix') . '/book');
