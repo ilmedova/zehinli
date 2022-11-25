@@ -81,8 +81,5 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true,
-    "conflict": {
-        "symfony/polyfill-php80": "*"
-    }
+    "prefer-stable": true
 }
