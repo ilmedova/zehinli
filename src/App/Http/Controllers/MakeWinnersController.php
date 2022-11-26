@@ -20,7 +20,7 @@ class MakeWinnersController extends Controller
         foreach($leagues as $current_league){
             $quizes = Quiz::with('user_quizzes')->thisWeek()->get();
             foreach($quizes as $quiz){
-                $quiz_results = UserQuiz::with('quiz')->with(['user' => function($q){
+                $quiz_results = UserQuiz::with('quiz')->with(['user' => function($q) use ($current_league){
                     $q->where('league_id', $current_league->id);
                 }])->where('quiz_id', $quiz->id)->orderBy('right_count', 'desc')->orderBy('time_spent', 'desc')->take(18)->get();
                 $notification_sender = new FcmNotification();
