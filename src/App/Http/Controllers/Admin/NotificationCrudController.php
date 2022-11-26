@@ -39,13 +39,32 @@ class NotificationCrudController extends CrudController
      */
     protected function setupListOperation()
     {
-
-
-        /**
-         * Columns can be defined using the fluent syntax or array syntax:
-         * - CRUD::column('price')->type('number');
-         * - CRUD::addColumn(['name' => 'price', 'type' => 'number']);
-         */
+        $this->crud->addColumns([
+            [
+                'name'  => 'image',
+                'label' => 'Image',
+                'type'  => 'image',
+            ],
+            [
+                'name'  => 'title',
+                'type'  => 'text',
+                'label' => 'Title'
+            ],
+            [
+                'name'  => 'type',
+                'type'  => 'select_from_array',
+                'label' => 'Type',
+                'options'   => [
+                    'achievement'   => 'achievement',
+                    'place'         => 'place',
+                ]
+            ],
+            [
+                'name'  => 'value',
+                'type'  => 'text',
+                'label' => 'Value'
+            ],
+        ]);
     }
 
     /**
@@ -65,6 +84,39 @@ class NotificationCrudController extends CrudController
          * - CRUD::field('price')->type('number');
          * - CRUD::addField(['name' => 'price', 'type' => 'number']));
          */
+        $this->crud->addFields([
+            [
+                'name'  => 'title',
+                'type'  => 'text',
+                'label' => 'Title'
+            ],
+            [
+                'name'  => 'body',
+                'type'  => 'Body',
+                'label' => 'textarea'
+            ],
+            [
+                'name'      => 'image',
+                'label'     => 'Image',
+                'type'      => 'upload',
+                'upload'    => true,
+                'disk'      => 'uploads'
+            ],
+            [
+                'name'  => 'type',
+                'type'  => 'select_from_array',
+                'label' => 'Type',
+                'options'   => [
+                    'achievement'   => 'achievement',
+                    'place'         => 'place',
+                ]
+            ],
+            [
+                'name'  => 'value',
+                'type'  => 'text',
+                'label' => 'Value'
+            ],
+        ]);
     }
 
     /**

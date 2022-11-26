@@ -43,9 +43,22 @@ class BookCrudController extends CrudController
     {
         $this->crud->addColumns([
             [
+                'name'  => 'image',
+                'label' => 'Image',
+                'type'  => 'image',
+            ],
+            [
                 'name'  => 'name',
                 'type'  => 'text',
                 'label' => 'Name'
+            ],
+            [
+                'name'     => 'file',
+                'label'    => 'File',
+                'type'     => 'closure',
+                'function' => function($entry) {
+                    return '<a href="'.$entry->file.'"> Go to book</a>';
+                }
             ],
             [
                 'name'      => 'bookcategory_id',

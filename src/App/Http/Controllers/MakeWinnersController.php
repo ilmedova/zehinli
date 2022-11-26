@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\API\NotificationResource;
 use Carbon\Carbon;
 use Domain\Leagues\Models\League;
 use Domain\Notifications\Models\Notification;
@@ -48,12 +49,9 @@ class MakeWinnersController extends Controller
                         'title' => 'Siz ' . $quiz->day . '-nji(y) gundaki basleshikde ' . $i+1 . ' yere mynasyp boldunyz!',
                         'body' => 'Siz ' . $i+1 . ' yere mynasyp boldunyz!'
                     ];
-                    // $data = [
-                    //     'title' => 'Siz ' . $quiz->day . '-nji(y) gundaki basleshikde ' . $i+1 . ' yere mynasyp boldunyz!',
-                    //     'body'  => 'Siz ' . $i+1 . ' yere mynasyp boldunyz!',
-                    //     'image' => '/',
-                    //     '' => ''
-                    // ];
+                    $notification = Notification::where('type', 'win')->first();
+                    $notification_array = NotificationResource::make($notification);
+                    $data = $notification_array['data'];
                     $notification = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
                     $notification_sender->send($user->fcm_token, $notification_body, $data);
                     if($i > 0 && $i < 4){
