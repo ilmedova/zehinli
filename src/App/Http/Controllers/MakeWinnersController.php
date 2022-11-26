@@ -54,9 +54,9 @@ class MakeWinnersController extends Controller
                     $data = $notification_array['data'];
                     //$notification = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
                     $notification_sender->send($user->fcm_token, $notification_body, $data);
-                    if($i > 0 && $i < 4){
-                        $sms_sender->sendOtpSMS('Sizi utush bilen gutlayaryn! Siz Zehinli basleshikde ' . $i+1 . '-nji yere mynasyp boldunyz! Bayragynyzy almak uchin biz bilen habarlashyn!');
-                    }
+                    // if($i > 0 && $i < 4){
+                    //     $sms_sender->sendOtpSMS('Sizi utush bilen gutlayaryn! Siz Zehinli basleshikde ' . $i+1 . '-nji yere mynasyp boldunyz! Bayragynyzy almak uchin biz bilen habarlashyn!');
+                    // }
                 }
             }
         }
