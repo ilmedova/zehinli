@@ -92,8 +92,8 @@ class NotificationCrudController extends CrudController
             ],
             [
                 'name'  => 'body',
-                'type'  => 'Body',
-                'label' => 'textarea'
+                'type'  => 'textarea',
+                'label' => 'Body'
             ],
             [
                 'name'      => 'image',
