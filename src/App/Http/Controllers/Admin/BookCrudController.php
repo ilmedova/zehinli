@@ -58,7 +58,7 @@ class BookCrudController extends CrudController
                 'type'     => 'closure',
                 'escaped'  => false,
                 'function' => function($entry) {
-                    return '<a href="'.$entry->file.'"> Go to book</a>';
+                    return '<a href="/'.$entry->file.'"> Go to book</a>';
                 }
             ],
             [
