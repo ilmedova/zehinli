@@ -37,7 +37,11 @@ class MakeWinnersController extends Controller
                     $user = User::find($quiz_results[$i]->user_id);
                     $user->median_xp = ($user->median_xp + $quiz_results[$i]->actual_xp)/2;
                     $league = League::orderBy('from', 'asc')->where('from', '<=', $user->median_xp)->where('to', '>=', $user->median_xp)->first();
-                    $user->league_id = $league->id;
+
+                    //check if user fits into any league, if not let him stay on his league
+                    if($league){
+                        $user->league_id = $league->id;
+                    }
                     $user->save();
 
                     $notification_body = [
