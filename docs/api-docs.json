@@ -55,6 +55,29 @@
                                 "value": "web"
                             }
                         }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
                     }
                 ],
                 "responses": {
@@ -105,6 +128,29 @@
                         "name": "X-device",
                         "in": "header",
                         "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -325,6 +371,29 @@
                                 "value": "web"
                             }
                         }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
                     }
                 ],
                 "responses": {
@@ -375,6 +444,29 @@
                         "name": "X-device",
                         "in": "header",
                         "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -556,6 +648,29 @@
                                 "value": "web"
                             }
                         }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
                     }
                 ],
                 "requestBody": {
@@ -631,6 +746,29 @@
                         "name": "X-device",
                         "in": "header",
                         "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -747,6 +885,29 @@
                                 "value": "web"
                             }
                         }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
                     }
                 ],
                 "requestBody": {
@@ -826,6 +987,29 @@
                         "name": "X-device",
                         "in": "header",
                         "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -952,6 +1136,29 @@
                                 "value": "web"
                             }
                         }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
                     }
                 ],
                 "responses": {
@@ -1002,6 +1209,29 @@
                         "name": "X-device",
                         "in": "header",
                         "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -1143,6 +1373,29 @@
                                 "value": "web"
                             }
                         }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
                     }
                 ],
                 "responses": {
@@ -1208,6 +1461,29 @@
                         "name": "X-device",
                         "in": "header",
                         "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -1387,6 +1663,29 @@
                                 "value": "web"
                             }
                         }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
                     }
                 ],
                 "responses": {
@@ -1475,6 +1774,29 @@
                         "name": "X-device",
                         "in": "header",
                         "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
                         "required": false,
                         "schema": {
                             "type": "string"

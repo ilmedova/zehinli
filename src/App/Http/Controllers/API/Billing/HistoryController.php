@@ -60,6 +60,16 @@ class HistoryController extends Controller
      *         @OA\JsonContent(
      *         )
      *     ),
+     *      @OA\Parameter(
+     *         description="Version",
+     *         in="header",
+     *         name="X-Version",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="android", value="android", summary="Android"),
+     *         @OA\Examples(example="ios", value="ios", summary="iOS"),
+     *         @OA\Examples(example="web", value="web", summary="Web"),
+     *    ),
      * )
     */
     public function history(Request $request){
