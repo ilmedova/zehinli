@@ -134,7 +134,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
             </svg>
           </div>
-          <div class="text-value">{{ Domain\Billings\Models\Billing::where('created_at', \Carbon\Carbon::today())->count() }}</div><small class="text-muted text-uppercase font-weight-bold">Comments</small>
+          <div class="text-value">{{ Domain\Users\Models\UserQuiz::where('created_at', \Carbon\Carbon::today())->count() }}</div><small class="text-muted text-uppercase font-weight-bold">Today's played games counter</small>
           <div class="progress progress-xs mt-3 mb-0">
             <div class="progress-bar bg-info" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
           </div>
