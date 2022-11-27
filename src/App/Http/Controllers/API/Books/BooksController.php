@@ -45,6 +45,15 @@ class BooksController extends Controller
      *         @OA\Examples(example="2", value="2", summary="2"),
      *    ),
      *     @OA\Parameter(
+     *         description="book_id",
+     *         in="query",
+     *         name="book_id",
+     *         required=false,
+     *         @OA\Schema(type="integer"),
+     *         @OA\Examples(example="1", value="1", summary="1"),
+     *         @OA\Examples(example="2", value="2", summary="2"),
+     *    ),
+     *     @OA\Parameter(
      *         description="Localization",
      *         in="header",
      *         name="X-Localization",
@@ -72,6 +81,10 @@ class BooksController extends Controller
      * )
     */
     public function books(Request $request){
+        if($request->book_id){
+            $book = Book::find($request->book_id);
+            return BookResource::make($book)->additional(['success' => true]);
+        }
         $books  = Book::where('bookcategory_id', $request->category_id)->orderBy('id', 'asc')->select(['id', 'name', 'image'])->paginate($request->per_page ?? 10);
         return BookResource::collection($books)->additional(['success' => true]);
     }
