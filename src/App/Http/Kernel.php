@@ -44,6 +44,7 @@ class Kernel extends HttpKernel
             'throttle:api',
             'localization',
             'device',
+            'version',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],
     ];
@@ -68,6 +69,7 @@ class Kernel extends HttpKernel
         'verified'          => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'localization'      => \App\Http\Middleware\Localization::class,
         'web_localization'  => \App\Http\Middleware\WebLocalization::class,
-        'device'            => \App\Http\Middleware\DeviceUpdate::class
+        'device'            => \App\Http\Middleware\DeviceUpdate::class,
+        'version'           => \App\Http\Middleware\CheckVersion::class
     ];
 }

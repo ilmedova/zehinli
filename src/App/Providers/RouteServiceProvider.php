@@ -34,27 +34,27 @@ class RouteServiceProvider extends ServiceProvider
                 'prefix' => 'api',
             ], function () {
 
-                Route::middleware(['api','localization', 'device'])
+                Route::middleware(['api','localization', 'device', 'version'])
                 ->prefix('auth')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/auth.php'));
 
-                Route::middleware(['api','localization', 'auth:sanctum', 'device'])
+                Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
                 ->prefix('account')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/account.php'));
 
-                Route::middleware(['api','localization', 'auth:sanctum', 'device'])
+                Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
                 ->prefix('game')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/game.php'));
 
-                Route::middleware(['api','localization', 'auth:sanctum', 'device'])
+                Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
                 ->prefix('billing')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/billing.php'));
 
-                Route::middleware(['api','localization', 'auth:sanctum', 'device'])
+                Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
                 ->prefix('books')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/books.php'));
