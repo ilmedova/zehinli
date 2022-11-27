@@ -15,6 +15,9 @@ class BookController extends Controller
      *     path="/api/books/{id}",
      *     summary="Get book details",
      *     tags = {"Books"},
+     *     security={
+     *          {"bearerAuth": {}}
+     *     },
      *     @OA\Parameter(
      *         description="Parameter with mutliple examples",
      *         in="path",

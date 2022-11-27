@@ -7,5 +7,6 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', [BooksController::class, 'books']);
-Route::get('/{id}', [BookController::class, 'book']);
 Route::get('/categories', [CategoriesController::class, 'categories']);
+Route::get('/{id}', [BookController::class, 'book']);
+
