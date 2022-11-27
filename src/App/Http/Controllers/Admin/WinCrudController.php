@@ -39,7 +39,7 @@ class WinCrudController extends CrudController
      */
     protected function setupListOperation()
     {
-        CRUD::column('userquiz_id');
+        CRUD::column('user_id');
         CRUD::column('place');
         CRUD::column('created_at');
         CRUD::column('updated_at');

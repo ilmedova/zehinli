@@ -39,11 +39,11 @@ class BillingCrudController extends CrudController
      */
     protected function setupListOperation()
     {
-        CRUD::field('quiz_id');
-        CRUD::field('user_id');
-        CRUD::field('is_paid');
-        CRUD::field('amount');
-        CRUD::field('orderNumber');
+        CRUD::column('quiz_id');
+        CRUD::column('user_id');
+        CRUD::column('is_paid');
+        CRUD::column('amount');
+        CRUD::column('orderNumber');
     }
 
     /**
