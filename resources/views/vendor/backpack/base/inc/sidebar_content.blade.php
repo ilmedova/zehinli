@@ -72,12 +72,19 @@
     </ul>
 </li>
 
-<li class='nav-item'><a class='nav-link' href='{{ backpack_url('setting') }}'><i class='nav-icon la la-cog'></i> <span>Settings</span></a></li>
-<li class='nav-item'><a class='nav-link' href='{{ backpack_url('log') }}'><i class='nav-icon la la-terminal'></i> Logs</a></li>
-<li class='nav-item'><a class='nav-link' href='{{ backpack_url('backup') }}'><i class='nav-icon la la-hdd-o'></i> Backups</a></li>
-<li class='nav-item'><a class='nav-link' href='{{ backpack_url('elfinder') }}'><i class='nav-icon la la-files-o'></i> File manager</a></li>
 
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('notification') }}"><i class="nav-icon la la-question"></i> Notifications</a></li>
-<li class='nav-item'><a class='nav-link' href='{{ backpack_url('log-user') }}'><i class='nav-icon la la-history'></i> Log User Activity</a></li>
+<!-- Advanced Features -->
+<li class="nav-item nav-dropdown">
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-cog"></i> Advanced</a>
+    <ul class="nav-dropdown-items">
+        <li class='nav-item'><a class='nav-link' href='{{ backpack_url('setting') }}'><i class='nav-icon la la-cog'></i> <span>Settings</span></a></li>
+        <li class='nav-item'><a class='nav-link' href='{{ backpack_url('log') }}'><i class='nav-icon la la-terminal'></i> Logs</a></li>
+        <li class='nav-item'><a class='nav-link' href='{{ backpack_url('backup') }}'><i class='nav-icon la la-hdd-o'></i> Backups</a></li>
+        <li class='nav-item'><a class='nav-link' href='{{ backpack_url('elfinder') }}'><i class='nav-icon la la-files-o'></i> File manager</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('notification') }}"><i class="nav-icon la la-question"></i> Notifications</a></li>
+        <li class='nav-item'><a class='nav-link' href='{{ backpack_url('log-user') }}'><i class='nav-icon la la-history'></i> Log User Activity</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('version') }}"><i class="nav-icon la la-question"></i> Versions</a></li>
+    </ul>
+</li>
 
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('version') }}"><i class="nav-icon la la-question"></i> Versions</a></li>
+
