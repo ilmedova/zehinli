@@ -15,7 +15,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command('inspire')->dailyAt('03:08');
+        $schedule->command('winners-daily:finish')->dailyAt('03:12');
     }
 
     /**
