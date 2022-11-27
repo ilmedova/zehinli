@@ -73,7 +73,7 @@ class GetAccountController extends Controller
             'body'  => $notification_model->body,
             'image' => $notification_model->image
         ];
-        $notification->send($user->fcm_token, $notification_body, $data);
+        $notification->send($user->fcm_token, $notification_body, $notification_array);
 
 
         return UserResource::make($user);
