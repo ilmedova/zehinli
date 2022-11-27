@@ -14,6 +14,7 @@ class BookController extends Controller
      * @OA\Put(
      *     path="/api/books/{id}",
      *     summary="Get book details",
+     *     tags = {"Books"},
      *     @OA\Parameter(
      *         description="Parameter with mutliple examples",
      *         in="path",

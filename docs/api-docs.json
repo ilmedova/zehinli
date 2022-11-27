@@ -1247,6 +1247,9 @@
         },
         "/api/books/{id}": {
             "put": {
+                "tags": [
+                    "Books"
+                ],
                 "summary": "Get book details",
                 "operationId": "ce1a478665de5fa6de81e8753e4ea4e0",
                 "parameters": [
