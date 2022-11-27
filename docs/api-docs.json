@@ -1311,6 +1311,25 @@
                         }
                     },
                     {
+                        "name": "book_id",
+                        "in": "query",
+                        "description": "book_id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
                         "name": "X-Localization",
                         "in": "header",
                         "description": "Localization",
