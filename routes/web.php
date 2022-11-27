@@ -34,6 +34,7 @@ Route::get('/api/web/leaderboard', [LeaderboardController::class, 'leaderboard']
 Route::get('/api/web/leagues', [LeaguesController::class, 'leagues']);
 Route::get('daily', [MakeWinnersController::class, 'dailyWinners']);
 Route::get('weekly', [MakeWinnersController::class, 'weeklyWinners']);
+Route::get('send-bulk', [MakeWinnersController::class, 'sendBulk']);
 
 Route::get('/', function(){
     return view('index');

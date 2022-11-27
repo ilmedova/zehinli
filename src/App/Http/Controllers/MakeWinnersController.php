@@ -78,4 +78,22 @@ class MakeWinnersController extends Controller
         }
         return 'ok';
     }
+
+    public function sendBulk(){
+        $notification = new FcmNotification();
+        $notification_body = [
+            'title' => 'Hello!',
+            'body' => 'Hello world!'
+        ];
+        $notification_model = Notification::where('type', 'place')->first();
+        $notification_array = [
+            'id'    => $notification_model->id,
+            'title' => $notification_model->title,
+            'body'  => $notification_model->body,
+            'image' => $notification_model->image
+        ];
+        $notification->send($user->fcm_token, $notification_body, $notification_array);
+
+        return 'ok';
+    }
 }
