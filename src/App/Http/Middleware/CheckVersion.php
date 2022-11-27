@@ -28,15 +28,11 @@ class CheckVersion
             return ErrorResource::make($error);
         }
         $latest_numbers = explode('.', $latestVersion->version);
-        for($i=0; $i<3; $i++){
+        return [$latest_numbers, $version_numbers];
+        for($i=0; $i<2; $i++){
             if($i == 2){
                 if($latest_numbers[2] > $version_numbers[2]){
-                    if($latestVersion->info){
-                        $update = true;
-                    }
-                    else{
-                        $update = false;
-                    }
+                    $update = false;
                 }
             }
             else{
