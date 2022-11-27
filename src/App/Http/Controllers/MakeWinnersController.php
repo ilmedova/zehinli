@@ -81,8 +81,8 @@ class MakeWinnersController extends Controller
 
     public function sendBulk(){
         $users = User::get();
+        $notification = new FcmNotification();
         foreach ($users as $user) {
-            $notification = new FcmNotification();
             $notification_body = [
                 'title' => 'Hello!',
                 'body' => 'Hello world!'
