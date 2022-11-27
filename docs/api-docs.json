@@ -1246,12 +1246,12 @@
             }
         },
         "/api/books/{id}": {
-            "put": {
+            "get": {
                 "tags": [
                     "Books"
                 ],
                 "summary": "Get book details",
-                "operationId": "ce1a478665de5fa6de81e8753e4ea4e0",
+                "operationId": "c4d3377eaa1c00fab3933a715c5e8542",
                 "parameters": [
                     {
                         "name": "id",
