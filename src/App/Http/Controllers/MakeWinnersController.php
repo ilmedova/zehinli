@@ -49,9 +49,14 @@ class MakeWinnersController extends Controller
                         'title' => 'Siz ' . $quiz->day . '-nji(y) gundaki basleshikde ' . $i+1 . ' yere mynasyp boldunyz!',
                         'body' => 'Siz ' . $i+1 . ' yere mynasyp boldunyz!'
                     ];
-                    $notification = Notification::where('type', 'place')->first();
-                    $notification_array = NotificationResource::make($notification);
-                    $data = $notification_array['data'];
+                    $notification_model = Notification::where('type', 'place')->first();
+                    $notification_array = [
+                        'id'    => $notification_model->id,
+                        'title' => $notification_model->title,
+                        'body'  => $notification_model->body,
+                        'image' => $notification_model->image
+                    ];
+                    $data = $notification_array;
                     //$notification = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
                     $notification_sender->send($user->fcm_token, $notification_body, $data);
                     // if($i > 0 && $i < 4){
