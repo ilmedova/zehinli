@@ -11,6 +11,7 @@ use Domain\Questions\Models\Question;
 use Domain\Questions\Models\Variant;
 use Domain\Quizes\Models\Quiz;
 use Domain\Ranks\Models\Rank;
+use Domain\Users\Models\User;
 use Domain\Users\Models\UserQuestion;
 use Domain\Users\Models\UserQuiz;
 use Illuminate\Http\Request;
