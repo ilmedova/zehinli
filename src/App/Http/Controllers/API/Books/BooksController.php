@@ -82,17 +82,6 @@ class BooksController extends Controller
      * )
     */
     public function books(Request $request){
-        if($request->book_id){
-            $book = Book::find($request->book_id);
-            if($book){
-                return BookResource::make($book)->additional(['success' => true]);
-            }
-            else{
-                $error['error_code'] = "404";
-                $error['message'] = "NOT_FOUND";
-                return ErrorResource::make($error);
-            }
-        }
         $books  = Book::where('bookcategory_id', $request->category_id)->orderBy('id', 'asc')->select(['id', 'name', 'image'])->paginate($request->per_page ?? 10);
         return BookResource::collection($books)->additional(['success' => true]);
     }

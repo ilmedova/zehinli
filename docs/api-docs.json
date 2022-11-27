@@ -1245,6 +1245,34 @@
                 ]
             }
         },
+        "/api/books/{id}": {
+            "put": {
+                "summary": "Get book details",
+                "operationId": "ce1a478665de5fa6de81e8753e4ea4e0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Parameter with mutliple examples",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "int": {
+                                "summary": "id",
+                                "value": "1"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/api/books": {
             "get": {
                 "tags": [
