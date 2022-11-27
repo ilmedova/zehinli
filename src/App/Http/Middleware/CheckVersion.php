@@ -28,7 +28,9 @@ class CheckVersion
             return ErrorResource::make($error);
         }
         $latest_numbers = explode('.', $latestVersion->version);
-        return [$latest_numbers, $version_numbers];
+        $error['error_code'] = $latest_numbers;
+        $error['message'] = $version_numbers;
+        return ErrorResource::make($error);
         for($i=0; $i<2; $i++){
             if($i == 2){
                 if($latest_numbers[2] > $version_numbers[2]){
