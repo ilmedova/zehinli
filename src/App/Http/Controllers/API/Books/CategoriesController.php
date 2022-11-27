@@ -14,9 +14,6 @@ class CategoriesController extends Controller
      *     path="/api/books/categories",
      *     summary="Get list of book categories",
      *     tags = {"Books"},
-     *      security={
-     *          {"bearerAuth": {}}
-     *      },
      *      @OA\Parameter(
      *         description="page",
      *         in="query",

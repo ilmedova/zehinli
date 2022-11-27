@@ -17,9 +17,9 @@ class BookResource extends JsonResource
         return [
             'id'            => $this->id,
             'name'          => $this->name,
-            'description'   => $this->description,
+            'description'   => $this->description ?? null,
             'image'         => $this->image,
-            'file'          => $this->file
+            'file'          => $this->file ?? null
         ];
     }
 }

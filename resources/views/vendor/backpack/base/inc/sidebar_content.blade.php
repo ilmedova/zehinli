@@ -1,6 +1,6 @@
 <!-- This file is used to store sidebar items, starting with Backpack\Base 0.9.0 -->
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('dashboard') }}"><i class="la la-home nav-icon"></i> {{ trans('backpack::base.dashboard') }}</a></li>
-<li class='nav-item'><a class='nav-link' href='{{ backpack_url('billing') }}'><i class='nav-icon la la-question'></i> Billings</a></li>
+
 <!-- Users, Roles, Permissions -->
 <li class="nav-item nav-dropdown">
     <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Authentication</a>
@@ -21,6 +21,16 @@
     </ul>
 </li>
 
+<!-- Questions -->
+<li class="nav-item nav-dropdown">
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-question"></i> Questions</a>
+    <ul class="nav-dropdown-items">
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('category') }}"><i class="nav-icon la la-border-all"></i> Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('question') }}"><i class="nav-icon la la-question"></i> Questions</a></li>
+        {{-- <li class="nav-item"><a class="nav-link" href="{{ backpack_url('variant') }}"><i class="nav-icon la la-list"></i> Variants</a></li> --}}
+    </ul>
+</li>
+
 <!-- Game -->
 <li class="nav-item nav-dropdown">
     <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-gamepad"></i> Game</a>
@@ -29,24 +39,17 @@
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('rank') }}"><i class="nav-icon la la-question"></i> Ranks</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('prize') }}"><i class="nav-icon la la-gift"></i> Prizes</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz') }}"><i class="nav-icon la la-hourglass-2"></i> Quizzes</a></li>
-        <!-- Questions -->
-        <li class="nav-item nav-dropdown">
-            <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-question"></i> Questions</a>
-            <ul class="nav-dropdown-items">
-                <li class="nav-item"><a class="nav-link" href="{{ backpack_url('category') }}"><i class="nav-icon la la-border-all"></i> Categories</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ backpack_url('question') }}"><i class="nav-icon la la-question"></i> Questions</a></li>
-                {{-- <li class="nav-item"><a class="nav-link" href="{{ backpack_url('variant') }}"><i class="nav-icon la la-list"></i> Variants</a></li> --}}
-            </ul>
-        </li>
-        <!-- Results -->
-        <li class="nav-item nav-dropdown">
-            <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Results</a>
-            <ul class="nav-dropdown-items">
-                <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-quiz') }}"><i class="nav-icon la la-clipboard"></i> Quiz results</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ backpack_url('win') }}"><i class="nav-icon la la-question"></i> Wins</a></li>
-                {{-- <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-question') }}"><i class="nav-icon la la-question"></i> User questions</a></li> --}}
-            </ul>
-        </li>
+    </ul>
+</li>
+
+<!-- Results -->
+<li class="nav-item nav-dropdown">
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Results</a>
+    <ul class="nav-dropdown-items">
+        <li class='nav-item'><a class='nav-link' href='{{ backpack_url('billing') }}'><i class='nav-icon la la-question'></i> Billings</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-quiz') }}"><i class="nav-icon la la-clipboard"></i> Quiz results</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('win') }}"><i class="nav-icon la la-question"></i> Wins</a></li>
+        {{-- <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-question') }}"><i class="nav-icon la la-question"></i> User questions</a></li> --}}
     </ul>
 </li>
 
@@ -75,4 +78,4 @@
 <li class='nav-item'><a class='nav-link' href='{{ backpack_url('elfinder') }}'><i class='nav-icon la la-files-o'></i> File manager</a></li>
 
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('notification') }}"><i class="nav-icon la la-question"></i> Notifications</a></li>
-{{-- <li class='nav-item'><a class='nav-link' href='{{ backpack_url('log-user') }}'><i class='nav-icon la la-history'></i> Log User Activity</a></li> --}}
+<li class='nav-item'><a class='nav-link' href='{{ backpack_url('log-user') }}'><i class='nav-icon la la-history'></i> Log User Activity</a></li>
