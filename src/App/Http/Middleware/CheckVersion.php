@@ -19,7 +19,7 @@ class CheckVersion
     public function handle(Request $request, Closure $next)
     {
         $update = false;
-        $version = $request->hasHeader('X-Version');
+        $version = $request->header('X-Version');
         $version_numbers = explode('.', $version);
         $latestVersion = Version::orderBy('created_at', 'DESC')->first();
         if($latestVersion->status == "issue"){
