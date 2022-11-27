@@ -30,7 +30,7 @@ class BookController extends Controller
      * )
     */
     public function book($id){
-        $book = Book::find($request->book_id);
+        $book = Book::find($id);
         if($book){
             return BookResource::make($book)->additional(['success' => true]);
         }
