@@ -67,7 +67,8 @@ class EndQuizController extends Controller
     public function end(EndQuizRequest $request){
         try{
             $quiz = Quiz::find($request->quiz_id);
-            $user = $request->user();
+            $user_id = $request->user()->id;
+            $user = User::find($user_id);
             $user_quiz_reference = UserQuiz::where('user_id', $request->user()->id)->where('quiz_id', $quiz->id)->first();
 
             if($user_quiz_reference == null){
