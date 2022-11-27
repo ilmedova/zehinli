@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\API\Books;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\API\Books\BookResource;
+use App\Http\Resources\ErrorResource;
+use Domain\Books\Models\Book;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
