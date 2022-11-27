@@ -46,15 +46,6 @@ class BooksController extends Controller
      *         @OA\Examples(example="2", value="2", summary="2"),
      *    ),
      *     @OA\Parameter(
-     *         description="book_id",
-     *         in="query",
-     *         name="book_id",
-     *         required=false,
-     *         @OA\Schema(type="integer"),
-     *         @OA\Examples(example="1", value="1", summary="1"),
-     *         @OA\Examples(example="2", value="2", summary="2"),
-     *    ),
-     *     @OA\Parameter(
      *         description="Localization",
      *         in="header",
      *         name="X-Localization",
