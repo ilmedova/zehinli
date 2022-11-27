@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 class BookController extends Controller
 {
     /**
-     * @OA\Put(
+     * @OA\Get(
      *     path="/api/books/{id}",
      *     summary="Get book details",
      *     tags = {"Books"},
