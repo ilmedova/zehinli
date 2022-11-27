@@ -29,8 +29,17 @@ class CheckVersion
         }
         $latest_numbers = explode('.', $latestVersion->version);
         for($i=0; $i<2; $i++){
-            if((int)$latest_numbers[$i] > (int)$version_numbers[$i]){
-                $update = true;
+            if($i == 0){
+                if((int)$latest_numbers[$i] > (int)$version_numbers[$i]){
+                    $update = true;
+                }
+            }
+            else{
+                if((int)$latest_numbers[$i] > (int)$version_numbers[$i]){
+                    if((int)$latest_numbers[$i-1] >= (int)$version_numbers[$i-1]){
+                        $update = true;
+                    }
+                }
             }
         }
         if($update){
