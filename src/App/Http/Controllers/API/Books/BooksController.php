@@ -9,13 +9,14 @@ use Illuminate\Http\Request;
 
 class BooksController extends Controller
 {
-
     /**
      * @OA\Get(
      *     path="/api/books",
      *     summary="Get list of books",
      *     tags = {"Books"},
-     *
+     *      security={
+     *          {"bearerAuth": {}}
+     *      },
      *      @OA\Parameter(
      *         description="page",
      *         in="query",
