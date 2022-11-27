@@ -15,7 +15,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command('winners-daily:finish')->dailyAt('03:25')->timezone('Asia/Ashkhabad');
+        $schedule->command('winners-daily:finish')->dailyAt('00:01')->timezone('Asia/Ashkhabad');
     }
 
     /**
