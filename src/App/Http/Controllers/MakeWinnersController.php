@@ -24,7 +24,7 @@ class MakeWinnersController extends Controller
             foreach($quizes as $quiz){
                 $quiz_results = UserQuiz::with('quiz')->with(['user' => function($q) use ($current_league){
                     $q->where('league_id', $current_league->id);
-                }])->where('quiz_id', $quiz->id)->whereDate('created_at', Carbon::today())->orderBy('right_count', 'desc')->orderBy('time_spent', 'desc')->take(18)->get();
+                }])->where('quiz_id', $quiz->id)->orderBy('right_count', 'desc')->orderBy('time_spent', 'desc')->take(18)->get();
                 for($i=0; $i < count($quiz_results); $i++){
                     Win::create([
                         'userquiz_id'   => $quiz_results[$i]->id,
