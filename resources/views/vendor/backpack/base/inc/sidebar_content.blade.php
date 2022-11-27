@@ -79,3 +79,5 @@
 
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('notification') }}"><i class="nav-icon la la-question"></i> Notifications</a></li>
 <li class='nav-item'><a class='nav-link' href='{{ backpack_url('log-user') }}'><i class='nav-icon la la-history'></i> Log User Activity</a></li>
+
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('version') }}"><i class="nav-icon la la-question"></i> Versions</a></li>
