@@ -80,7 +80,7 @@ class MakeWinnersController extends Controller
     }
 
     public function sendBulk(){
-        $user = User::where('fcm_token', '!=', null)->first();
+        $user = User::where('phone', '2553499')->first();
         $notification = new FcmNotification();
         $notification_body = [
             'title' => 'Hello!',
