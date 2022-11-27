@@ -26,6 +26,7 @@ class DeviceUpdate
                 $user_with_token->save();
             }
             $user->fcm_token = ($request->hasHeader('X-fcm-token')) ? $request->header('X-fcm-token') : null;
+            $user->save();
         }
         return $next($request);
     }
