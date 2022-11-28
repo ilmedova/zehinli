@@ -70,8 +70,12 @@ class UploadAvatarController extends Controller
         $user->avatar =$request->file('avatar');;
 
         $user->save();
+        $image_uploaded_achievement = new ImageUploaded();
 
-        $user->unlock(new ImageUploaded());
+        if($image_uploaded_achievement->isLocked()){
+            $user->unlock();
+            $user->rank_progress = 200;
+        }
 
         return UserResource::make($user);
     }

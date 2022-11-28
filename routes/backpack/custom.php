@@ -40,4 +40,5 @@ Route::group([
     Route::crud('notification', 'NotificationCrudController');
     Route::crud('log-user', 'LogUserActivityCrudController');
     Route::crud('version', 'VersionCrudController');
+    Route::crud('user-notification', 'UserNotificationCrudController');
 }); // this should be the absolute last line of this file

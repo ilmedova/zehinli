@@ -143,6 +143,10 @@ class User extends Authenticatable
         return $this->hasMany(Win::class);
     }
 
+    public function usernotifications(){
+        return $this->hasMany(UserNotification::class);
+    }
+
 
      /*
     |--------------------------------------------------------------------------

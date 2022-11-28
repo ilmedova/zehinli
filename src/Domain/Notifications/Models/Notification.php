@@ -4,6 +4,7 @@ namespace Domain\Notifications\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
+use Domain\Users\Models\UserNotification;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
@@ -48,6 +49,9 @@ class Notification extends Model
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    public function usernotifications(){
+        return $this->hasMany(UserNotification::class);
+    }
 
     /*
     |--------------------------------------------------------------------------
