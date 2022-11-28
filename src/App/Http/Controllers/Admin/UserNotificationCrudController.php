@@ -42,7 +42,6 @@ class UserNotificationCrudController extends CrudController
         CRUD::column('user_id');
         CRUD::column('notification_id');
         CRUD::column('created_at');
-        CRUD::column('updated_at');
 
         /**
          * Columns can be defined using the fluent syntax or array syntax:
