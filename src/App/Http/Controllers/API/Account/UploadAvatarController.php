@@ -6,7 +6,13 @@ use App\Achievements\ImageUploaded;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Account\UploadAvatarRequest;
 use App\Http\Resources\API\Auth\UserResource;
+use Assada\Achievements\Model\AchievementDetails;
+use Assada\Achievements\Model\AchievementProgress;
+use Domain\Notifications\Models\Notification;
+use Domain\Ranks\Models\Rank;
+use Domain\Users\Models\UserNotification;
 use Illuminate\Http\Request;
+use Services\FCM\FcmNotification;
 
 class UploadAvatarController extends Controller
 {
@@ -67,16 +73,70 @@ class UploadAvatarController extends Controller
 
     public function uploadAvatar(Request $request){
         $user = $request->user();
-        $user->avatar =$request->file('avatar');;
-
-        $user->save();
-        $image_uploaded_achievement = new ImageUploaded();
-
-        if($image_uploaded_achievement->isLocked()){
-            $user->unlock();
-            $user->rank_progress = 200;
+        $user->avatar =$request->file('avatar');
+        $image_achievement = AchievementDetails::where('name', 'ImageUploaded')->first();
+        if($image_achievement == null){
+            $notification_sender = new FcmNotification();
+            $user->unlock(new ImageUploaded());
+            $user->total_xp = $user->total_xp + 200;
+            $user->rank_progress = $user->rank_progress + 200;
+            $rank = Rank::find($user->rank_id);
+            if($user->rank_progress >= $rank->threshold){
+                $next_rank = Rank::where('order', $rank->order+1)->first();
+                $user->rank_id = $next_rank->id;
+                $user->rank_progress = $user->rank_progress - $rank->threshold;
+            }
+            $notification_model = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
+            $notification_body = [
+                'title' => $notification_model->title,
+                'body' => $notification_model->title
+            ];
+            $notification_array = [
+                'id'    => $notification_model->id,
+                'title' => $notification_model->title,
+                'body'  => $notification_model->body,
+                'image' => $notification_model->image
+            ];
+            $data = $notification_array;
+            $notification_sender->send($user->fcm_token, $notification_body, $data);
+            UserNotification::create([
+                'user_id' => $user->id,
+                'notification_id' => $notification_model->id
+            ]);
         }
-
+        else{
+            $image_uploaded_achievement = AchievementProgress::where('achiever_id', $user->id)->where('achievement_id', $image_achievement->id)->first();
+            if($image_uploaded_achievement == null){
+                $notification_sender = new FcmNotification();
+                $user->unlock(new ImageUploaded());
+                $user->total_xp = $user->total_xp + 200;
+                $user->rank_progress = $user->rank_progress + 200;
+                $rank = Rank::find($user->rank_id);
+                if($user->rank_progress >= $rank->threshold){
+                    $next_rank = Rank::where('order', $rank->order+1)->first();
+                    $user->rank_id = $next_rank->id;
+                    $user->rank_progress = $user->rank_progress - $rank->threshold;
+                }
+                $notification_model = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
+                $notification_body = [
+                    'title' => $notification_model->title,
+                    'body' => $notification_model->title
+                ];
+                $notification_array = [
+                    'id'    => $notification_model->id,
+                    'title' => $notification_model->title,
+                    'body'  => $notification_model->body,
+                    'image' => $notification_model->image
+                ];
+                $data = $notification_array;
+                $notification_sender->send($user->fcm_token, $notification_body, $data);
+                UserNotification::create([
+                    'user_id' => $user->id,
+                    'notification_id' => $notification_model->id
+                ]);
+            }
+        }
+        $user->save();
         return UserResource::make($user);
     }
 

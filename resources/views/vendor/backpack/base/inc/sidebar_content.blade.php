@@ -90,3 +90,4 @@
 
 
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-notification') }}"><i class="nav-icon la la-question"></i> User notifications</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('achievement-progress') }}"><i class="nav-icon la la-question"></i> Achievement progresses</a></li>

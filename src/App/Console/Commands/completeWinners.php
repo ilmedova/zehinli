@@ -62,11 +62,11 @@ class completeWinners extends Command
                     }
                     $user->save();
 
-                    $notification_body = [
-                        'title' => 'Siz ' . $quiz->day . '-nji(y) gundaki basleshikde ' . $i+1 . ' yere mynasyp boldunyz!',
-                        'body' => 'Siz ' . $i+1 . ' yere mynasyp boldunyz!'
-                    ];
                     $notification_model = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
+                    $notification_body = [
+                        'title' => $notification_model->title,
+                        'body' => $notification_model->title
+                    ];
                     $notification_array = [
                         'id'    => $notification_model->id,
                         'title' => $notification_model->title,
