@@ -86,7 +86,7 @@ class UploadAvatarController extends Controller
                 $user->rank_id = $next_rank->id;
                 $user->rank_progress = $user->rank_progress - $rank->threshold;
             }
-            $notification_model = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
+            $notification_model = Notification::where('type', 'achievement')->where('value', 'ImageUploaded')->first();
             $notification_body = [
                 'title' => $notification_model->title,
                 'body' => $notification_model->title
