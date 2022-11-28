@@ -63,6 +63,14 @@ class LeaderboardController extends Controller
      *         @OA\Examples(example="ios", value="ios", summary="iOS"),
      *         @OA\Examples(example="web", value="web", summary="Web"),
      *    ),
+     *     @OA\Parameter(
+     *         description="Version",
+     *         in="header",
+     *         name="X-Version",
+     *         required=false,
+     *         @OA\Schema(type="string"),
+     *         @OA\Examples(example="1.1.5", value="1.1.5", summary="1.1.5"),
+     *    ),
      *     @OA\Response(
      *         response=200,
      *         description="OK",

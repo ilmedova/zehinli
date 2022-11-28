@@ -61,9 +61,7 @@ class ListNotificationsController extends Controller
      *         name="X-Version",
      *         required=false,
      *         @OA\Schema(type="string"),
-     *         @OA\Examples(example="android", value="android", summary="Android"),
-     *         @OA\Examples(example="ios", value="ios", summary="iOS"),
-     *         @OA\Examples(example="web", value="web", summary="Web"),
+     *         @OA\Examples(example="1.1.5", value="1.1.5", summary="1.1.5"),
      *    ),
      *     @OA\Response(
      *         response=200,
@@ -75,7 +73,7 @@ class ListNotificationsController extends Controller
     */
     public function userNotifications(Request $request){
         $user = request()->user();
-        $user_notifications = $user->user_quizzes()->get('notification_id')->toArray();
+        $user_notifications = $user->user_notifications()->get('notification_id')->toArray();
         $notifications = Notification::whereIn('id', $user_notifications)->paginate($request->per_page ?? 10);
         return NotificationResource::collection($notifications);
     }

@@ -86,9 +86,7 @@ class ConfirmOTPController extends Controller
      *         name="X-Version",
      *         required=false,
      *         @OA\Schema(type="string"),
-     *         @OA\Examples(example="android", value="android", summary="Android"),
-     *         @OA\Examples(example="ios", value="ios", summary="iOS"),
-     *         @OA\Examples(example="web", value="web", summary="Web"),
+     *         @OA\Examples(example="1.1.5", value="1.1.5", summary="1.1.5"),
      *    ),
      * )
     */
