@@ -20,7 +20,7 @@ class QuestionsImport implements OnEachRow
     {
         app()->setLocale('tk');
 
-        $category = Category::where('name', (string)$row[2])->first();
+        $category = Category::where('name', 'LIKE', '%' . (string)$row[2] . '%')->first();
         if($category == null){
             $category = Category::create([
                 'name'  => (string)$row[2]
