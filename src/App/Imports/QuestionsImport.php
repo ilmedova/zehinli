@@ -28,8 +28,8 @@ class QuestionsImport implements OnEachRow
         }
 
         $question = Question::create([
-            'index'     => (integer)$row[1],
-            'xp'        => (integer)$row[13],
+            'index'     => (int)$row[1],
+            'xp'        => (int)$row[13],
             'text'      => (string)$row[3],
             'category_id'   => $category->id,
             'type'          => 'simple'
@@ -81,19 +81,19 @@ class QuestionsImport implements OnEachRow
         $variant4->text = (string)$row[12];
         $variant4->save();
 
-        if((integer)$row[14] == 1){
+        if((int)$row[14] == 1){
             $variant1->is_correct = true;
             $variant1->save();
         }
-        if((integer)$row[14] == 2){
+        if((int)$row[14] == 2){
             $variant2->is_correct = true;
             $variant2->save();
         }
-        if((integer)$row[14] == 3){
+        if((int)$row[14] == 3){
             $variant3->is_correct = true;
             $variant3->save();
         }
-        if((integer)$row[14] == 4){
+        if((int)$row[14] == 4){
             $variant4->is_correct = true;
             $variant4->save();
         }
