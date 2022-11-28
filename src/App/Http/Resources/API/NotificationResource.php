@@ -14,6 +14,11 @@ class NotificationResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'id'    => $this->id,
+            'title' => $this->title,
+            'body'  => $this->body,
+            'image' => $this->image
+        ];
     }
 }
