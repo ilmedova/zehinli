@@ -90,6 +90,7 @@ class LogoutController extends Controller
     */
     public function logout(Request $request){
         $user = User::find($request->user()->id);
+        return $user;
         $user->fcm_token = null;
         $user->tokens()->delete();
         $user->save();
