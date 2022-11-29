@@ -93,6 +93,6 @@ class LogoutController extends Controller
         $user->tokens()->delete();
         $user->save();
 
-        return EmptyResource::make()->additional(['success' => true]);
+        return EmptyResource::make($request)->additional(['success' => true]);
     }
 }

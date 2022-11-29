@@ -65,6 +65,6 @@ class ReadNotificationController extends Controller
         $user_notification = UserNotification::where('user_id', $user->id)->where('notification_id', $id)->first();
         $user_notification->is_read = 1;
         $user_notification->save();
-        return EmptyResource::make()->additional(['success' => true]);
+        return EmptyResource::make($request)->additional(['success' => true]);
     }
 }
