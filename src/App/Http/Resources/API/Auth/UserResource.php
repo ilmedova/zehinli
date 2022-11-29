@@ -29,7 +29,8 @@ class UserResource extends JsonResource
             'rank_progress' => $this->rank_progress,
             'current_xp'    => $this->current_xp,
             'total_xp'      => $this->total_xp,
-            'device'        => $this->device
+            'device'        => $this->device,
+            'has_new_notifications' => $this->has_new_notifications
         ];
     }
 
