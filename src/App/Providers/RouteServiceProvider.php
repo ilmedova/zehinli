@@ -59,6 +59,11 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/books.php'));
 
+                Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
+                ->prefix('notifications')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/notifications.php'));
+
             });
 
 

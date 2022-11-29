@@ -20,7 +20,7 @@ class UserNotification extends Model
     // protected $primaryKey = 'id';
     // public $timestamps = false;
     protected $guarded = ['id'];
-    protected $fillable = ['user_id', 'notification_id'];
+    protected $fillable = ['user_id', 'notification_id', 'status'];
     // protected $hidden = [];
     // protected $dates = [];
 

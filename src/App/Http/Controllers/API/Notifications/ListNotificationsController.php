@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API\Account;
+namespace App\Http\Controllers\API\Notifications;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\NotificationResource;
@@ -12,7 +12,7 @@ class ListNotificationsController extends Controller
 {
     /**
      * @OA\Get(
-     *     path="/api/account/list-notifications",
+     *     path="/api/notifications",
      *     summary="Get list of notifications of the authorized user",
      *     tags = {"Account"},
      *      security={
@@ -75,6 +75,6 @@ class ListNotificationsController extends Controller
         $user = request()->user();
         $user_notifications = $user->user_notifications()->get('notification_id')->toArray();
         $notifications = Notification::whereIn('id', $user_notifications)->paginate($request->per_page ?? 10);
-        return NotificationResource::collection($notifications);
+        return NotificationResource::collection($notifications)->additional(['success' => true]);
     }
 }
