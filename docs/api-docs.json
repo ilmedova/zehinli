@@ -389,127 +389,6 @@
                 ]
             }
         },
-        "/api/account/list-notifications": {
-            "get": {
-                "tags": [
-                    "Account"
-                ],
-                "summary": "Get list of notifications of the authorized user",
-                "operationId": "38697210dc1f05ceda16612caa9fb1f3",
-                "parameters": [
-                    {
-                        "name": "page",
-                        "in": "query",
-                        "description": "page",
-                        "required": false,
-                        "schema": {
-                            "type": "integer"
-                        },
-                        "examples": {
-                            "1": {
-                                "summary": "1",
-                                "value": "1"
-                            },
-                            "2": {
-                                "summary": "2",
-                                "value": "2"
-                            }
-                        }
-                    },
-                    {
-                        "name": "per_page",
-                        "in": "query",
-                        "description": "per_page",
-                        "required": false,
-                        "schema": {
-                            "type": "integer"
-                        },
-                        "examples": {
-                            "1": {
-                                "summary": "1",
-                                "value": "1"
-                            },
-                            "2": {
-                                "summary": "2",
-                                "value": "2"
-                            }
-                        }
-                    },
-                    {
-                        "name": "X-Localization",
-                        "in": "header",
-                        "description": "Localization",
-                        "required": false,
-                        "schema": {
-                            "type": "string"
-                        },
-                        "examples": {
-                            "ru": {
-                                "summary": "Russian",
-                                "value": "ru"
-                            },
-                            "tk": {
-                                "summary": "Turkmen",
-                                "value": "tk"
-                            }
-                        }
-                    },
-                    {
-                        "name": "X-device",
-                        "in": "header",
-                        "description": "Device",
-                        "required": false,
-                        "schema": {
-                            "type": "string"
-                        },
-                        "examples": {
-                            "android": {
-                                "summary": "Android",
-                                "value": "android"
-                            },
-                            "ios": {
-                                "summary": "iOS",
-                                "value": "ios"
-                            },
-                            "web": {
-                                "summary": "Web",
-                                "value": "web"
-                            }
-                        }
-                    },
-                    {
-                        "name": "X-Version",
-                        "in": "header",
-                        "description": "Version",
-                        "required": false,
-                        "schema": {
-                            "type": "string"
-                        },
-                        "examples": {
-                            "1.1.5": {
-                                "summary": "1.1.5",
-                                "value": "1.1.5"
-                            }
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    }
-                },
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ]
-            }
-        },
         "/api/account/update": {
             "patch": {
                 "tags": [
@@ -2852,6 +2731,127 @@
                         }
                     }
                 }
+            }
+        },
+        "/api/notifications": {
+            "get": {
+                "tags": [
+                    "Account"
+                ],
+                "summary": "Get list of notifications of the authorized user",
+                "operationId": "6eaceb7bc8d0694c229c61692ca83007",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "per_page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "examples": {
+                            "1": {
+                                "summary": "1",
+                                "value": "1"
+                            },
+                            "2": {
+                                "summary": "2",
+                                "value": "2"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
             }
         },
         "/api/quote/get-random": {
