@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\EmptyResource;
+use Domain\Users\Models\User;
 use Illuminate\Http\Request;
 
 class LogoutController extends Controller
@@ -88,7 +89,7 @@ class LogoutController extends Controller
      * )
     */
     public function logout(Request $request){
-        $user = $request->user();
+        $user = User::find($request->user()->id);
         $user->fcm_token = null;
         $user->tokens()->delete();
         $user->save();
