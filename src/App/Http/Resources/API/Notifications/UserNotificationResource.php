@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Resources\API;
+namespace App\Http\Resources\API\Notifications;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class NotificationResource extends JsonResource
+class UserNotificationResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -15,10 +15,9 @@ class NotificationResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'    => $this->id,
-            'title' => $this->title,
-            'body'  => $this->body,
-            'image' => $this->image
+            'id'      => $this->id,
+            'is_read' => $this->is_read,
+            'notification'  => NotificationResource::make($this->notification)
         ];
     }
 }

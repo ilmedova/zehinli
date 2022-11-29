@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API\Notifications;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\NotificationResource;
+use App\Http\Resources\API\Notifications\UserNotificationResource;
 use Domain\Notifications\Models\Notification;
 use Domain\Users\Models\UserNotification;
 use Illuminate\Http\Request;
@@ -73,8 +74,7 @@ class ListNotificationsController extends Controller
     */
     public function userNotifications(Request $request){
         $user = request()->user();
-        $user_notifications = $user->user_notifications()->get('notification_id')->toArray();
-        $notifications = Notification::whereIn('id', $user_notifications)->paginate($request->per_page ?? 10);
-        return NotificationResource::collection($notifications)->additional(['success' => true]);
+        $user_notifications = $user->user_notifications()->orderBy('created_at', 'desc')->paginate($request->per_page ?? 10);
+        return UserNotificationResource::collection($user_notifications)->additional(['success' => true]);
     }
 }
