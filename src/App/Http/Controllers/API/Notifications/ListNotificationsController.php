@@ -14,7 +14,7 @@ class ListNotificationsController extends Controller
      * @OA\Get(
      *     path="/api/notifications",
      *     summary="Get list of notifications of the authorized user",
-     *     tags = {"Account"},
+     *     tags = {"Notifications"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

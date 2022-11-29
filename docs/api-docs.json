@@ -2736,7 +2736,7 @@
         "/api/notifications": {
             "get": {
                 "tags": [
-                    "Account"
+                    "Notifications"
                 ],
                 "summary": "Get list of notifications of the authorized user",
                 "operationId": "6eaceb7bc8d0694c229c61692ca83007",
