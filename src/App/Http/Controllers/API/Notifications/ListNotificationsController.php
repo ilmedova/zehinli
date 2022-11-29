@@ -74,12 +74,12 @@ class ListNotificationsController extends Controller
     */
     public function userNotifications(Request $request){
         $user = request()->user();
-        foreach($user->user_notifications() as $notification){
+        $user_notifications = UserNotification::where('user_id', $user->id)->get();
+        foreach($user_notifications as $notification){
             $notification->is_read = 1;
             $notification->save();
-            return $notification;
         }
-        $user_notifications = $user->user_notifications()->orderBy('created_at', 'desc')->paginate($request->per_page ?? 10);
+        $user_notifications = UserNotification::where('user_id', $user->id)->orderBy('created_at', 'desc')->paginate($request->per_page ?? 10);
         return UserNotificationResource::collection($user_notifications)->additional(['success' => true]);
     }
 }
