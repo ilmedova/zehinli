@@ -14,9 +14,9 @@ class LogoutController extends Controller
      *     path="/api/auth/logout",
      *     summary="Logout the authorized user",
      *     tags = {"Auth"},
-     *      security={
+     *     security={
      *          {"bearerAuth": {}}
-     *      },
+     *     },
      *     @OA\Parameter(
      *         description="Localization",
      *         in="header",

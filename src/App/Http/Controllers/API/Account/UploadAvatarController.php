@@ -103,6 +103,7 @@ class UploadAvatarController extends Controller
                 'user_id' => $user->id,
                 'notification_id' => $notification_model->id
             ]);
+            $user->has_new_notifications = 1;
         }
         else{
             $image_uploaded_achievement = AchievementProgress::where('achiever_id', $user->id)->where('achievement_id', $image_achievement->id)->first();
@@ -134,6 +135,7 @@ class UploadAvatarController extends Controller
                     'user_id' => $user->id,
                     'notification_id' => $notification_model->id
                 ]);
+                $user->has_new_notifications = 1;
             }
         }
         $user->save();
