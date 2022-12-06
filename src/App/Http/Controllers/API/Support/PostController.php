@@ -15,9 +15,6 @@ class PostController extends Controller
      *     path="/api/support/create",
      *     summary="Post support message",
      *     tags={"Support"},
-     *      security={
-     *          {"bearerAuth": {}}
-     *     },
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
