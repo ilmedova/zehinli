@@ -3014,6 +3014,114 @@
                     }
                 }
             }
+        },
+        "/api/support/create": {
+            "post": {
+                "tags": [
+                    "Support"
+                ],
+                "summary": "Post support message",
+                "operationId": "ade55685612e6f827dee0f81ec5f7f57",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "phone": {
+                                        "type": "string"
+                                    },
+                                    "topic": {
+                                        "type": "string"
+                                    },
+                                    "text": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "phone": "+99362553499",
+                                    "topic": "Hello",
+                                    "text": "Some text..."
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
         }
     },
     "components": {

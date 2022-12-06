@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\Onboarding\Quotes\RandomQuoteController;
+use App\Http\Controllers\API\Support\PostController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,3 +17,4 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/quote/get-random', [RandomQuoteController::class, 'randomQuote']);
+Route::get('/support/create', [PostController::class, 'postSupport']);

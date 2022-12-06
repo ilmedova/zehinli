@@ -42,4 +42,5 @@ Route::group([
     Route::crud('version', 'VersionCrudController');
     Route::crud('user-notification', 'UserNotificationCrudController');
     Route::crud('achievement-progress', 'AchievementProgressCrudController');
+    Route::crud('support', 'SupportCrudController');
 }); // this should be the absolute last line of this file
