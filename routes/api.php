@@ -17,4 +17,4 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/quote/get-random', [RandomQuoteController::class, 'randomQuote']);
-Route::get('/support/create', [PostController::class, 'postSupport']);
+Route::post('/support/create', [PostController::class, 'postSupport']);
