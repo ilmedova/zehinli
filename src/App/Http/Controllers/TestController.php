@@ -13,9 +13,9 @@ class TestController extends Controller
     public function test(Request $request){
         $message = json_encode(['message' => $request->message]);
         event(new MyEvent($message));
-        return $message;
+        $request->session()->flash('status', 'Task was successful!');
 
-        //return 'ok';
+        return 'ok';
     }
 
     public function failed(){

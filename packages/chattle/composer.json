@@ -1,0 +1,26 @@
+{
+    "name": "mahri/chattle",
+    "description": "This is a package for simple chatting system",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "ilmedova",
+            "email": "milmedova96@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Mahri\\Chattle\\": "src/"
+        }
+    },
+    "minimum-stability": "dev",
+    "require": {},
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Mahri\\Chattle\\ChatServiceProvider"
+            ]
+        }
+    }
+}

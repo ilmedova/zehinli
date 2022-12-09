@@ -44,7 +44,8 @@
             "Domain\\": "src/Domain/",
             "Services\\": "src/Services/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "database/seeders/",
+            "Mahri\\Chattle\\":"packages/chattle/src"
         }
     },
     "autoload-dev": {

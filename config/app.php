@@ -201,7 +201,9 @@ return [
         App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-        App\Providers\LogUserActivityForBackpackServiceProvider::class
+        App\Providers\LogUserActivityForBackpackServiceProvider::class,
+
+        Mahri\Chattle\ChatServiceProvider::class
 
     ],
 

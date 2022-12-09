@@ -1,0 +1,23 @@
+<?php
+namespace Mahri\Chattle;
+
+use Illuminate\Support\ServiceProvider;
+
+
+class ChatServiceProvider extends ServiceProvider
+{
+    public function boot()
+    {
+        $this->loadRoutesFrom(__DIR__ .'/routes/web.php');
+
+        $this->loadViewsFrom(__DIR__.'/resources/views', 'chattle');
+
+        $this->loadMigrationsFrom(__DIR__.'/migrations');
+
+    }
+
+    public function register()
+    {
+
+    }
+}
