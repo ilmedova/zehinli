@@ -36,7 +36,8 @@ class completeWeeklyWinners extends Command
         $leagues = League::get();
         $notification_sender = new FcmNotification();
         foreach($leagues as $current_league){
-            $quizes = Quiz::with('user_quizzes')->whereDate('from', '<',  Carbon::now()->addDay(-1))->whereDate('to', '>',  Carbon::now())->get();
+            $quizes = Quiz::with('user_quizzes')->whereDate('from', '<=',  Carbon::now()->timezone('Asia/Ashgabat')->addDay(-1))
+                        ->whereDate('to', '>=',  Carbon::today()->timezone('Asia/Ashgabat'))->get();
             foreach($quizes as $quiz){
                 $quiz_results = UserQuiz::with('quiz')->with(['user' => function($q) use ($current_league){
                     $q->where('league_id', $current_league->id);
@@ -66,9 +67,10 @@ class completeWeeklyWinners extends Command
                 }
             }
 
-            $wins = Win::with('user')->with('userquiz')->where('league_id', $current_league->id)->whereDate('created_at', '<=',  Carbon::now()
-                        ->addDay(-1))->whereDate('created_at', '>=',  Carbon::now()->addDay(-8))->groupBy('user_id')
-                        ->selectRaw('sum(earned_xp) as sum, user_id')->orderBy('sum', 'desc')->take(18)->get();
+            $wins = Win::with('user')->with('userquiz')->where('league_id', $current_league->id)
+                        ->whereDate('created_at', '<=',  Carbon::now()->timezone('Asia/Ashgabat')->addDay(-1))
+                        ->whereDate('created_at', '>=',  Carbon::now()->timezone('Asia/Ashgabat')->addDay(-8))
+                        ->groupBy('user_id')->selectRaw('sum(earned_xp) as sum, user_id')->orderBy('sum', 'desc')->take(18)->get();
 
             for($i =0; $i<count($wins); $i++){
                 Win::create([
