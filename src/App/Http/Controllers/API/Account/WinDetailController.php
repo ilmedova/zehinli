@@ -63,6 +63,6 @@ class WinDetailController extends Controller
     */
     public function win($id){
         $win = Win::with('userquiz')-find($id);
-        return WinResource::make($win);
+        return WinResource::make($win)->additional(['succees' => true]);
     }
 }
