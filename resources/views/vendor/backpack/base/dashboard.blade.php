@@ -86,7 +86,7 @@
             <div class="text-value">
             @php
                 $questiosn_passed = Domain\Users\Models\UserQuestion::select('user_id')->selectRaw('COUNT(*) AS count')->groupBy('user_id')->orderByDesc('count')->first();
-                echo($questiosn_passed['questiosn_passed']);
+                echo($questiosn_passed->questiosn_passed);
             @endphp
             </div><small class="text-muted text-uppercase font-weight-bold">Available quizzes</small>
             <div class="progress progress-xs mt-3 mb-0">
