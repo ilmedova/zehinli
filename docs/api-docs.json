@@ -1,11 +1,11 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "Zehinli Portal API",
-        "version": "1.0"
+        "title": "Zehinli Portal API Documentation",
+        "description": "Swagger doc for Zehinli Portal API",
+        "version": "v1"
     },
     "paths": {
-        "/api": {},
         "/api/account": {
             "get": {
                 "tags": [

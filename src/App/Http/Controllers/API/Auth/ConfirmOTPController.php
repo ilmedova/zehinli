@@ -10,24 +10,6 @@ use Domain\OTPs\Models\Otp;
 use Domain\Users\Models\User;
 use Illuminate\Support\Facades\Lang;
 
-
- /**
- *  @OA\Info(
- *     version="1.0",
- *     title="Zehinli Portal API"
- * )
- *  @OA\PathItem(path="/api")
- *  @OA\SecurityScheme(
- *     securityScheme="bearerAuth",
- *     in="header",
- *     name="bearerAuth",
- *     type="http",
- *     scheme="bearer",
- *     bearerFormat="JWT",
- *   )
- */
-
-
 class ConfirmOTPController extends Controller
 {
 
