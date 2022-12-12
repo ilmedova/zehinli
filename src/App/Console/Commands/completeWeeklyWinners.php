@@ -94,7 +94,7 @@ class completeWeeklyWinners extends Command
                     'body'  => $notification_model->body,
                     'image' => $notification_model->image
                 ];
-                $notification_sender->send($win->user->fcm_token, $notification_body, $data);
+                $notification_sender->send($wins[$i]->user->fcm_token, $notification_body, $data);
             }
         }
         return Command::SUCCESS;
