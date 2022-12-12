@@ -22,6 +22,7 @@ class MakeWinnersController extends Controller
         foreach($leagues as $current_league){
             $quizes = Quiz::with('user_quizzes')->whereDate('from', '<=',  Carbon::now()->addDay(-1))
                         ->whereDate('to', '>=',  Carbon::today())->get();
+            dd($quizes);
             foreach($quizes as $quiz){
                 $quiz_results = UserQuiz::with('quiz')->with(['user' => function($q) use ($current_league){
                     $q->where('league_id', $current_league->id);
