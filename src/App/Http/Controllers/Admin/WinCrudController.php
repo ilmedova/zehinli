@@ -14,7 +14,6 @@ use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 class WinCrudController extends CrudController
 {
     use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
-    use \Backpack\CRUD\app\Http\Controllers\Operations\CreateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\UpdateOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\DeleteOperation;
     use \Backpack\CRUD\app\Http\Controllers\Operations\ShowOperation;
@@ -39,10 +38,17 @@ class WinCrudController extends CrudController
      */
     protected function setupListOperation()
     {
-        CRUD::column('user_id');
+        CRUD::addColumn([   // SelectMultiple = n-n relationship (with pivot table)
+            'label'     => "User",
+            'type'      => 'select',
+            'name'      => 'user_id', // the method that defines the relationship in your Model
+            'entity'    => 'user', // the method that defines the relationship in your Model
+            'model'     => "Domain\Users\Models\User", // foreign key model
+            'attribute' => 'phone', // foreign key attribute that is shown to user
+            'prefix'    => '+9936'
+        ]);
         CRUD::column('place');
-        CRUD::column('created_at');
-        CRUD::column('updated_at');
+        CRUD::column('on_time_completion');
 
         /**
          * Columns can be defined using the fluent syntax or array syntax:

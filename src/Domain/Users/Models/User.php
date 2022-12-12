@@ -19,24 +19,6 @@ use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity as LogActivities;
 
 
-/**
- * @OA\Schema(
- *   schema="USER",
- *   @OA\Property(property="id", type="string", example="1"),
- *   @OA\Property(property="name", type="string", example="Mahri"),
- *   @OA\Property(property="surname", type="string", example="Ilmedova"),
- *   @OA\Property(property="phone", type="string", example="2553499"),
- *   @OA\Property(property="email", type="string", example="ilmedovamahri@gmail.com"),
- *   @OA\Property(property="rank_progress", type="integer", example="560"),
- *   @OA\Property(property="current_xp", type="integer", example="100"),
- *   @OA\Property(property="total_xp", type="integer", example="1230"),
- *   @OA\Property(property="device", type="string", example="android"),
- *   @OA\Property(property="token", type="string", example="2|wtYTFWDbhfsfeufgdvvuYBCGYdvdEFYGFyfrvfgahbfu", description="token of user, is null all the time except confirm-otp request is done, only confirm-otp request gives token"),
- *   @OA\Property(property="rank", type="object", example="name: 'Mugallym', badge: '/uploads/hello.png', threshold:'1000'"),
- *   @OA\Property(property="league", type="object", example="name: '1'")
- * )
- */
-
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;

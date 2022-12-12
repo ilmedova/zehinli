@@ -72,7 +72,7 @@ class UserWinsController extends Controller
     */
     public function wins(Request $request){
         $user = request()->user();
-        $user_wins = Win::with('userquiz')->where('user_id', $user->id)->orderBy('created_at', 'desc')->paginate($request->per_page ?? 10);
+        $user_wins = Win::with('userquiz')->where('on_time_completion', 1)->where('user_id', $user->id)->orderBy('created_at', 'desc')->paginate($request->per_page ?? 10);
         return WinResource::collection($user_wins);
     }
 }

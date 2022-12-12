@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Exceptions\Application\ErrorMessages;
 use App\Http\Resources\ErrorResource;
 use Closure;
 use Domain\Versions\Models\Version;
@@ -23,8 +24,7 @@ class CheckVersion
         $version_numbers = explode('.', $version);
         $latestVersion = Version::orderBy('created_at', 'DESC')->first();
         if($latestVersion->status == "issue"){
-            $error['error_code'] = '500';
-            $error['message'] = $latestVersion->comments;
+            $error = ErrorMessages::UNAVAILABLE;
             return ErrorResource::make($error);
         }
         $latest_numbers = explode('.', $latestVersion->version);
@@ -43,8 +43,7 @@ class CheckVersion
             }
         }
         if($update){
-            $error['error_code'] = '500';
-            $error['message'] = $latestVersion->comments;
+            $error = ErrorMessages::NEED_UPDATE;
             return ErrorResource::make($error);
         }
         return $next($request);

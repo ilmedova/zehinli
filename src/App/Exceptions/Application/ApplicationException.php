@@ -9,36 +9,19 @@ class ApplicationException extends Exception
     /**
      * @var @string
      */
-    public $error;
+    public $error_code;
 
     /**
      * @var @string
      */
     public $message;
 
-    /**
-     * @var @string
-     */
-    public $category;
 
-    /**
-     * @var @mixed
-     */
-    public $data;
-
-    /**
-     * @var @int
-     */
-    public $code;
-
-    public function __construct(string $message, string $error, string $category, int $code = 0, array $data = null)
+    public function __construct(string $message, string $error_code)
     {
-        parent::__construct($message, $code);
+        parent::__construct($message, $error_code);
 
-        $this->error = $error;
+        $this->error_code = $error_code;
         $this->message = $message;
-        $this->category = $category;
-        $this->code = $code;
-        $this->data = $data;
     }
 }

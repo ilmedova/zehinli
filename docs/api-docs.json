@@ -3344,89 +3344,54 @@
     },
     "components": {
         "schemas": {
-            "PRIZE": {
+            "UNAUTHENTICATED": {
                 "properties": {
-                    "id": {
+                    "error_code": {
                         "type": "string",
-                        "example": "1"
+                        "example": "UNAUTHENTICATED"
                     },
-                    "quiz_id": {
+                    "message": {
                         "type": "string",
-                        "example": "1"
-                    },
-                    "title": {
-                        "type": "string",
-                        "example": "Toyota Corolla"
-                    },
-                    "image": {
-                        "type": "string",
-                        "example": "uploads/prizes/toyota.png"
-                    },
-                    "amount": {
-                        "type": "integer",
-                        "example": "2"
-                    },
-                    "type": {
-                        "type": "string",
-                        "example": "Hepdaning bayragy"
-                    },
-                    "main_screen": {
-                        "type": "boolean",
-                        "example": "1"
+                        "example": "Your session is expired because you logged in from another device. If you still want to use this device, you need to re-login."
                     }
                 },
                 "type": "object"
             },
-            "USER": {
+            "NEED_UPDATE": {
                 "properties": {
-                    "id": {
+                    "error_code": {
                         "type": "string",
-                        "example": "1"
+                        "example": "NEED_UPDATE"
                     },
-                    "name": {
+                    "message": {
                         "type": "string",
-                        "example": "Mahri"
-                    },
-                    "surname": {
+                        "example": "The new version of the app with important changes is available in the markets, please update the app."
+                    }
+                },
+                "type": "object"
+            },
+            "UNAVAILABLE": {
+                "properties": {
+                    "error_code": {
                         "type": "string",
-                        "example": "Ilmedova"
+                        "example": "UNAVAILABLE"
                     },
-                    "phone": {
+                    "message": {
                         "type": "string",
-                        "example": "2553499"
-                    },
-                    "email": {
+                        "example": "The app is unavailable now, come later, please"
+                    }
+                },
+                "type": "object"
+            },
+            "INTERNAL_SERVER_ERROR": {
+                "properties": {
+                    "error_code": {
                         "type": "string",
-                        "example": "ilmedovamahri@gmail.com"
+                        "example": "USER_NOT_FOUND"
                     },
-                    "rank_progress": {
-                        "type": "integer",
-                        "example": "560"
-                    },
-                    "current_xp": {
-                        "type": "integer",
-                        "example": "100"
-                    },
-                    "total_xp": {
-                        "type": "integer",
-                        "example": "1230"
-                    },
-                    "device": {
+                    "message": {
                         "type": "string",
-                        "example": "android"
-                    },
-                    "token": {
-                        "description": "token of user, is null all the time except confirm-otp request is done, only confirm-otp request gives token",
-                        "type": "string",
-                        "example": "2|wtYTFWDbhfsfeufgdvvuYBCGYdvdEFYGFyfrvfgahbfu"
-                    },
-                    "rank": {
-                        "type": "object",
-                        "example": "name: 'Mugallym', badge: '/uploads/hello.png', threshold:'1000'"
-                    },
-                    "league": {
-                        "type": "object",
-                        "example": "name: '1'"
+                        "example": "User not found in db"
                     }
                 },
                 "type": "object"
