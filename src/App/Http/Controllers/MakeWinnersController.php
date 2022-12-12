@@ -20,8 +20,8 @@ class MakeWinnersController extends Controller
         $leagues = League::get();
         $notification_sender = new FcmNotification();
         foreach($leagues as $current_league){
-            $quizes = Quiz::with('user_quizzes')->whereDate('from', '<',  Carbon::now()->addDay(-1))
-                        ->whereDate('to', '>',  Carbon::now())->get();
+            $quizes = Quiz::with('user_quizzes')->whereDate('from', '<',  Carbon::now())
+                        ->whereDate('to', '>',  Carbon::now()->addDay(1))->get();
             foreach($quizes as $quiz){
                 $quiz_results = UserQuiz::with('quiz')->with(['user' => function($q) use ($current_league){
                     $q->where('league_id', $current_league->id);
@@ -33,7 +33,8 @@ class MakeWinnersController extends Controller
                         'league_id'     => $current_league->id,
                         'type'          => 'daily',
                         'user_id'       => $quiz_results[$i]->user_id,
-                        'earned_xp'     => $quiz_results[$i]->actual_xp
+                        'earned_xp'     => $quiz_results[$i]->actual_xp,
+                        'on_time_completion' => 1
                     ]);
                     $user = User::find($quiz_results[$i]->user_id);
                     $user->median_xp = ($user->median_xp + $quiz_results[$i]->actual_xp)/2;
@@ -50,13 +51,12 @@ class MakeWinnersController extends Controller
                         'title' => $notification_model->title,
                         'body' => $notification_model->title
                     ];
-                    $notification_array = [
+                    $data = [
                         'id'    => $notification_model->id,
                         'title' => $notification_model->title,
                         'body'  => $notification_model->body,
                         'image' => $notification_model->image
                     ];
-                    $data = $notification_array;
                     $notification_sender->send($user->fcm_token, $notification_body, $data);
                     // if($i > 0 && $i < 4){
                     //     $sms_sender->sendOtpSMS('Sizi utush bilen gutlayaryn! Siz Zehinli basleshikde ' . $i+1 . '-nji yere mynasyp boldunyz! Bayragynyzy almak uchin biz bilen habarlashyn!');
