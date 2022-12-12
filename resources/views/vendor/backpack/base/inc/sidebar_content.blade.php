@@ -46,7 +46,7 @@
 <li class="nav-item nav-dropdown">
     <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Results</a>
     <ul class="nav-dropdown-items">
-        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('achievement-progress') }}"><i class="nav-icon la la-question"></i> Achievement progresses</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('achievement-progress') }}"><i class="nav-icon la la-star"></i> Achievements</a></li>
         <li class='nav-item'><a class='nav-link' href='{{ backpack_url('billing') }}'><i class='nav-icon la la-question'></i> Bills</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-quiz') }}"><i class="nav-icon la la-clipboard"></i> Quiz results</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('win') }}"><i class="nav-icon la la-question"></i> Wins</a></li>
@@ -82,9 +82,9 @@
         <li class='nav-item'><a class='nav-link' href='{{ backpack_url('log') }}'><i class='nav-icon la la-terminal'></i> Logs</a></li>
         <li class='nav-item'><a class='nav-link' href='{{ backpack_url('backup') }}'><i class='nav-icon la la-hdd-o'></i> Backups</a></li>
         <li class='nav-item'><a class='nav-link' href='{{ backpack_url('elfinder') }}'><i class='nav-icon la la-files-o'></i> File manager</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('notification') }}"><i class="nav-icon la la-question"></i> Notifications</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('notification') }}"><i class="nav-icon la la-envelope"></i> Notifications</a></li>
         <li class='nav-item'><a class='nav-link' href='{{ backpack_url('log-user') }}'><i class='nav-icon la la-history'></i> Log User Activity</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('version') }}"><i class="nav-icon la la-question"></i> Versions</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('version') }}"><i class="nav-icon la la-info"></i> Versions</a></li>
     </ul>
 </li>
 
