@@ -62,7 +62,7 @@ class Handler extends ExceptionHandler
 
     // }
 
-    public function render($request, Throwable $e): HttpResponse|JsonResponse|Response
+    public function render($request, Throwable $e)
     {
         if ($e instanceof ModelNotFoundException) {
             $error = ErrorMessages::MODEL_NOT_FOUND;
