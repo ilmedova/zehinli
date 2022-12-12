@@ -20,7 +20,6 @@
         ]
     ]);
 
-
 @endphp
 
 @section('content')
@@ -84,7 +83,12 @@
                     <path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1 4 11.794z"/>
                 </svg>
             </div>
-            <div class="text-value">{{ Domain\Quizes\Models\Quiz::where('status', true)->count() }}</div><small class="text-muted text-uppercase font-weight-bold">Available quizzes</small>
+            <div class="text-value">
+            @php
+                $questiosn_passed = Domain\Users\Models\UserQuestion::select('user_id')->selectRaw('COUNT(*) AS count')->groupBy('user_id')->orderByDesc('count')->first();
+                echo($questiosn_passed);
+            @endphp
+            </div><small class="text-muted text-uppercase font-weight-bold">Available quizzes</small>
             <div class="progress progress-xs mt-3 mb-0">
                 <div class="progress-bar bg-warning" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
