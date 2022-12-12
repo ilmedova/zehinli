@@ -32,15 +32,17 @@ class completeMonthlyWinners extends Command
     {
         $leagues = League::get();
         foreach($leagues as $league){
-            $users = User::where('league_id', $league_id)->orderBy('total_xp', 'desc')->take(18)->get();
-            for($i=0; $i<count($users); $i++){
+            $wins = Win::with('user')->with('userquiz')->where('league_id', $current_league->id)->whereMonth('created_at', '<=',  Carbon::now()
+                        ->month)->whereMonth('created_at', '>=',  Carbon::now()->month)->groupBy('user_id')
+                        ->selectRaw('sum(earned_xp) as sum, user_id')->orderBy('sum', 'desc')->take(18)->get();
+            for($i=0; $i<count($wins); $i++){
                 Win::create([
                     'userquiz_id'   => null,
                     'place'         => $i + 1,
                     'league_id'     => $league->id,
                     'type'          => 'monthly',
-                    'user_id'       => $users[$i]->id,
-                    'earned_xp'     => $users[$i]->total_xp,
+                    'user_id'       => $wins[$i]->user_id,
+                    'earned_xp'     => $wins[$i]->earned_xp,
                     'on_time_completion' => 1
                 ]);
                 $notification_model = Notification::where('type', 'place')->where('value', (string)$i+1)->first();
@@ -54,7 +56,7 @@ class completeMonthlyWinners extends Command
                     'body'  => $notification_model->body,
                     'image' => $notification_model->image
                 ];
-                $notification_sender->send($users[$i]->fcm_token, $notification_body, $data);
+                $notification_sender->send($wins[$i]->user->fcm_token, $notification_body, $data);
             }
         }
         return Command::SUCCESS;

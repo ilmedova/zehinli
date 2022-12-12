@@ -66,8 +66,8 @@ class completeWeeklyWinners extends Command
                 }
             }
 
-            $wins = Win::with('user')->with('userquiz')->where('league_id', $current_league->id)->whereDate('created_at', '<',  Carbon::now()
-                        ->addDay(-1))->whereDate('created_at', '>',  Carbon::now()->addDay(-8))->groupBy('user_id')
+            $wins = Win::with('user')->with('userquiz')->where('league_id', $current_league->id)->whereDate('created_at', '<=',  Carbon::now()
+                        ->addDay(-1))->whereDate('created_at', '>=',  Carbon::now()->addDay(-8))->groupBy('user_id')
                         ->selectRaw('sum(earned_xp) as sum, user_id')->orderBy('sum', 'desc')->take(18)->get();
 
             for($i =0; $i<count($wins); $i++){
