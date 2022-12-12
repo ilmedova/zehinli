@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Carbon\Carbon;
 use Domain\Leagues\Models\League;
+use Domain\Notifications\Models\Notification;
 use Domain\Quizes\Models\Quiz;
 use Domain\Users\Models\UserQuiz;
 use Domain\Wins\Models\Win;
