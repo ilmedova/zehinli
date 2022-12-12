@@ -25,7 +25,7 @@ class QuizResultResource extends JsonResource
             'actual_xp'             => $this->actual_xp,
             'prize'                 => PrizeResource::make($this->prize),
             'questions_count'       => 10,
-            'date'                  => Carbon::parse($this->created_at)->format('d.M.Y'),
+            'date'                  => $this->created_at,
             'quiz_title'            => $this->quiz->title
         ];
     }
