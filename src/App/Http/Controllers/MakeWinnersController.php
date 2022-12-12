@@ -20,8 +20,8 @@ class MakeWinnersController extends Controller
         $leagues = League::get();
         $notification_sender = new FcmNotification();
         foreach($leagues as $current_league){
-            $quizes = Quiz::with('user_quizzes')->whereDate('from', '<',  Carbon::now()->timezone('Asia/Ashgabat')->addDay(-1))
-                        ->whereDate('to', '>',  Carbon::today()->timezone('Asia/Ashgabat'))->get();
+            $quizes = Quiz::with('user_quizzes')->whereDate('from', '<=',  Carbon::now()->timezone('Asia/Ashgabat')->addDay(-1))
+                        ->whereDate('to', '>=',  Carbon::today()->timezone('Asia/Ashgabat'))->get();
             dd($quizes);
             foreach($quizes as $quiz){
                 $quiz_results = UserQuiz::with('quiz')->with(['user' => function($q) use ($current_league){
