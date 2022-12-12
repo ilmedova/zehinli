@@ -12,7 +12,7 @@ class ChatServiceProvider extends ServiceProvider
 
         $this->loadViewsFrom(__DIR__.'/resources/views', 'chattle');
 
-        $this->loadMigrationsFrom(__DIR__.'/database/migrations');
+        //$this->loadMigrationsFrom(__DIR__.'/database/migrations');
 
     }
 
