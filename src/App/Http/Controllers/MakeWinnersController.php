@@ -57,7 +57,10 @@ class MakeWinnersController extends Controller
                         'body'  => $notification_model->body,
                         'image' => $notification_model->image
                     ];
-                    $notification_sender->send($user->fcm_token, $notification_body, $data);
+                    if($user->fcm_token){
+                        $notification_sender->send($user->fcm_token, $notification_body, $data);
+                    }
+
                     // if($i > 0 && $i < 4){
                     //     $sms_sender->sendOtpSMS('Sizi utush bilen gutlayaryn! Siz Zehinli basleshikde ' . $i+1 . '-nji yere mynasyp boldunyz! Bayragynyzy almak uchin biz bilen habarlashyn!');
                     // }
