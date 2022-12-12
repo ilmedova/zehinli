@@ -18,7 +18,7 @@ class WinResource extends JsonResource
         return [
             'id'                    => $this->id,
             'place'                 => $this->place,
-            'type'                  => $this->daily,
+            'type'                  => $this->type,
             'earned_xp'             => $this->earned_xp,
             'quiz_result_reference' => QuizResultResource::make($this->userquiz)
         ];
