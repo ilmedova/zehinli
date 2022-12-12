@@ -74,7 +74,7 @@ class UploadAvatarController extends Controller
     public function uploadAvatar(Request $request){
         $user = $request->user();
         $user->avatar =$request->file('avatar');
-        $image_achievement = AchievementDetails::where('name', 'ImageUploaded')->first();
+        $image_achievement = AchievementDetails::where('name', 'LIKE', '%ImageUploaded%')->first();
         if($image_achievement == null){
             $notification_sender = new FcmNotification();
             $user->unlock(new ImageUploaded());
