@@ -8,7 +8,7 @@
     Pusher.logToConsole = true;
 
     var pusher = new Pusher('websocketkey', {
-        wsHost: '127.0.0.1',
+        wsHost: 'http://zehinli.com.tm',
         wsPort: 6001,
         forceTLS: false,
         encrypted: true,
