@@ -11,7 +11,7 @@
         wsHost: 'http://zehinli.com.tm',
         wsPort: 6001,
         forceTLS: false,
-        encrypted: true,
+        encrypted: false,
         disableStats: true,
         enabledTransports: ['ws', 'wss'],
         cluster: 'mt1'
