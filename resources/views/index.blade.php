@@ -7,12 +7,12 @@
     // Enable pusher logging - don't include this in production
     Pusher.logToConsole = true;
 
-    var pusher = new Pusher('websocketkey', {
-        wsHost: 'zehinli.com.tm',
+    var pusher = new Pusher('zehinliQazwsx12', {
+        wsHost: '119.235.115.195',
         wsPort: 6001,
         wssPort: 6001,
-        forceTLS: true,
-        encrypted: true,
+        forceTLS: false,
+        encrypted: false,
         disableStats: true,
         enabledTransports: ['ws','wss'],
         cluster: 'mt1'
