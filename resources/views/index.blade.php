@@ -8,12 +8,13 @@
     Pusher.logToConsole = true;
 
     var pusher = new Pusher('websocketkey', {
-        wsHost: 'http://zehinli.com.tm',
+        wsHost: 'zehinli.com.tm',
         wsPort: 6001,
-        forceTLS: false,
-        encrypted: false,
+        wssPort: 6001,
+        forceTLS: true,
+        encrypted: true,
         disableStats: true,
-        enabledTransports: ['ws', 'wss'],
+        enabledTransports: ['wss'],
         cluster: 'mt1'
     });
 
