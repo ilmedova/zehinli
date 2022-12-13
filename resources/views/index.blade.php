@@ -14,7 +14,7 @@
         forceTLS: true,
         encrypted: true,
         disableStats: true,
-        enabledTransports: ['wss'],
+        enabledTransports: ['ws','wss'],
         cluster: 'mt1'
     });
 
