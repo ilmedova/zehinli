@@ -12,7 +12,7 @@
         wsPort: 6001,
         wssPort: 6001,
         disableStats: true,
-        enabledTransports: ['ws', 'wss'], // <- added this param
+        enabledTransports: ['wss'], // <- added this param
         cluster: 'mt1'
     });
 
