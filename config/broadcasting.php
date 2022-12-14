@@ -39,7 +39,7 @@ return [
                 'cluster' => env('PUSHER_APP_CLUSTER'),
                 'useTLS' => true,
                 'encrypted' => true,
-                'host'    => '127.0.0.1',
+                'host'    => 'zehinli.com.tm',
                 'port'    => env('PUSHER_PORT'),
                 'scheme'  => 'https',
                 'curl_options' => [
