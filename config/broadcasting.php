@@ -39,7 +39,7 @@ return [
                 'cluster' => env('PUSHER_APP_CLUSTER'),
                 'useTLS' => false,
                 'encrypted' => false,
-                'host'    => 'zehinli.com.tm',
+                'host'    => '127.0.0.1',
                 'port'    => env('LARAVEL_WEBSOCKETS_PORT'),
                 'scheme'  => 'https',
                 // 'curl_options' => [
