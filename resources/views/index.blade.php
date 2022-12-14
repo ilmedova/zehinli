@@ -8,7 +8,7 @@
     Pusher.logToConsole = true;
 
     var pusher = new Pusher('zehinliQazwsx12', {
-        wsHost: '127.0.0.1',
+        wsHost: 'zehinli.com.tm',
         wsPort: 6001,
         wssPort: 6001,
         //forceTLS: true,
