@@ -12,7 +12,7 @@
         wsPort: 6001,
         wssPort: 6001,
         //forceTLS: true,
-        //wsPath: '/app'
+        //wsPath: '',
         disableStats: true,
         enabledTransports: ['ws', 'wss'], // <- added this param
         cluster: 'mt1'
