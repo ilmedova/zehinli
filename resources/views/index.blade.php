@@ -11,6 +11,7 @@
         wsHost: 'zehinli.com.tm',
         wsPort: 6001,
         wssPort: 6001,
+        forceTLS: true
         //wsPath: '/app'
         disableStats: true,
         enabledTransports: ['ws', 'wss'], // <- added this param
