@@ -11,7 +11,7 @@
     ],
     "autoload": {
         "psr-4": {
-            "Mahri\\Chattle\\": "src/"
+            "Mahri\\Chattle\\": "src"
         }
     },
     "minimum-stability": "dev",

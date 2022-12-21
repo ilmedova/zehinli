@@ -15,7 +15,10 @@ return new class extends Migration
     {
         Schema::create('chats', function (Blueprint $table) {
             $table->id();
-            $table->
+            $table->string('name');
+            $table->string('email');
+            $table->integer('unseen_messages')->nullable();
+            $table->enum('last_sender', ['admin', 'customer']);
             $table->timestamps();
         });
     }

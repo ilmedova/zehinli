@@ -12,12 +12,14 @@ class ChatServiceProvider extends ServiceProvider
 
         $this->loadViewsFrom(__DIR__.'/resources/views', 'chattle');
 
-        //$this->loadMigrationsFrom(__DIR__.'/database/migrations');
+        $this->loadMigrationsFrom(__DIR__.'/database/migrations');
+
+        $this->publishes([__DIR__.'/public' => public_path(),], 'public');
 
     }
 
     public function register()
     {
-
+        include_once __DIR__.'/helpers.php';
     }
 }

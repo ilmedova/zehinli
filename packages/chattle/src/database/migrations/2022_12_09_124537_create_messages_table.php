@@ -16,10 +16,10 @@ return new class extends Migration
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
             $table->enum('type',['text', 'file', 'image']);
-            $table->text('value');
-            $table->foreignId('sender_id')->references('id')->on('users')->onDelete('cascade');
+            $table->text('message');
+            $table->enum('sender', ['admin', 'customer']);
             $table->foreignId('chat_id')->references('id')->on('chats')->onDelete('cascade');
-
+            $table->boolean('is_seen')->default(0);
             $table->timestamps();
         });
     }

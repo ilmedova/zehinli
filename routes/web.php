@@ -37,7 +37,7 @@ Route::get('weekly', [MakeWinnersController::class, 'weeklyWinners']);
 Route::get('send-bulk', [MakeWinnersController::class, 'sendBulk']);
 
 Route::get('/', function(){
-    return view('index');
+    return view('welcome');
 });
 Route::get('/home', function(){
     return view('index');

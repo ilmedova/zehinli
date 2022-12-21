@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Events;
+namespace Mahri\Chattle\app\Events;
 
+use Domain\Users\Models\User;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+use Illuminate\Broadcasting\PresenceChannel;
+use Illuminate\Broadcasting\PrivateChannel;
 
-class MyEvent implements ShouldBroadcast
+class SendMessage implements ShouldBroadcast
 {
   use Dispatchable, InteractsWithSockets, SerializesModels;
 
@@ -21,11 +24,11 @@ class MyEvent implements ShouldBroadcast
 
   public function broadcastOn()
   {
-      return ['my-channel'];
+      return 'chat'.$this->message->chat_id;
   }
 
   public function broadcastAs()
   {
-      return 'my-event';
+      return 'my-messages';
   }
 }
