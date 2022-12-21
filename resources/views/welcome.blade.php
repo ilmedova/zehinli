@@ -128,6 +128,5 @@
                 </div>
             </div>
         </div>
-        @include('chattle::chat')
     </body>
 </html>

@@ -203,8 +203,6 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\LogUserActivityForBackpackServiceProvider::class,
 
-        Mahri\Chattle\ChatServiceProvider::class
-
     ],
 
     /*
