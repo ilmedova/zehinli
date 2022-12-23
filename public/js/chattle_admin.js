@@ -4,6 +4,7 @@ const pusher = new Pusher('zehinliQazwsx12', {
     wsPort: 6001,
     wssPort: 6001,
     disableStats: true,
+    encrypted: true,
     enabledTransports: ['ws', 'wss'],
     cluster: 'mt1',
 });
