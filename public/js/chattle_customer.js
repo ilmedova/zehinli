@@ -1,3 +1,13 @@
+Pusher.logToConsole = true;
+const pusher = new Pusher('zehinliQazwsx12', {
+    wsHost: 'zehinli.com.tm',
+    wsPort: 6001,
+    wssPort: 6001,
+    disableStats: true,
+    encrypted: true,
+    enabledTransports: ['ws', 'wss'],
+    cluster: 'mt1',
+});
 $("#messageForm").on('submit', function (e) {
     e.preventDefault();
     $.ajax({
@@ -57,16 +67,6 @@ $(document).ready(function(){
                         $.cookie("ch", response.id, { expires : 1 });
                         $.cookie("nm", response.name, { expires : 1 });
 
-                        //listen to pusher
-                        Pusher.logToConsole = true;
-                        const pusher = new Pusher('zehinliQazwsx12', {
-                            wsHost: '127.0.0.1',
-                            wsPort: 6001,
-                            wssPort: 6001,
-                            disableStats: true,
-                            enabledTransports: ['ws', 'wss'],
-                            cluster: 'mt1',
-                        });
                         var channel = pusher.subscribe('chat'+response.id);
                         channel.bind('my-messages', function (response) {
                             console.log(response);
@@ -127,16 +127,7 @@ $(document).ready(function(){
                 }, 250);
             }
         });
-        //listen to pusher channel
-        Pusher.logToConsole = true;
-        const pusher = new Pusher('zehinliQazwsx12', {
-            wsHost: '127.0.0.1',
-            wsPort: 6001,
-            wssPort: 6001,
-            disableStats: true,
-            enabledTransports: ['ws', 'wss'],
-            cluster: 'mt1',
-        });
+
         var channel = pusher.subscribe('chat'+ $.cookie("ch"));
         channel.bind('my-messages', function (response) {
             console.log(response);
