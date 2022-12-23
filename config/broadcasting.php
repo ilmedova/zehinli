@@ -40,7 +40,7 @@ return [
                 'useTLS'  => false,
                 'host'    => '127.0.0.1',
                 'port'    => env('PUSHER_PORT'),
-                'scheme'  => 'http'
+                'scheme'  => 'https'
             ],
         ],
 
