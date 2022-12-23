@@ -31,7 +31,7 @@ return [
             'capacity' => null,
             'enable_client_messages' => false,
             'enable_statistics' => true,
-            'host' => env('LARAVEL_WEBSOCKETS_HOST', null),
+            //'host' => env('LARAVEL_WEBSOCKETS_HOST', null),
         ],
     ],
 

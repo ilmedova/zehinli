@@ -16,6 +16,7 @@
         "consoletvs/charts": "6.*",
         "darkaonline/l5-swagger": "^8.3",
         "guzzlehttp/guzzle": "^7.2",
+        "ilmedova/chattle": "^1.0",
         "kreait/laravel-firebase": "^4.2",
         "laravel/framework": "^9.19",
         "laravel/sanctum": "^3.0",
