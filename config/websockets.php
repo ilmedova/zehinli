@@ -31,8 +31,7 @@ return [
             'capacity' => null,
             'enable_client_messages' => false,
             'enable_statistics' => true,
-            'host' => '127.0.0.1',
-            'encrypted' => true,
+            'host' => env('LARAVEL_WEBSOCKETS_HOST', null),
         ],
     ],
 
@@ -130,7 +129,6 @@ return [
          * Passphrase for your local_cert file.
          */
         'passphrase' => env('LARAVEL_WEBSOCKETS_SSL_PASSPHRASE', null),
-        'verify_peer' => false,
     ],
 
     /*

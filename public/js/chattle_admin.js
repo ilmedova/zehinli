@@ -1,13 +1,11 @@
-Pusher.logToConsole = true;
+//Pusher.logToConsole = true;
 const pusher = new Pusher('zehinliQazwsx12', {
-    wsHost: 'zehinli.com.tm',
+    wsHost: '127.0.0.1',
     wsPort: 6001,
     wssPort: 6001,
-    //wsPath: '/ws',
     disableStats: true,
     enabledTransports: ['ws', 'wss'],
     cluster: 'mt1',
-    forceTLS: true,
 });
 var chats_update_channel = pusher.subscribe('chats-update');
 chats_update_channel.bind('chats', function (response) {
