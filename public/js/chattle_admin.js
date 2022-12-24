@@ -3,6 +3,7 @@ const pusher = new Pusher('zehinliQazwsx12', {
     wsHost: 'zehinli.com.tm',
     wsPort: 6001,
     wssPort: 6001,
+    //wsPath: '/ws',
     disableStats: true,
     enabledTransports: ['ws', 'wss'],
     cluster: 'mt1',
