@@ -28,7 +28,7 @@ class Question extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'text', 'index', 'type', 'xp', 'category_id'
+        'text', 'index', 'type', 'xp', 'category_id', 'seconds'
     ];
     // protected $hidden = [];
     // protected $dates = [];
