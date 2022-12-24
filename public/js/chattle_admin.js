@@ -6,6 +6,7 @@ const pusher = new Pusher('zehinliQazwsx12', {
     disableStats: true,
     enabledTransports: ['ws', 'wss'],
     cluster: 'mt1',
+    forceTLS: true,
 });
 var chats_update_channel = pusher.subscribe('chats-update');
 chats_update_channel.bind('chats', function (response) {
