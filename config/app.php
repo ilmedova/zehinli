@@ -187,7 +187,6 @@ return [
         Maatwebsite\Excel\ExcelServiceProvider::class,
         Assada\Achievements\AchievementsServiceProvider::class,
         Kreait\Laravel\Firebase\ServiceProvider::class,
-        Ilmedova\Chattle\ChatServiceProvider::class,
 
 
         /*

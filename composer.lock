@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "258e54ae837d7f9bf87b59783e407a03",
+    "content-hash": "c2787c78656d9c980d139feaa7310ba2",
     "packages": [
         {
             "name": "assada/laravel-achievements",
@@ -3081,72 +3081,6 @@
                 }
             ],
             "time": "2022-10-26T14:07:24+00:00"
-        },
-        {
-            "name": "ilmedova/chattle",
-            "version": "v1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ilmedova/chattle.git",
-                "reference": "d463fee96e3939bb702158362d6fb268101a2c06"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/ilmedova/chattle/zipball/d463fee96e3939bb702158362d6fb268101a2c06",
-                "reference": "d463fee96e3939bb702158362d6fb268101a2c06",
-                "shasum": ""
-            },
-            "require": {
-                "beyondcode/laravel-websockets": "^1.13",
-                "laravel/framework": "^9.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Ilmedova\\Chattle\\ChatServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Ilmedova\\Chattle\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "mahri ilmedova",
-                    "email": "ilmedovamahri@gmail.com",
-                    "homepage": "https://github.com/ilmedova",
-                    "role": "Creator & Maintainer"
-                }
-            ],
-            "description": "This is a laravel library package for simple realization of customer support chatting",
-            "homepage": "https://github.com/ilmedova/chattle",
-            "keywords": [
-                "Customer support",
-                "Laravel Chat",
-                "Laravel Support",
-                "Ticketing System",
-                "admin chat",
-                "chat",
-                "chattle",
-                "customer chat",
-                "laravel ticket",
-                "laravel websockets",
-                "mahri",
-                "support chat",
-                "websockets chat"
-            ],
-            "support": {
-                "issues": "https://github.com/ilmedova/chattle/issues",
-                "source": "https://github.com/ilmedova/chattle/tree/v1.0.0"
-            },
-            "time": "2022-12-21T21:10:37+00:00"
         },
         {
             "name": "intervention/image",
