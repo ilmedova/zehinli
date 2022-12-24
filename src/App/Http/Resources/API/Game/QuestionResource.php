@@ -19,6 +19,7 @@ class QuestionResource extends JsonResource
             'text'      => $this->text,
             'index'     => $this->index,
             'xp'        => $this->xp,
+            'seconds'   => $this->seconds ?? 15,
             'variants'  => VariantResource::collection($this->variants)
         ];
     }

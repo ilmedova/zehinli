@@ -19,6 +19,7 @@ class QuestionArrayItemResource extends JsonResource
             'text'      => $this['text'][app()->getLocale()],
             'index'     => $this['index'],
             'xp'        => $this['xp'],
+            'seconds'   => $this['seconds'] ?? 15,
             'variants'  => VariantArrayItemResource::collection($this['variants'])
         ];
     }
