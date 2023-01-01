@@ -93,3 +93,6 @@
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-notification') }}"><i class="nav-icon la la-question"></i> User notifications</a></li> --}}
 
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('support') }}"><i class="nav-icon la la-question"></i> Support</a></li>
+
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('pricing') }}"><i class="nav-icon la la-question"></i> Pricings</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-pricing') }}"><i class="nav-icon la la-question"></i> User pricings</a></li>

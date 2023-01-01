@@ -43,4 +43,6 @@ Route::group([
     Route::crud('user-notification', 'UserNotificationCrudController');
     Route::crud('achievement-progress', 'AchievementProgressCrudController');
     Route::crud('support', 'SupportCrudController');
+    Route::crud('pricing', 'PricingCrudController');
+    Route::crud('user-pricing', 'UserPricingCrudController');
 }); // this should be the absolute last line of this file
