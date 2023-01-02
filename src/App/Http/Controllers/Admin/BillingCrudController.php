@@ -39,8 +39,16 @@ class BillingCrudController extends CrudController
      */
     protected function setupListOperation()
     {
+        CRUD::addColumn([   // SelectMultiple = n-n relationship (with pivot table)
+            'label'     => "User",
+            'type'      => 'select',
+            'name'      => 'user_id', // the method that defines the relationship in your Model
+            'entity'    => 'user', // the method that defines the relationship in your Model
+            'model'     => "Domain\Users\Models\User", // foreign key model
+            'attribute' => 'phone', // foreign key attribute that is shown to user
+            'prefix'    => '+9936'
+        ]);
         CRUD::column('quiz_id');
-        CRUD::column('user_id');
         CRUD::column('is_paid');
         CRUD::column('amount');
         CRUD::column('orderNumber');
@@ -55,10 +63,16 @@ class BillingCrudController extends CrudController
     protected function setupCreateOperation()
     {
         CRUD::setValidation(BillingRequest::class);
-
+        CRUD::addField([   // SelectMultiple = n-n relationship (with pivot table)
+            'label'     => "User",
+            'type'      => 'select2',
+            'name'      => 'user_id', // the method that defines the relationship in your Model
+            'entity'    => 'user', // the method that defines the relationship in your Model
+            'model'     => "Domain\Users\Models\User", // foreign key model
+            'attribute' => 'phone', // foreign key attribute that is shown to user
+        ]);
         CRUD::field('quiz_id');
         CRUD::field('orderNumber');
-        CRUD::field('user_id');
         CRUD::field('is_paid');
         CRUD::field('amount');
         CRUD::field('form_url');

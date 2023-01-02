@@ -24,6 +24,9 @@ class Pricing extends Model
     protected $fillable = [
         'title', 'is_trial', 'price', 'time'
     ];
+    protected $translatable = [
+        'title'
+    ];
     // protected $hidden = [];
     // protected $dates = [];
 

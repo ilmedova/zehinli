@@ -39,8 +39,10 @@ class PricingCrudController extends CrudController
      */
     protected function setupListOperation()
     {
-
-
+        CRUD::column('title');
+        CRUD::column('price');
+        CRUD::column('is_trial');
+        CRUD::column('time');
         /**
          * Columns can be defined using the fluent syntax or array syntax:
          * - CRUD::column('price')->type('number');
@@ -57,8 +59,10 @@ class PricingCrudController extends CrudController
     protected function setupCreateOperation()
     {
         CRUD::setValidation(PricingRequest::class);
-
-
+        CRUD::field('title');
+        CRUD::field('price');
+        CRUD::field('is_trial');
+        CRUD::field('time');
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:
