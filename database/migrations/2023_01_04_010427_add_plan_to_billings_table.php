@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('billings', function (Blueprint $table) {
-            $table->dropColumn('quiz_id');
+            $table->dropConstrainedForeignId('quiz_id');
         });
         Schema::table('billings', function (Blueprint $table) {
             $table->foreignId('quiz_id')->nullable();

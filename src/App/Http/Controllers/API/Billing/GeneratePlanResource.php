@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\Billing;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\API\Billing\SubscriptionResource;
 use App\Http\Resources\ErrorResource;
+use Domain\Billings\Models\Billing;
 use Domain\Pricings\Models\Pricing;
 use Domain\Users\Models\UserPricing;
 use Illuminate\Http\Request;
@@ -81,6 +82,46 @@ class GeneratePlanResource extends Controller
             'start_date'    => Carbon::now()->toDateString(),
             'end_date'      => Carbon::now()->addDays($pricing_plan->time)
         ]);
-        return SubscriptionResource::make($user_plan);
+        $billing = Billing::create([
+            'payment_type'  => 'pp',
+            'user_id'       => $user->id,
+            'quiz_id'       => null,
+            'plan_id'       => $user_plan->pricing_id,
+            'is_paid'       => false,
+            'error_code'    => null,
+            'error_message' => null,
+            'amount'        => $quiz->price,
+            'form_url'      => null,
+            'status'        => 'pending',
+            'orderNumber'   => null
+        ]);
+        $response = $client->post('https://mpi.gov.tm/payment/rest/register.do', [
+            'verify' => false,
+            'connect_timeout' => 15,
+            'timeout' => 15,
+            'form_params' => [
+                'password'  => 'Snd623Jhs7Psv36',
+                'userName'  => '101211007762',
+                'pageView'  => 'DESKTOP',
+                'sessionTimeoutSecs' => 600,
+                'description' => 'zehinli_payment',
+                'orderNumber' => $billing->id ,
+                'amount'    => 0.1 * 100,
+                'currency'  => '934',
+                'language'  => 'ru',
+                'returnUrl' => 'http://zehinli.com.tm/billing/complete-payment',
+                'failUrl'   => 'http://zehinli.com.tm/failed-payment'
+            ],
+        ]);
+        $data = json_decode($response->getBody(), true);
+        if($data['errorCode'] == 0){
+            $billing->form_url = $data['formUrl'];
+            $billing->orderNumber = $data['orderId'];
+            $billing->error_code = 'REGISTERED';
+            $billing->status = 'pending';
+            $billing->save();
+            return BillingResource::make($billing);
+        }
+        return BillingResource::make($billing);
     }
 }

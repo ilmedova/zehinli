@@ -75,6 +75,8 @@ class GenerateController extends Controller
             if($billing == null){
                 if($quiz){
                     $billing = Billing::create([
+                        'payment_type'  => 'ot',
+                        'plan_id'       => null,
                         'user_id'       => $user->id,
                         'quiz_id'       => $quiz->id,
                         'is_paid'       => false,

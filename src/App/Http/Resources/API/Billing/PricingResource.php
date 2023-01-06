@@ -14,6 +14,11 @@ class PricingResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'title'     => $this->title,
+            'price'     => $this->price,
+            'is_trial'  => $this->is_trial,
+            'days'      => $this->time
+        ];
     }
 }
