@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\API\Billing;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\API\Billing\BillingResource;
 use App\Http\Resources\API\Billing\SubscriptionResource;
 use App\Http\Resources\ErrorResource;
+use Carbon\Carbon;
 use Domain\Billings\Models\Billing;
 use Domain\Pricings\Models\Pricing;
 use Domain\Users\Models\UserPricing;
+use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 
 class GeneratePlanResource extends Controller
@@ -78,7 +81,7 @@ class GeneratePlanResource extends Controller
         }
         $user_plan = UserPricing::create([
             'user_id'       => $user->id,
-            'pricing_id'    => $request->id,
+            'pricing_id'    => $pricing_plan->id,
             'start_date'    => Carbon::now()->toDateString(),
             'end_date'      => Carbon::now()->addDays($pricing_plan->time)
         ]);
@@ -86,15 +89,16 @@ class GeneratePlanResource extends Controller
             'payment_type'  => 'pp',
             'user_id'       => $user->id,
             'quiz_id'       => null,
-            'plan_id'       => $user_plan->pricing_id,
+            'plan_id'       => $user_plan->id,
             'is_paid'       => false,
             'error_code'    => null,
             'error_message' => null,
-            'amount'        => $quiz->price,
+            'amount'        => $pricing_plan->price,
             'form_url'      => null,
             'status'        => 'pending',
             'orderNumber'   => null
         ]);
+        $client = new Client();
         $response = $client->post('https://mpi.gov.tm/payment/rest/register.do', [
             'verify' => false,
             'connect_timeout' => 15,
