@@ -9,7 +9,7 @@
                     <div class="form-group col-sm-12" element="div" bp-field-wrapper="true" bp-field-name="name" bp-field-type="text">
                         <label>Excell file:</label>
                         <i class="la la-excell-o pull-right" style="margin-top: 3px;" title="This field should be a spreadsheet file"></i>
-                        <input type="file" name="file" value="League 3" class="form-control">
+                        <input type="file" name="file" class="form-control">
                     </div>
                 </div>
             </div>

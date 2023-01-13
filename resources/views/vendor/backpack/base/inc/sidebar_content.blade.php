@@ -3,7 +3,7 @@
 
 <!-- Users, Roles, Permissions -->
 <li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Authentication</a>
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Ulanyjylar</a>
     <ul class="nav-dropdown-items">
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user') }}"><i class="nav-icon la la-user"></i> <span>Users</span></a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('role') }}"><i class="nav-icon la la-id-badge"></i> <span>Roles</span></a></li>
@@ -14,7 +14,7 @@
 
 <!-- Onboarding -->
 <li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-home"></i> Onboarding</a>
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-home"></i> Citatalar</a>
     <ul class="nav-dropdown-items">
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('author') }}"><i class="nav-icon la la-user-edit"></i> Authors</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('quote') }}"><i class="nav-icon la la-quote-left"></i> Quotes</a></li>
@@ -23,7 +23,7 @@
 
 <!-- Questions -->
 <li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-question"></i> Questions</a>
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-question"></i> XP Soraglar</a>
     <ul class="nav-dropdown-items">
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('category') }}"><i class="nav-icon la la-border-all"></i> Categories</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('question') }}"><i class="nav-icon la la-question"></i> Questions</a></li>
@@ -33,7 +33,7 @@
 
 <!-- Game -->
 <li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-gamepad"></i> Game</a>
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-gamepad"></i> Oyun</a>
     <ul class="nav-dropdown-items">
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('league') }}"><i class="nav-icon la la-star-o"></i> Leagues</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('rank') }}"><i class="nav-icon la la-question"></i> Ranks</a></li>
@@ -44,7 +44,7 @@
 
 <!-- Results -->
 <li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Results</a>
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-users"></i> Gatnashyk</a>
     <ul class="nav-dropdown-items">
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('achievement-progress') }}"><i class="nav-icon la la-star"></i> Achievements</a></li>
         <li class='nav-item'><a class='nav-link' href='{{ backpack_url('billing') }}'><i class='nav-icon la la-question'></i> Bills</a></li>
@@ -56,7 +56,7 @@
 
 <!-- Books -->
 <li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-book"></i> Books</a>
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-book"></i> Kitaplar</a>
     <ul class="nav-dropdown-items">
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('bookcategory') }}"><i class="nav-icon la la-book"></i>Book Categories</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('book') }}"><i class="nav-icon la la-book"></i> Books</a></li>
@@ -65,7 +65,7 @@
 
 <!-- Achievements -->
 <li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-grin-stars"></i> Achievements</a>
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-grin-stars"></i> Gazanchlar</a>
     <ul class="nav-dropdown-items">
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('achievement-type') }}"><i class="nav-icon la la-ribbon"></i> Achievement types</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('achievement-detail') }}"><i class="nav-icon la la-certificate"></i> Achievements</a></li>
@@ -76,7 +76,7 @@
 
 <!-- Advanced Features -->
 <li class="nav-item nav-dropdown">
-    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-cog"></i> Advanced</a>
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-cog"></i> Programma</a>
     <ul class="nav-dropdown-items">
         <li class='nav-item'><a class='nav-link' href='{{ backpack_url('setting') }}'><i class='nav-icon la la-cog'></i> <span>Settings</span></a></li>
         <li class='nav-item'><a class='nav-link' href='{{ backpack_url('log') }}'><i class='nav-icon la la-terminal'></i> Logs</a></li>
@@ -90,9 +90,9 @@
 
 
 {{--
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-notification') }}"><i class="nav-icon la la-question"></i> User notifications</a></li> --}}
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-notification') }}"><i class="nav-icon la la-question"></i> User notifications</a></li>
+--}}
 
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('support') }}"><i class="nav-icon la la-question"></i> Support</a></li>
-
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('pricing') }}"><i class="nav-icon la la-question"></i> Pricings</a></li>
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-pricing') }}"><i class="nav-icon la la-question"></i> User pricings</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('support') }}"><i class="nav-icon la la-question"></i> Sorag-jogap</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('pricing') }}"><i class="nav-icon la la-question"></i> Tarif planlar</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-pricing') }}"><i class="nav-icon la la-question"></i> Ulanyjylaryn tarifleri</a></li>

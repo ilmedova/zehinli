@@ -7,13 +7,9 @@ use App\Imports\QuestionsImport;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
-class ImportController extends Controller
+class ImportExcellController extends Controller
 {
-    public function import(){
-        return view('admin.import');
-    }
-
-    public function importdata(Request $request){
+    public function __invoke(Request $request){
         Excel::import(new QuestionsImport, $request->file('file')->store('files'));
         return 'ok';
     }

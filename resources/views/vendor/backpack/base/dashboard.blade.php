@@ -37,7 +37,7 @@
 <div class="row">
     <div class="col-sm-6 col-md-2">
       <div class="card">
-        <a class="nav-link text-dark p-0" href="/admin/user">
+        <a class="nav-link text-dark p-0" href="/howpsuzlyk/user">
             <div class="card-body">
                 <div class="h1 text-muted text-right mb-4">
                   <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-people" viewBox="0 0 16 16">
@@ -55,7 +55,7 @@
     <!-- /.col-->
     <div class="col-sm-6 col-md-2">
       <div class="card">
-        <a class="nav-link text-dark p-0" href="/admin/question">
+        <a class="nav-link text-dark p-0" href="/howpsuzlyk/question">
             <div class="card-body">
             <div class="h1 text-muted text-right mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-patch-question" viewBox="0 0 16 16">
@@ -75,7 +75,7 @@
     <!-- /.col-->
     <div class="col-sm-6 col-md-2">
       <div class="card">
-        <a class="nav-link text-dark p-0" href="/admin/quiz">
+        <a class="nav-link text-dark p-0" href="/howpsuzlyk/quiz">
             <div class="card-body">
             <div class="h1 text-muted text-right mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-award" viewBox="0 0 16 16">

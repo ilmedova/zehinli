@@ -41,10 +41,16 @@ class Question extends Model
     | FUNCTIONS
     |--------------------------------------------------------------------------
     */
-    public function import(){
-        return '<a class="btn btn-success text-light btn-link" href="/import" data-toggle="tooltip">
+    public function import_excell(){
+        return '<a class="btn btn-success text-light btn-link" href="/import-excell" data-toggle="tooltip">
         <span class="la la-file-excel-o"></span>
-        Import</a>';
+        Import Excel</a>';
+    }
+
+    public function import_csv(){
+        return '<a class="btn btn-success text-light btn-link" href="/import-csv" data-toggle="tooltip">
+        <span class="la la-file-excel-o"></span>
+        Import CSV</a>';
     }
 
     public function importWithImagedQuestions(){

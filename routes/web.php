@@ -2,7 +2,8 @@
 
 use App\Events\MyEvent;
 use App\Events\NewEvent;
-use App\Http\Controllers\Admin\Imports\ImportController;
+use App\Http\Controllers\Admin\Imports\ImportExcellController;
+use App\Http\Controllers\Admin\Imports\CSVImportController;
 use App\Http\Controllers\Admin\LocalizationController;
 use App\Http\Controllers\API\Billing\PaymentController;
 use App\Http\Controllers\API\Game\Web\LeaderboardController;
@@ -26,8 +27,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('test', [TestController::class, 'test']);
 Route::get('set-lang', [LocalizationController::class, 'setLang']);
-Route::get('import', [ImportController::class, 'import']);
-Route::post('import-from-excell', [ImportController::class, 'importdata']);
+Route::view('/import-excell', 'admin.import');
+Route::view('/import-csv','admin.importcsv');
+Route::post('import-from-excell', ImportExcellController::class);
+Route::post('import-from-csv', CSVImportController::class);
 Route::get('failed-payment', [TestController::class, 'failed'])->name('failed-payment');
 Route::get('/billing/complete-payment', [PaymentController::class, 'completePayment'])->name('complete-payment');
 Route::get('/api/web/leaderboard', [LeaderboardController::class, 'leaderboard']);

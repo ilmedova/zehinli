@@ -14,6 +14,7 @@ use Backpack\CRUD\app\Library\CrudPanel\CrudPanelFacade as CRUD;
 class QuestionCrudController extends CrudController
 {
     use \Backpack\CRUD\app\Http\Controllers\Operations\ListOperation;
+    use \Backpack\CRUD\app\Http\Controllers\Operations\DeleteOperation;
 
     /**
      * Configure the CrudPanel object. Apply settings to all operations.
@@ -26,7 +27,8 @@ class QuestionCrudController extends CrudController
         CRUD::setRoute(config('backpack.base.route_prefix') . '/question');
         CRUD::setEntityNameStrings('question', 'questions');
 
-        $this->crud->addButtonFromModelFunction('top', 'import_button', 'import', 'beginning');
+        $this->crud->addButtonFromModelFunction('top', 'import_excell_button', 'import_excell', 'beginning');
+        $this->crud->addButtonFromModelFunction('top', 'import_csv_button', 'import_csv', 'beginning');
 
         $this->crud->addFilter([
             'name'  => 'index',
@@ -54,6 +56,7 @@ class QuestionCrudController extends CrudController
         CRUD::column('text');
         CRUD::column('index');
         CRUD::column('type');
+        CRUD::column('xp');
     }
 
     /**
