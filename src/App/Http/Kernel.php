@@ -70,6 +70,7 @@ class Kernel extends HttpKernel
         'localization'      => \App\Http\Middleware\Localization::class,
         'web_localization'  => \App\Http\Middleware\WebLocalization::class,
         'device'            => \App\Http\Middleware\DeviceUpdate::class,
-        'version'           => \App\Http\Middleware\CheckVersion::class
+        'version'           => \App\Http\Middleware\CheckVersion::class,
+        'subscription_plan' => \App\Http\Middleware\CheckPlanSubscription::class
     ];
 }

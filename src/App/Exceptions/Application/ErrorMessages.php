@@ -25,6 +25,11 @@ use Illuminate\Http\Response;
  *   @OA\Property(property="error_code", type="string", example="USER_NOT_FOUND"),
  *   @OA\Property(property="message", type="string", example="User not found in db")
  * )
+ *  @OA\Schema(
+ *   schema="PAYMENT_REQUIRED",
+ *   @OA\Property(property="error_code", type="string", example="PAYMENT_REQUIRED"),
+ *   @OA\Property(property="message", type="string", example="Payment required for further action. Subscribe to plan or pay the single bill")
+ * )
  */
 class ErrorMessages
 {
@@ -45,6 +50,11 @@ class ErrorMessages
 
     public const INTERNAL_SERVER_ERROR = [
         'error_code'    => 'UNEXPECTED_EXCEPTION',
-        'message'  => 'unexpected exception'
+        'message'       => 'unexpected exception'
+    ];
+
+    public const PAYMENT_REQUIRED = [
+        'error_code'    => 'PAYMENT_REQUIRED',
+        'message'       => 'Payment required for further action. Subscribe to plan or pay the single bill'
     ];
 }

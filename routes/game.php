@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/index', [MainScreenController::class, 'index']);
 Route::get('/quiz-list', [IndexController::class, 'index']);
-Route::post('/quiz-start', [StartController::class, 'start']);
+Route::post('/quiz-start', [StartController::class, 'start'])->middleware(['subscription_plan']);
 Route::post('/quiz-end', [EndQuizController::class, 'end']);
 Route::get('/quiz-details', [DetailController::class, 'detail']);
 Route::get('/list-challenges', [ChallengesController::class, 'challenges']);

@@ -104,20 +104,23 @@ class GeneratePlanResource extends Controller
             'connect_timeout' => 15,
             'timeout' => 15,
             'form_params' => [
-                'password'  => 'Snd623Jhs7Psv36',
-                'userName'  => '101211007762',
-                'pageView'  => 'DESKTOP',
-                'sessionTimeoutSecs' => 600,
-                'description' => 'zehinli_payment',
-                'orderNumber' => $billing->id ,
-                'amount'    => 0.1 * 100,
-                'currency'  => '934',
-                'language'  => 'ru',
-                'returnUrl' => 'http://zehinli.com.tm/billing/complete-payment',
-                'failUrl'   => 'http://zehinli.com.tm/failed-payment'
+                'password'              => 'Snd623Jhs7Psv36',
+                'userName'              => '101211007762',
+                'pageView'              => 'DESKTOP',
+                'sessionTimeoutSecs'    => 600,
+                'description'           => 'zehinli_payment',
+                'orderNumber'           => $billing->id ,
+                'amount'                => 0.1 * 100,
+                'currency'              => '934',
+                'language'              => 'ru',
+                'returnUrl'             => 'http://zehinli.com.tm/billing/complete-payment',
+                'failUrl'               => 'http://zehinli.com.tm/failed-payment'
             ],
         ]);
         $data = json_decode($response->getBody(), true);
+        // $data['errorCode'] = 0;
+        // $data['formUrl'] = 'mpi.gov.tm';
+        // $data['orderId'] = 1;
         if($data['errorCode'] == 0){
             $billing->form_url = $data['formUrl'];
             $billing->orderNumber = $data['orderId'];
