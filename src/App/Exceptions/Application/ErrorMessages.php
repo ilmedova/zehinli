@@ -54,7 +54,7 @@ class ErrorMessages
     ];
 
     public const PAYMENT_REQUIRED = [
-        'error_code'    => 'PAYMENT_REQUIRED',
+        'error_code'    => 'QUIZ_NOT_PAID',
         'message'       => 'Payment required for further action. Subscribe to plan or pay the single bill'
     ];
 }
