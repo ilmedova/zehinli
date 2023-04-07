@@ -5,7 +5,7 @@ return [
     'documentations' => [
         'default' => [
             'api' => [
-                'title' => 'Zehinli Portal API',
+                'title' => 'Sowatly Portal API',
             ],
 
             'routes' => [

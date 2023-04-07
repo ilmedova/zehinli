@@ -55,7 +55,7 @@ class UpdateAccountController extends Controller
      *                     property="surname",
      *                     type="string"
      *                 ),
-     *                 example={"name": "Mahri", "surname": "Ilmedova"}
+     *                 example={"name": "Mahri", "surname": "Ilmedova","city_id": 2}
      *             )
      *         )
      *     ),

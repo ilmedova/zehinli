@@ -50,6 +50,11 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/game.php'));
 
                 Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
+                    ->prefix('coins')
+                    ->namespace($this->namespace)
+                    ->group(base_path('routes/coins.php'));
+
+                Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
                 ->prefix('billing')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/billing.php'));

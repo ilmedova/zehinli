@@ -12,6 +12,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Domain\Billings\Models\Billing;
 use Domain\Wins\Models\Win;
+use Domain\City\Models\City;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Permission\Traits\HasRoles;
@@ -43,6 +44,7 @@ class User extends Authenticatable
         'password',
         'league_id',
         'rank_id',
+        'city_id',
         'last_otp_id',
         'rank_progress',
         'total_xp',
@@ -57,11 +59,13 @@ class User extends Authenticatable
         'name',
         'surname',
         'phone',
+        'city_id'
     ];
 
     protected $updatableFields = [
         'name',
         'surname',
+        'city_id'
     ];
 
     protected $hidden = [
@@ -84,7 +88,7 @@ class User extends Authenticatable
     }
 
     public function getRegisterableFields(){
-        return $this->requestFields;
+        return $this->registerableFields;
     }
 
     public function getUpdatableFields(){
@@ -99,6 +103,10 @@ class User extends Authenticatable
 
     public function league(): BelongsTo{
         return $this->belongsTo(League::class, 'league_id');
+    }
+
+    public function city(): BelongsTo{
+        return $this->belongsTo(City::class, 'city_id');
     }
 
 
