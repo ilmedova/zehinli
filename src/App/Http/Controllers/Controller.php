@@ -10,8 +10,8 @@ use Illuminate\Routing\Controller as BaseController;
 /**
  * @OA\Info(
  *   version="v1",
- *   title="Zehinli Portal API Documentation",
- *   description="Swagger doc for Zehinli Portal API",
+ *   title="Sowatly Portal API Documentation",
+ *   description="Swagger doc for Sowatly Portal API",
  * )
  * @OA\SecurityScheme(
  *     securityScheme="bearerAuth",

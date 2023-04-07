@@ -14,7 +14,11 @@ return new class extends Migration
     public function up()
     {
         Schema::table('achievement_details', function (Blueprint $table) {
+
             //$table->foreignId('achivementtype_id')->nullable();
+
+           // $table->string('icon')->nullable();
+
         });
     }
 

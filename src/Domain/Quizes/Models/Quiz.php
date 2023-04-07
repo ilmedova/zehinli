@@ -6,8 +6,10 @@ use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Backpack\CRUD\app\Models\Traits\SpatieTranslatable\HasTranslations;
 use Carbon\Carbon;
 use Domain\Prizes\Models\Prize;
+use Domain\Pricings\Models\Pricing;
 use Domain\Users\Models\UserQuiz;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Activitylog\LogOptions;
@@ -42,7 +44,8 @@ class Quiz extends Model
         'limit_per_day',
         'has_started',
         'has_ended',
-        'can_participate'
+        'can_participate',
+        'plan_id'
     ];
     // protected $hidden = [];
     // protected $dates = [];
@@ -59,6 +62,12 @@ class Quiz extends Model
     {
         return LogOptions::defaults();
     }
+    public function unlimitedQuize(){
+
+        if($this->plan){
+            return true;//"unlimited plan exist";
+        }return false;//"unlimited plan dont exist";
+    } //test this unlimited quize
 
     /*
     |--------------------------------------------------------------------------
@@ -67,6 +76,11 @@ class Quiz extends Model
     */
     public function prizes():HasMany{
         return $this->hasMany(Prize::class);
+    }
+
+    public function plan(): BelongsTo
+    {
+        return $this->belongsTo(Pricing::class, 'plan_id');
     }
 
     /**
@@ -84,6 +98,7 @@ class Quiz extends Model
     | SCOPES
     |--------------------------------------------------------------------------
     */
+
     public function scopeIsActive($query)
     {
         return $query->where('status', 1);

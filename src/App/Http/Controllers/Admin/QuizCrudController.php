@@ -59,6 +59,17 @@ class QuizCrudController extends CrudController
     {
         CRUD::setValidation(QuizRequest::class);
 
+        CRUD::addField([  // Select
+            'label'     => "Tarif Plany",
+            'type'      => 'select',
+            'name'      => 'plan_id', // the db column for the foreign key
+            'entity'    => 'plan',
+            'model'     => "Domain\Pricings\Models\Pricing", // related model
+            'attribute' => 'title', // foreign key attribute that is shown to user
+            'options'   => (function ($query) {
+                return $query->orderBy('title', 'ASC')->get();
+            }), //  you can use this to filter the results show in the select
+        ]);
         CRUD::addField([
             'name'  => 'image',
             'label' => 'Image',

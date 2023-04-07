@@ -33,7 +33,7 @@ class RegisterController extends Controller
      *                     property="phone",
      *                     type="string"
      *                 ),
-     *                 example={"name": "Jessica", "surname": "Smith", "phone": 2553499}
+     *                 example={"name": "Jessica", "surname": "Smith", "phone": 2553499, "city_id": 1}
      *             )
      *         )
      *     ),

@@ -45,4 +45,10 @@ Route::group([
     Route::crud('support', 'SupportCrudController');
     Route::crud('pricing', 'PricingCrudController');
     Route::crud('user-pricing', 'UserPricingCrudController');
+    Route::crud('faq', 'FaqCrudController');
+    Route::crud('advertisement', 'AdvertisementCrudController');
+    Route::crud('news', 'NewsCrudController');
+    Route::crud('city', 'CityCrudController');
+    Route::crud('coin-cost', 'CoinCostCrudController');
+    Route::crud('coin-transaction', 'CoinTransactionCrudController');
 }); // this should be the absolute last line of this file

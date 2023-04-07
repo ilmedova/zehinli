@@ -41,6 +41,9 @@ class Pricing extends Model
     | RELATIONS
     |--------------------------------------------------------------------------
     */
+    public function quizes():HasMany{
+        return $this->hasMany(Quize::class, 'id');
+    }
 
     /*
     |--------------------------------------------------------------------------

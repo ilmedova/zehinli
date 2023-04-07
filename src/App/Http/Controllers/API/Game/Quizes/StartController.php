@@ -77,7 +77,8 @@ class StartController extends Controller
             $quiz = Quiz::find($request->quiz_id);
 
             $user_quiz_existence_check = UserQuiz::where('quiz_id', $quiz->id)->where('user_id', $user->id)->first();
-            if($user_quiz_existence_check != null){
+            
+            if(is_null($quiz->plan) && $user_quiz_existence_check != null){ //if quize don't unlimeted and exist in userQuizes
                 $error['error_code'] = 500;
                 $error['message'] = 'already exists';
                 return ErrorResource::make($error);

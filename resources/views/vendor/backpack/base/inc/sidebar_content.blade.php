@@ -53,7 +53,14 @@
         {{-- <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-question') }}"><i class="nav-icon la la-question"></i> User questions</a></li> --}}
     </ul>
 </li>
-
+<!--Coins -->
+<li class="nav-item nav-dropdown">
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-coins"></i>Coins</a>
+    <ul class="nav-dropdown-items">
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('coin-cost') }}"><i class="nav-icon la la-coins"></i> Coin costs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('coin-transaction') }}"><i class="nav-icon la la-money-check"></i> Coin transactions</a></li>
+    </ul>
+</li>
 <!-- Books -->
 <li class="nav-item nav-dropdown">
     <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-book"></i> Kitaplar</a>
@@ -92,7 +99,18 @@
 {{--
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-notification') }}"><i class="nav-icon la la-question"></i> User notifications</a></li>
 --}}
+<!-- Additinal Features -->
+<li class="nav-item nav-dropdown">
+    <a class="nav-link nav-dropdown-toggle" href="#"><i class="nav-icon la la-globe"></i>Goşmaça</a>
+    <ul class="nav-dropdown-items">
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('faq') }}"><i class="nav-icon la la-question"></i> Faqs</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('advertisement') }}"><i class="nav-icon la la-bullhorn"></i> Mahabat</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('news') }}"><i class="nav-icon la la-bullhorn"></i> Täzelikler</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('city') }}"><i class="nav-icon la la-city"></i> Şäherler</a></li>
+    </ul>
+</li>
 
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('support') }}"><i class="nav-icon la la-question"></i> Sorag-jogap</a></li>
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('pricing') }}"><i class="nav-icon la la-question"></i> Tarif planlar</a></li>
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-pricing') }}"><i class="nav-icon la la-question"></i> Ulanyjylaryn tarifleri</a></li>
+
