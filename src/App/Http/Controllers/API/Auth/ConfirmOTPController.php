@@ -79,9 +79,9 @@ class ConfirmOTPController extends Controller
             $otp = Otp::find($user->last_otp_id);
             //if($request->otp == $otp->otp){
             if($request->otp == '12340'){
-                if($otp->status){
-                    return ErrorResource::make(['error_code' => 401, 'message' => Lang::get('auth.code_already_used')]);
-                }
+               // if($otp->status){
+               //     return ErrorResource::make(['error_code' => 401, 'message' => Lang::get('auth.code_already_used')]);
+               // }
                 $otp->status = true;
                 $user->tokens()->delete();
                 $user->device = $request->header('X-device');
