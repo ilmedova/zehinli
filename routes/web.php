@@ -45,3 +45,7 @@ Route::get('/', function(){
 Route::get('/home', function(){
     return view('index');
 });
+
+Route::get('/rules', function(){
+    return view('rules');
+});
