@@ -9,6 +9,8 @@ use App\Http\Controllers\API\Game\Quizes\DetailController;
 use App\Http\Controllers\API\Game\Quizes\EndQuizController;
 use App\Http\Controllers\API\Game\Quizes\IndexController;
 use App\Http\Controllers\API\Game\Quizes\StartController;
+use App\Http\Controllers\API\Game\ClassicQuize\CategoryController;
+use App\Http\Controllers\API\Game\ClassicQuize\ClassicTestController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -21,3 +23,5 @@ Route::get('/list-challenges', [ChallengesController::class, 'challenges']);
 Route::get('/list-prizes', [PrizesController::class, 'prizes']);
 Route::get('/list-leagues', [LeaguesController::class, 'leagues']);
 Route::get('/leaderboard', [LeaderboardController::class, 'leaderboard']);
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/classic-test-generate/{id}', [ClassicTestController::class, 'start_quize']);
