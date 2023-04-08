@@ -78,11 +78,11 @@ class ConfirmOTPController extends Controller
         if($user){
             $otp = Otp::find($user->last_otp_id);
             //if($request->otp == $otp->otp){
-            if($request->otp == '12340'){
+            if($request->otp == '12345'){
                // if($otp->status){
                //     return ErrorResource::make(['error_code' => 401, 'message' => Lang::get('auth.code_already_used')]);
                // }
-                $otp->status = true;
+               // $otp->status = true;
                 $user->tokens()->delete();
                 $user->device = $request->header('X-device');
                 $user->fcm_token = $request->header('X-fcm-token');
