@@ -2,7 +2,7 @@
 
 namespace App\Http\Resources\API\Game\ClassicQuize;
 
-use App\Http\Resources\API\Game\VariantArrayItemResource;
+use \App\Http\Resources\API\Game\ClassicQuize\ClassicVariantArrayItemResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ClassicQuestionArrayItemResource extends JsonResource
@@ -19,7 +19,7 @@ class ClassicQuestionArrayItemResource extends JsonResource
             'id'        => $this['id'],
             'text'      => $this['text'][app()->getLocale()],
             'index'     => $this['index'],
-           // 'variants'  => VariantArrayItemResource::collection($this['variants'])
+            'variants'  => ClassicVariantArrayItemResource::collection($this['variants'])
         ];
     }
 }

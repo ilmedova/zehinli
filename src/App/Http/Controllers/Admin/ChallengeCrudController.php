@@ -39,6 +39,7 @@ class ChallengeCrudController extends CrudController
      */
     protected function setupListOperation()
     {
+        CRUD::column('deadline');
         CRUD::column('title');
         CRUD::column('points');
         CRUD::column('status');
@@ -66,6 +67,11 @@ class ChallengeCrudController extends CrudController
             'type'  => 'upload',
             'upload' => true,
             'disk'  => 'uploads'
+        ]);
+        CRUD::addField([   // DateTime
+            'name'  => 'deadline',
+            'label' => 'Deadline task',
+            'type'  => 'datetime'
         ]);
     }
 
