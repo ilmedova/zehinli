@@ -71,7 +71,8 @@ class ChallengesController extends Controller
      * )
     */
     public function challenges(Request $request){
-        $challenges = Challenge::orderBy('id', 'asc')->paginate($request->per_page ?? 10);
+        $now = \Carbon\Carbon::now(); //return $now->format('Y-m-d H:i:s');
+        $challenges = Challenge::orderBy('id', 'asc')->where('deadline', '>', $now->format('Y-m-d H:i:s'))->paginate($request->per_page ?? 10);
         return ChallengeResource::collection($challenges)->additional(['success' => true]);
     }
 }

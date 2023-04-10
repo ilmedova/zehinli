@@ -25,7 +25,7 @@ class Challenge extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'title', 'text', 'icon', 'points', 'status', 'main_screen'
+        'title', 'text', 'icon', 'points', 'status', 'main_screen', 'deadline'
     ];
     // protected $hidden = [];
     // protected $dates = [];

@@ -24,4 +24,5 @@ Route::get('/list-prizes', [PrizesController::class, 'prizes']);
 Route::get('/list-leagues', [LeaguesController::class, 'leagues']);
 Route::get('/leaderboard', [LeaderboardController::class, 'leaderboard']);
 Route::get('/categories', [CategoryController::class, 'index']);
-Route::get('/classic-test-generate/{id}', [ClassicTestController::class, 'start_quize']);
+Route::post('/classic-test-start', [ClassicTestController::class, 'start_quize']);
+Route::post('/classic-test-end', [ClassicTestController::class, 'end_quize']);
