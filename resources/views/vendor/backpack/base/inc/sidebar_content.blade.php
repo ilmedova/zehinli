@@ -114,3 +114,5 @@
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('pricing') }}"><i class="nav-icon la la-question"></i> Tarif planlar</a></li>
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-pricing') }}"><i class="nav-icon la la-question"></i> Ulanyjylaryn tarifleri</a></li>
 
+
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz-coin') }}"><i class="nav-icon la la-question"></i> Quiz coins</a></li>

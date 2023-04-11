@@ -15,5 +15,6 @@ return [
 
     'previous' => '&laquo; Previous',
     'next' => 'Next &raquo;',
-
+    'applied_to_quiz'=> 'Applied successfully',
+    'user_applied'=>'Ulanyjy bu quiz-a arza berdi'
 ];

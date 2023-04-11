@@ -57,6 +57,12 @@ class QuestionCrudController extends CrudController
         CRUD::column('index');
         CRUD::column('type');
         CRUD::column('xp');
+        CRUD::addColumn([
+            'name'  => 'count_correct_answer',
+            'label' => 'Dogry bilnen sany', // Table column heading
+            'type'  => 'model_function',
+            'function_name' => 'countCorrectAnswer', // the method in your Model
+         ]);
     }
 
     /**
@@ -75,6 +81,7 @@ class QuestionCrudController extends CrudController
             'label' => 'Index',
             'type'  => 'number'
         ]);
+
         CRUD::addField([
             'name'  => 'category_id',
             'label' => 'Category',

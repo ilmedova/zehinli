@@ -41,6 +41,12 @@ class QuizCrudController extends CrudController
     {
 
         CRUD::column('title');
+        CRUD::addColumn([
+            'name'  => 'count_applier',
+            'label' => 'Ulanyjy arzalary', // Table column heading
+            'type'  => 'model_function',
+            'function_name' => 'countAppliers', // the method in your Model
+         ]);
         CRUD::column('description');
         CRUD::addColumn([
             'name'  => 'image',

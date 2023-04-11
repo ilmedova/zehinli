@@ -78,6 +78,10 @@ class Quiz extends Model
         return $this->hasMany(Prize::class);
     }
 
+    public function user_quize_appliers():HasMany{
+        return $this->hasMany(UserQuizeApply::class);
+    }
+
     public function plan(): BelongsTo
     {
         return $this->belongsTo(Pricing::class, 'plan_id');
@@ -91,6 +95,11 @@ class Quiz extends Model
     public function user_quizzes(): HasMany
     {
         return $this->hasMany(UserQuiz::class, 'quiz_id', 'id');
+    }
+
+    public function quiz_coins(): HasMany
+    {
+        return $this->hasMany(QiuzCoin::class, 'quiz_id', 'id');
     }
 
     /*
@@ -137,6 +146,12 @@ class Quiz extends Model
     | MUTATORS
     |--------------------------------------------------------------------------
     */
+    public function countAppliers() {
+
+        $count = UserQuizeApply::where('quiz_id', $this->id)->get();
+
+        return count($count);
+    }
     public function setImageAttribute($value)
     {
         $attribute_name = "image";

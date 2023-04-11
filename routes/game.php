@@ -11,6 +11,7 @@ use App\Http\Controllers\API\Game\Quizes\IndexController;
 use App\Http\Controllers\API\Game\Quizes\StartController;
 use App\Http\Controllers\API\Game\ClassicQuize\CategoryController;
 use App\Http\Controllers\API\Game\ClassicQuize\ClassicTestController;
+use App\Http\Controllers\API\Game\Quizes\UserQuizeApplyController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -26,3 +27,4 @@ Route::get('/leaderboard', [LeaderboardController::class, 'leaderboard']);
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::post('/classic-test-start', [ClassicTestController::class, 'start_quize']);
 Route::post('/classic-test-end', [ClassicTestController::class, 'end_quize']);
+Route::post('/quiz-apply', [UserQuizeApplyController::class, 'apply_to_quiz']);
