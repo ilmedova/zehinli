@@ -122,4 +122,10 @@ class Question extends Model
     | MUTATORS
     |--------------------------------------------------------------------------
     */
+    public function countCorrectAnswer() {
+
+        $count = UserQuestion::where('question_id', $this->id)->where('is_correct_answer', true)->get();
+
+        return count($count);
+    }
 }

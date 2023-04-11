@@ -26,7 +26,7 @@ class Win extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'userquiz_id', 'place', 'league_id', 'type', 'user_id', 'earned_xp', 'on_time_completion'
+        'userquiz_id', 'place', 'league_id', 'type', 'user_id', 'earned_xp', 'on_time_completion', 'earned_coin_amount'
     ];
     // protected $hidden = [];
     // protected $dates = [];

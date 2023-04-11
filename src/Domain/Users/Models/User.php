@@ -138,6 +138,10 @@ class User extends Authenticatable
         return $this->hasMany(UserNotification::class);
     }
 
+    public function user_quize_appliers():HasMany{
+        return $this->hasMany(UserQuizeApply::class);
+    }
+
 
      /*
     |--------------------------------------------------------------------------
