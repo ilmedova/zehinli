@@ -39,6 +39,7 @@
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('rank') }}"><i class="nav-icon la la-question"></i> Ranks</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('prize') }}"><i class="nav-icon la la-gift"></i> Prizes</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz') }}"><i class="nav-icon la la-hourglass-2"></i> Quizzes</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz-coin') }}"><i class="nav-icon la la-question"></i> Quiz coins</a></li>
     </ul>
 </li>
 
@@ -115,4 +116,5 @@
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-pricing') }}"><i class="nav-icon la la-question"></i> Ulanyjylaryn tarifleri</a></li>
 
 
-<li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz-coin') }}"><i class="nav-icon la la-question"></i> Quiz coins</a></li>
+
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz-setting') }}"><i class="nav-icon la la-question"></i> Quiz settings</a></li>

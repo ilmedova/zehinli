@@ -13,7 +13,7 @@ class CategoryController extends Controller
      * @OA\Get(
      *     path="/api/game/categories",
      *     summary="Get list of categories for classic tests",
-     *     tags = {"HomePage - Game"},
+     *     tags = {"Classic Quize"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

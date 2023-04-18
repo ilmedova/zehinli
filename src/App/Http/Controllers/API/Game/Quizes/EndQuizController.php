@@ -22,7 +22,7 @@ class EndQuizController extends Controller
      * @OA\Post(
      *     path="/api/game/quiz-end",
      *     summary="End the quiz",
-     *     tags={"HomePage - Game"},
+     *     tags={"Competitive quizes"},
      *      security={
      *          {"bearerAuth": {}}
      *      },
@@ -92,11 +92,16 @@ class EndQuizController extends Controller
                 $selected_variant = Variant::where('id', $answer['variant_id'])->where('question_id', $answer['question_id'])->first();
                 if($selected_variant != null && $selected_variant->is_correct == 1){
                     $user_question = UserQuestion::where('question_id', $answer['question_id'])->first();
+                    $user_question->variant_id = $answer['variant_id'];
                     $user_question->is_correct_answer = true;
                     $user_question->save();
                     $correct_answers++;
                     $question = Question::find($answer['question_id']);
                     $actual_xp = $actual_xp + $question->xp;
+                }elseif($selected_variant != null){
+                    $user_question = UserQuestion::where('question_id', $answer['question_id'])->first();
+                    $user_question->variant_id = $answer['variant_id'];
+                    $user_question->save();
                 }
             }
             $wrong_answers = 10 - $correct_answers;

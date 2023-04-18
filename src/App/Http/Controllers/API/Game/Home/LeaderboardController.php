@@ -13,7 +13,7 @@ class LeaderboardController extends Controller
      * @OA\Get(
      *     path="/api/game/leaderboard",
      *     summary="Get list of prizes",
-     *     tags = {"HomePage - Game"},
+     *     tags = {"Leaderboards"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

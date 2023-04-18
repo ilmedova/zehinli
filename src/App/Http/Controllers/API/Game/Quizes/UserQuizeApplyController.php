@@ -13,7 +13,7 @@ class UserQuizeApplyController extends Controller
      * @OA\Post(
      *     path="/api/game/quiz-apply",
      *     summary="Apply to quize",
-     *     tags={"HomePage - Game"},
+     *     tags={"Competitive quizes"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

@@ -67,6 +67,10 @@ class Billing extends Model
         return $this->belongsTo(UserPricing::class, 'plan_id');
     }
 
+
+
+
+
     /**
      * Get the quiz that owns the Billing
      *

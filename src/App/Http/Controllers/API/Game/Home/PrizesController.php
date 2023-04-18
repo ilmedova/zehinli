@@ -13,7 +13,7 @@ class PrizesController extends Controller
      * @OA\Get(
      *     path="/api/game/list-prizes",
      *     summary="Get list of prizes",
-     *     tags = {"HomePage - Game"},
+     *     tags = {"Prizes"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

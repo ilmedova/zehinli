@@ -15,7 +15,7 @@ class ClassicTestController extends Controller
      * @OA\Post(
      *     path="/api/game/classic-test-start",
      *     summary="Get classic test questions by category_id and start test",
-     *     tags = {"HomePage - Game"},
+     *     tags = {"Classic Quize"},
      *      security={
      *          {"bearerAuth": {}}
      *      },
@@ -69,7 +69,7 @@ class ClassicTestController extends Controller
      * @OA\Post(
      *     path="/api/game/classic-test-end",
      *     summary="End the classic test",
-     *     tags={"HomePage - Game"},
+     *     tags={"Classic Quize"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

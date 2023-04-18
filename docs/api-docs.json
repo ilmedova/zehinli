@@ -1863,6 +1863,272 @@
                 ]
             }
         },
+        "/api/billing/gift-sender-list": {
+            "get": {
+                "tags": [
+                    "Billing-Gift"
+                ],
+                "summary": "Get list of gift receiver users, paginate by 10(Kime men gift ugradan bolsam shonun list-y, eger yok bolsa plan empty array baryar)",
+                "operationId": "43dcffb90e338a562aa3d33af3951b5e",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/billing/gift-receiver-list": {
+            "get": {
+                "tags": [
+                    "Billing-Gift"
+                ],
+                "summary": "Get user gifts that show who send, and show status of payment gift, if payment was unsuccessfully that case billing status false, paginate by 10(Kimden men gift alan bolsa shonun list-y, eger yok bolsa plan empty array baryar)",
+                "operationId": "0960073c83ab748aa20776fb5e05a355",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/billing/gift-activate": {
+            "post": {
+                "tags": [
+                    "Billing-Gift"
+                ],
+                "summary": "Activate gift",
+                "operationId": "2d2c70f0419373c626900904b940b4d5",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "billing_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "billing_id": "1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/billing/history": {
             "get": {
                 "tags": [
@@ -2384,7 +2650,7 @@
                 "tags": [
                     "Coins"
                 ],
-                "summary": "Get coins",
+                "summary": "Get coin price",
                 "operationId": "97bd208128bb3a2cfec4c29921136006",
                 "parameters": [
                     {
@@ -2448,7 +2714,7 @@
                 "tags": [
                     "Coins"
                 ],
-                "summary": "Creates new coin transaction",
+                "summary": "Creates new coin transaction(xp to coin converter)",
                 "operationId": "663cdc400fb270ce266261133c808f3e",
                 "parameters": [
                     {
@@ -2554,7 +2820,7 @@
         "/api/game/categories": {
             "get": {
                 "tags": [
-                    "HomePage - Game"
+                    "Classic Quize"
                 ],
                 "summary": "Get list of categories for classic tests",
                 "operationId": "85786c01aa10c8e9069f070209ff9ea8",
@@ -2637,7 +2903,7 @@
         "/api/game/classic-test-start": {
             "post": {
                 "tags": [
-                    "HomePage - Game"
+                    "Classic Quize"
                 ],
                 "summary": "Get classic test questions by category_id and start test",
                 "operationId": "9839dd3f91bdc593c7a9ac7c413fe430",
@@ -2718,7 +2984,7 @@
         "/api/game/classic-test-end": {
             "post": {
                 "tags": [
-                    "HomePage - Game"
+                    "Classic Quize"
                 ],
                 "summary": "End the classic test",
                 "operationId": "0008280e62710531841458977b6a8c31",
@@ -2801,7 +3067,7 @@
         "/api/game/list-challenges": {
             "get": {
                 "tags": [
-                    "HomePage - Game"
+                    "Challanges - Tasks"
                 ],
                 "summary": "Get list of challenges",
                 "operationId": "c255ba703ffcf25aa4c34818375b212c",
@@ -2922,7 +3188,7 @@
         "/api/game/leaderboard": {
             "get": {
                 "tags": [
-                    "HomePage - Game"
+                    "Leaderboards"
                 ],
                 "summary": "Get list of prizes",
                 "operationId": "e0a6cf95351350538f8048cb8caeb998",
@@ -3062,7 +3328,7 @@
         "/api/game/list-leagues": {
             "get": {
                 "tags": [
-                    "HomePage - Game"
+                    "Leagues"
                 ],
                 "summary": "Get list of leagues",
                 "operationId": "b8aaeee64e0fee39c84907682ecdfcb8",
@@ -3228,7 +3494,7 @@
         "/api/game/list-prizes": {
             "get": {
                 "tags": [
-                    "HomePage - Game"
+                    "Prizes"
                 ],
                 "summary": "Get list of prizes",
                 "operationId": "1bdde34784f64231f02c94b15f38dd61",
@@ -3349,7 +3615,7 @@
         "/api/game/quiz-details": {
             "get": {
                 "tags": [
-                    "HomePage - Game"
+                    "Competitive quizes"
                 ],
                 "summary": "Get quiz list available this week with user stats if participated",
                 "operationId": "dd2302a33209707ab7f2f959c2249a98",
@@ -3451,7 +3717,7 @@
         "/api/game/quiz-end": {
             "post": {
                 "tags": [
-                    "HomePage - Game"
+                    "Competitive quizes"
                 ],
                 "summary": "End the quiz",
                 "operationId": "25a4fa2ff9d060a83f08991d7dc75ded",
@@ -3551,7 +3817,7 @@
         "/api/game/quiz-list": {
             "get": {
                 "tags": [
-                    "HomePage - Game"
+                    "Competitive quizes"
                 ],
                 "summary": "Get quiz list available this week with user stats if participated",
                 "operationId": "8edecfdb30ace8148eab00c7d4307784",
@@ -3631,12 +3897,212 @@
                 ]
             }
         },
+        "/api/game/quiz-hint-bomba": {
+            "post": {
+                "tags": [
+                    "Achievements don't finished yet"
+                ],
+                "summary": "Get id of removable quiz variants",
+                "operationId": "618a183697a03a7ea7535bcea1447a80",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "quiz_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "question_id": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/game/quiz-hint-audience-help": {
+            "post": {
+                "tags": [
+                    "Achievements don't finished yet"
+                ],
+                "summary": "Get variants with percents",
+                "operationId": "3208a3dd28554f5a86a0b8719531dbf9",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "quiz_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "question_id": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/game/quiz-start": {
             "post": {
                 "tags": [
-                    "HomePage - Game"
+                    "Competitive quizes"
                 ],
-                "summary": "Start the quiz",
+                "summary": "Quize start",
                 "operationId": "2749aeb0eb584d8bce66faffa30f248c",
                 "parameters": [
                     {
@@ -3734,10 +4200,10 @@
         "/api/game/quiz-apply": {
             "post": {
                 "tags": [
-                    "HomePage - Game"
+                    "Competitive quizes"
                 ],
                 "summary": "Apply to quize",
-                "operationId": "6e0d589ad7754dd12a530a346d32f640",
+                "operationId": "24bb630c1d599298441f14831b8c69fb",
                 "parameters": [
                     {
                         "name": "X-Localization",

@@ -17,7 +17,7 @@ class IndexController extends Controller{
      * @OA\Get(
      *     path="/api/game/quiz-list",
      *     summary="Get quiz list available this week with user stats if participated",
-     *     tags={"HomePage - Game"},
+     *     tags={"Competitive quizes"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

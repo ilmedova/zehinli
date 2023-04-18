@@ -15,7 +15,7 @@ class LeaguesController extends Controller
      * @OA\Get(
      *     path="/api/game/list-leagues",
      *     summary="Get list of leagues",
-     *     tags = {"HomePage - Game"},
+     *     tags = {"Leagues"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

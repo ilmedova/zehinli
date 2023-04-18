@@ -52,4 +52,5 @@ Route::group([
     Route::crud('coin-cost', 'CoinCostCrudController');
     Route::crud('coin-transaction', 'CoinTransactionCrudController');
     Route::crud('quiz-coin', 'QuizCoinCrudController');
+    Route::crud('quiz-setting', 'QuizSettingCrudController');
 }); // this should be the absolute last line of this file

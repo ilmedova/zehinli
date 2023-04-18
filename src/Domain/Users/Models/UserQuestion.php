@@ -23,7 +23,7 @@ class UserQuestion extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'user_id', 'question_id', 'is_correct_answer', 'quiz_id'
+        'user_id', 'question_id', 'is_correct_answer', 'quiz_id','variant_id'
     ];
     // protected $hidden = [];
     // protected $dates = [];
