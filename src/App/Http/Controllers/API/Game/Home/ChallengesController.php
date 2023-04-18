@@ -13,7 +13,7 @@ class ChallengesController extends Controller
      * @OA\Get(
      *     path="/api/game/list-challenges",
      *     summary="Get list of challenges",
-     *     tags = {"HomePage - Game"},
+     *     tags = {"Challanges - Tasks"},
      *      security={
      *          {"bearerAuth": {}}
      *      },

@@ -63,6 +63,7 @@ class PricingCrudController extends CrudController
         CRUD::field('price');
         CRUD::field('is_trial');
         CRUD::field('time');
+        CRUD::field('is_gift');
 
         /**
          * Fields can be defined using the fluent syntax or array syntax:

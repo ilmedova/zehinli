@@ -21,7 +21,15 @@ class UserPricing extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'user_id', 'pricing_id', 'start_date', 'end_date'
+        'user_id',
+        'pricing_id',
+        'start_date',
+        'end_date',
+        'external_user_id',
+        'external_user_mode',
+        'is_gift',
+        'paid_at',
+        'billing_id'
     ];
     // protected $hidden = [];
     // protected $dates = [];
@@ -43,6 +51,11 @@ class UserPricing extends Model
 
     public function price(){
         return $this->belongsTo(Pricing::class, 'pricing_id');
+    }
+
+    public function receiver()
+    {
+        return $this->belongsTo(User::class, 'external_user_id');
     }
 
     /*

@@ -9,6 +9,7 @@ use App\Http\Resources\ErrorResource;
 use Carbon\Carbon;
 use Domain\Billings\Models\Billing;
 use Domain\Pricings\Models\Pricing;
+use Domain\Users\Models\User;
 use Domain\Users\Models\UserPricing;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
@@ -79,12 +80,46 @@ class GeneratePlanResource extends Controller
             $error['message'] = 'Eyyam ulanyldy';
             return ErrorResource::make($error);
         }
-        $user_plan = UserPricing::create([
-            'user_id'       => $user->id,
-            'pricing_id'    => $pricing_plan->id,
-            'start_date'    => Carbon::now()->toDateString(),
-            'end_date'      => Carbon::now()->addDays($pricing_plan->time)
-        ]);
+        if($pricing_plan->is_gift){
+
+            $gift_get_user = User::where('email', $request->email)->first();//gift almaly user
+            if($gift_get_user){
+                // gift ugratyan adam
+                $user_plan = UserPricing::create([
+                    'user_id'       => $user->id,
+                    'pricing_id'    => $pricing_plan->id,
+                    'start_date'    => null,                     // null if is_gift false
+                    'end_date'      => null,                     // null if is_gift false
+                    'external_user_id' => $gift_get_user->id,    //almaly_adam id | iberen adam id'
+                    'external_user_mode' => 'receiver',          //['sender', 'receiver']
+                    'is_gift' => true,                           // true|false
+                    'paid_at'=> \Carbon\Carbon::now()
+                ]);
+                // gift alyan adam
+                $user_gift_plan = UserPricing::create([
+                    'user_id'       => $gift_get_user->id,
+                    'pricing_id'    => $pricing_plan->id,
+                    'start_date'    => null,                     // null if is_gift false
+                    'end_date'      => null,                     // null if is_gift false
+                    'external_user_id' => $user->id,            //almaly_adam id | iberen adam id'
+                    'external_user_mode' => 'sender',          //['sender', 'receiver']
+                    'is_gift' => true,                           // true|false
+                    'paid_at'=> null
+                ]);
+            }else{
+                return "User Not Found";
+            }
+
+        }else{
+
+            $user_plan = UserPricing::create([
+                'user_id'       => $user->id,
+                'pricing_id'    => $pricing_plan->id,
+                'start_date'    => Carbon::now()->toDateString(),
+                'end_date'      => Carbon::now()->addDays($pricing_plan->time)
+            ]);
+        }
+
         $billing = Billing::create([
             'payment_type'  => 'pp',
             'user_id'       => $user->id,
@@ -96,8 +131,11 @@ class GeneratePlanResource extends Controller
             'amount'        => $pricing_plan->price,
             'form_url'      => null,
             'status'        => 'pending',
-            'orderNumber'   => null
+            'orderNumber'   => null,
+            'is_gift'       => $pricing_plan->is_gift
         ]);
+        $user_plan->billing_id = $billing->id;
+        if($user_gift_plan) $user_gift_plan->billing_id = $billing->id;
         $client = new Client();
         $response = $client->post('https://mpi.gov.tm/payment/rest/register.do', [
             'verify' => false,

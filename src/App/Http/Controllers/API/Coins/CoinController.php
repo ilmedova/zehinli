@@ -15,7 +15,7 @@ class CoinController extends Controller
     /**
      * @OA\Get(
      *     path="/api/coins",
-     *     summary="Get coins",
+     *     summary="Get coin price",
      *     tags = {"Coins"},
      *      security={
      *          {"bearerAuth": {}}
@@ -54,7 +54,7 @@ class CoinController extends Controller
     /**
      * @OA\Post(
      *     path="/api/coins/generate-coin-transaction",
-     *     summary="Creates new coin transaction",
+     *     summary="Creates new coin transaction(xp to coin converter)",
      *     tags={"Coins"},
      *      security={
      *          {"bearerAuth": {}}

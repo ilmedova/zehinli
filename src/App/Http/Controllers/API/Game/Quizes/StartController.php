@@ -18,8 +18,8 @@ class StartController extends Controller
     /**
      * @OA\Post(
      *     path="/api/game/quiz-start",
-     *     summary="Start the quiz",
-     *     tags={"HomePage - Game"},
+     *     summary="Quize start",
+     *     tags={"Competitive quizes"},
      *      security={
      *          {"bearerAuth": {}}
      *      },
@@ -72,12 +72,13 @@ class StartController extends Controller
     */
     public function start(StartQuizRequest $request){
         try{
+
             $user = $request->user();
             $league = $user->league;
             $quiz = Quiz::find($request->quiz_id);
 
             $user_quiz_existence_check = UserQuiz::where('quiz_id', $quiz->id)->where('user_id', $user->id)->first();
-            
+
             if(is_null($quiz->plan) && $user_quiz_existence_check != null){ //if quize don't unlimeted and exist in userQuizes
                 $error['error_code'] = 500;
                 $error['message'] = 'already exists';
@@ -122,6 +123,7 @@ class StartController extends Controller
     }
 
     public function generate_questions_for_user_league($league){
+
         $indexes_1 = Question::with(['variants' => function($q){
             $q->inRandomOrder()->get();
         }])->where('index', 1)->userHasNotAnswered()->inRandomOrder()->take($league->index_1)->get()->toArray();

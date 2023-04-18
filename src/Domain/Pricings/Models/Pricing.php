@@ -22,7 +22,7 @@ class Pricing extends Model
     // public $timestamps = false;
     protected $guarded = ['id'];
     protected $fillable = [
-        'title', 'is_trial', 'price', 'time'
+        'title', 'is_trial', 'price', 'time', 'is_gift'
     ];
     protected $translatable = [
         'title'
