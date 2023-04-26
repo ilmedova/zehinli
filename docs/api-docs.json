@@ -1951,7 +1951,7 @@
                 "tags": [
                     "Billing-Gift"
                 ],
-                "summary": "Get user gifts that show who send, and show status of payment gift, if payment was unsuccessfully that case billing status false, paginate by 10(Kimden men gift alan bolsa shonun list-y, eger yok bolsa plan empty array baryar)",
+                "summary": "Get user gifts that show who send, and show status of payment gift, if payment was unsuccessfully that case billing status is false, and there have gift status which show activated or not, paginate by 10(Kimden men gift alan bolsa shonun list-y, eger yok bolsa plan empty array baryar)",
                 "operationId": "0960073c83ab748aa20776fb5e05a355",
                 "parameters": [
                     {
@@ -2035,7 +2035,7 @@
                     "Billing-Gift"
                 ],
                 "summary": "Activate gift",
-                "operationId": "2d2c70f0419373c626900904b940b4d5",
+                "operationId": "6dcad52a8a0807cd0072222b8b972959",
                 "parameters": [
                     {
                         "name": "X-Localization",
@@ -4375,6 +4375,289 @@
                 }
             }
         },
+        "/api/missions": {
+            "get": {
+                "tags": [
+                    "Missions"
+                ],
+                "summary": "Get missions",
+                "operationId": "559e98c9793091413a94dee692723387",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/missions/end": {
+            "post": {
+                "tags": [
+                    "Missions"
+                ],
+                "summary": "End mission quize",
+                "operationId": "2283cbd80e815d461f43ede429099805",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "mission_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "mission_id": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/missions/start": {
+            "post": {
+                "tags": [
+                    "Missions"
+                ],
+                "summary": "Start mission quize",
+                "operationId": "a66c7abd7403961b02b2654d0145b56c",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "category_event_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "category_event_id": 4
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/notifications": {
             "get": {
                 "tags": [
@@ -4655,6 +4938,289 @@
                         }
                     }
                 }
+            }
+        },
+        "/api/specialists/categories": {
+            "get": {
+                "tags": [
+                    "Specialistis"
+                ],
+                "summary": "Get categories with enable and disable list",
+                "operationId": "077824c9c770493e96545e953e3b7a92",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/specialists/end": {
+            "post": {
+                "tags": [
+                    "Specialistis"
+                ],
+                "summary": "End specialist quize",
+                "operationId": "064c22fd794604782f567a2721ec65b1",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "specialist_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "specialist_id": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/specialists/start": {
+            "post": {
+                "tags": [
+                    "Specialistis"
+                ],
+                "summary": "Start specialist quize",
+                "operationId": "c2c88b4ff4676027bb433aa9f5c682b4",
+                "parameters": [
+                    {
+                        "name": "X-Localization",
+                        "in": "header",
+                        "description": "Localization",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "ru": {
+                                "summary": "Russian",
+                                "value": "ru"
+                            },
+                            "tk": {
+                                "summary": "Turkmen",
+                                "value": "tk"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-device",
+                        "in": "header",
+                        "description": "Device",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "android": {
+                                "summary": "Android",
+                                "value": "android"
+                            },
+                            "ios": {
+                                "summary": "iOS",
+                                "value": "ios"
+                            },
+                            "web": {
+                                "summary": "Web",
+                                "value": "web"
+                            }
+                        }
+                    },
+                    {
+                        "name": "X-Version",
+                        "in": "header",
+                        "description": "Version",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "examples": {
+                            "1.1.5": {
+                                "summary": "1.1.5",
+                                "value": "1.1.5"
+                            }
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "category_event_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "category_event_id": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
             }
         },
         "/api/support/create": {

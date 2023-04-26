@@ -118,3 +118,11 @@
 
 
 <li class="nav-item"><a class="nav-link" href="{{ backpack_url('quiz-setting') }}"><i class="nav-icon la la-question"></i> Quiz settings</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('bonus') }}"><i class="nav-icon la la-question"></i> Bonuses</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-specialist') }}"><i class="nav-icon la la-question"></i> User specialists</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-specialist-question') }}"><i class="nav-icon la la-question"></i> User specialist questions</a></li>
+
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('category-event') }}"><i class="nav-icon la la-question"></i> Category events</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('category-event-bonus') }}"><i class="nav-icon la la-question"></i> Category event bonuses</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-mission') }}"><i class="nav-icon la la-question"></i> User missions</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ backpack_url('user-mission-question') }}"><i class="nav-icon la la-question"></i> User mission questions</a></li>
