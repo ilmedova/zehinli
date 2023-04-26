@@ -60,6 +60,16 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/billing.php'));
 
                 Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
+                ->prefix('specialists')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/specialists.php'));
+
+                Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
+                ->prefix('missions')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/missions.php'));
+
+                Route::middleware(['api','localization', 'auth:sanctum', 'device', 'version'])
                 ->prefix('books')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/books.php'));

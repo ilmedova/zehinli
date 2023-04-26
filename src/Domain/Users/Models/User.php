@@ -12,6 +12,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Domain\Billings\Models\Billing;
 use Domain\Wins\Models\Win;
+use Domain\Specialists\Models\UserSpecialistQuestion;
 use Domain\City\Models\City;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -122,6 +123,10 @@ class User extends Authenticatable
     public function user_questions(): HasMany
     {
         return $this->hasMany(UserQuestion::class, 'user_id', 'id');
+    }
+    public function user_specialist_questions(): HasMany
+    {
+        return $this->hasMany(UserSpecialistQuestion::class, 'user_id', 'id');
     }
 
     public function bills(): HasMany

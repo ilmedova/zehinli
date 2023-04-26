@@ -110,6 +110,11 @@ class Question extends Model
         $user_questions = $user->user_questions()->get('question_id')->toArray();
         return $query->whereNotIn('id', $user_questions);
     }
+    public function scopeUserHasNotAnsweredSpecialist($query){
+        $user = request()->user();
+        $user_questions = $user->user_specialist_questions()->get('question_id')->toArray();
+        return $query->whereNotIn('id', $user_questions);
+    }
 
     /*
     |--------------------------------------------------------------------------

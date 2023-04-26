@@ -59,7 +59,8 @@ class CategoryCrudController extends CrudController
         CRUD::setValidation(CategoryRequest::class);
 
         CRUD::field('name');
-
+        CRUD::addfield('mission_order_number');
+        CRUD::addfield('specialist_order_number');
         /**
          * Fields can be defined using the fluent syntax or array syntax:
          * - CRUD::field('price')->type('number');
