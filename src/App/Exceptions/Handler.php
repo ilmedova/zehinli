@@ -65,7 +65,7 @@ class Handler extends ExceptionHandler
     public function render($request, Throwable $e)
     {
         if ($e instanceof ModelNotFoundException) {
-            $error = ErrorMessages::MODEL_NOT_FOUND;
+            $error = ErrorMessages::INTERNAL_SERVER_ERROR;
             return ErrorResource::make($error);
         }
 
@@ -77,15 +77,15 @@ class Handler extends ExceptionHandler
             return ErrorResource::make($bag);
         }
 
-        if ($e instanceof ValidationException){
-            return response()->json([
-                'success' => false,
-                'data' => [
-                    'error_code' => $e->status,
-                    'message' => $e->getMessage()
-                ]
-            ], $e->status);
-        }
+        // if ($e instanceof ValidationException){
+        //     return response()->json([
+        //         'success' => false,
+        //         'data' => [
+        //             'error_code' => $e->status,
+        //             'message' => $e->getMessage()
+        //         ]
+        //     ], $e->status);
+        // }
 
         if ($e instanceof AuthenticationException){
             $error = ErrorMessages::UNAUTHENTICATED;
