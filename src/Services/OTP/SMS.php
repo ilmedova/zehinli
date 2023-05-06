@@ -2,6 +2,7 @@
 
 namespace Services\OTP;
 
+use App\Events\SMSEvent;
 use Domain\OTPs\Models\Otp;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Lang;
@@ -17,26 +18,17 @@ class SMS{
             'login'     => $user->phone
         ]);
 
-        $client = new Client();
-        $response = $client->request('POST', 'https://minjust.gov.tm/api/notariat_sms', [
-            'headers' => [
-                'Accept' => 'application/json',
-                'content-type' => 'application/json'
-            ],
-            'json' => [
-                'message' => Lang::get('auth.sms_verification_text') . $otp->otp,
-                'phone'   => '6' . $user->phone
-            ]
-        ]);
+        $event_data = [
+            'message' => Lang::get('auth.sms_verification_text') . $otp->otp,
+            'phone'   => '9936' . $user->phone
+        ];
 
-        $data = json_decode($response->getBody());
+        event(new SMSEvent($event_data));
 
-        if($data->message == 'success'){
-            $otp->save();
-            $user->last_otp_id = $otp->id;
-            $user->save();
-            return true;
-        }
+        $otp->save();
+        $user->last_otp_id = $otp->id;
+        $user->save();
+        return true;
 
         return false;
     }
