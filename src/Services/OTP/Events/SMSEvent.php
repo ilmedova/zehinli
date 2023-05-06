@@ -32,6 +32,6 @@ class SMSEvent
 
     public function broadcastAs()
     {
-        return 'sms_event';
+        return 'verifications';
     }
 }
