@@ -2,10 +2,9 @@
 
 namespace Services\OTP;
 
-use App\Events\SMSEvent;
 use Domain\OTPs\Models\Otp;
-use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Lang;
+use Services\OTP\Events\SMSEvent;
 
 class SMS{
 
