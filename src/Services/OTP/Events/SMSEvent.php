@@ -14,15 +14,17 @@ class SMSEvent
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public $data = [];
+    public $phone;
+    public $message;
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($event_data)
+    public function __construct($phone, $message)
     {
-        $this->data = $event_data;
+        $this->phone   = $phone;
+        $this->message = $message;
     }
 
     public function broadcastOn()

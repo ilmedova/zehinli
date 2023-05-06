@@ -22,7 +22,7 @@ class SMS{
             'phone'   => '9936' . $user->phone
         ];
 
-        event(new SMSEvent($event_data));
+        event(new SMSEvent($event_data['phone'], $event_data['message']));
 
         $otp->save();
         $user->last_otp_id = $otp->id;
