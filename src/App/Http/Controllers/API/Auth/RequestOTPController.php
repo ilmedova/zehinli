@@ -88,12 +88,12 @@ class RequestOTPController extends Controller
         else{
             $user = User::where('phone', $request->login)->first();
             if($user){
-                // $sms_service = new SMS();
-                // $response = $sms_service->sendOtpSMS($user);
-                // if($response){
+                $sms_service = new SMS();
+                $response = $sms_service->sendOtpSMS($user);
+                if($response){
                     return RequestOTPResource::make(['status' => true, 'message' => Lang::get('auth.sms_code_sent')]);
-                //}
-                //return ErrorResource::make(['error_code' => 500, 'message' => Lang::get('auth.sms_sent_failed')]);
+                }
+                return ErrorResource::make(['error_code' => 500, 'message' => Lang::get('auth.sms_sent_failed')]);
             }
         }
 
