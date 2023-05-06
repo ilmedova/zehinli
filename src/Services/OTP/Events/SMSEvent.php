@@ -10,7 +10,7 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class SMSEvent
+class SMSEvent implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
@@ -29,11 +29,19 @@ class SMSEvent
 
     public function broadcastOn()
     {
-        return 'verifications';
+        return new Channel('verifications');
     }
 
     public function broadcastAs()
     {
-        return 'verifications';
+        return 'sms_event';
+    }
+
+    public function broadcastWith()
+    {
+        return [
+            'phone' => $this->phone,
+            'message' => $this->message
+        ];
     }
 }
