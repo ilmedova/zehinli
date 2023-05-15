@@ -10,6 +10,7 @@ use Domain\Bonuses\Models\CategoryEvent;
 use Domain\Missions\Models\UserMission;
 use Domain\Questions\Models\Question;
 use Domain\Missions\Models\UserMissionQuestion;
+use App\Achievements\MissiaAchievement;
 
 class MissionStartController extends Controller
 {
@@ -70,9 +71,9 @@ class MissionStartController extends Controller
      */
     public function start(Request $request){
 
-        $user = $request->user()->id;
+        $user = $request->user();
         $mission = CategoryEvent::find($request->category_event_id);
-        $count = UserMission::where('user_id', $user)->where('category_event_id',$request->category_event_id)->where('passed', true)->count();
+        $count = UserMission::where('user_id', $user->id)->where('category_event_id',$request->category_event_id)->where('passed', true)->count();
 
 
         if($count>0) {
@@ -88,23 +89,28 @@ class MissionStartController extends Controller
             return ErrorResource::make($error);
         }
 
+
         $user_mission = UserMission::create([
             'wrong_count'   => 0,
             'right_count'   => 0,
-            'user_id'       => $user,
+            'user_id'       => $user->id,
             'has_started'   => true,
             'category_event_id'   => $request->category_event_id,
         ]);
 
         foreach($questions as $question){
             UserMissionQuestion::create([
-                'user_id'           => $user,
+                'user_id'           => $user->id,
                 'question_id'       => $question['id'],
                 'is_correct_answer' => false,
                 'user_mission_id'   => $user_mission->id
             ]);
         }
 
+        //$user = $request->user();
+        //$user->unlock(new MissiaAchievement());
+        //$achievements = $user->achievements;
+        //return $achievements[0]->name;
         return StartMissionResource::make($mission, $questions)->additional(['success' => true]);
 
     }
