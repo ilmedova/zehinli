@@ -83,6 +83,11 @@ class MissionEndController extends Controller
             $e['message'] = 'reference not found';
             return ErrorResource::make($e);
         }
+        if($user_mission && $user_mission->has_ended){
+            $e['error_code'] = 'ENDED';
+            $e['message'] = 'reference ended';
+            return ErrorResource::make($e);
+        }
 
         $correct_answers = 0;
         $actual_xp = 0;
@@ -98,7 +103,15 @@ class MissionEndController extends Controller
                 $user_mission_question->save();
                 $correct_answers++;
                 $question = Question::find($answer['question_id']);
-                if($answer['bonus_type']=='rocket') $actual_xp = $actual_xp + $question->xp;
+                if($answer['bonus_type']=='rocket') {
+
+                    if($user->rocket_count>0){
+                        $actual_xp = $actual_xp + $question->xp;
+                        $user->rocket = $user->rocket_count-1;
+                        $user->save();
+                    }
+
+                }
                 $actual_xp = $actual_xp + $question->xp;
 
             }else{
