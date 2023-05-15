@@ -86,6 +86,7 @@ class MissionEndController extends Controller
         if($user_mission && $user_mission->has_ended){
             $e['error_code'] = 'ENDED';
             $e['message'] = 'reference ended';
+            
             return ErrorResource::make($e);
         }
 
