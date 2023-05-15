@@ -146,6 +146,14 @@ class User extends Authenticatable
     public function user_quize_appliers():HasMany{
         return $this->hasMany(UserQuizeApply::class);
     }
+    public function bonuses(){
+        $data['bomba'] = $this['bomba_count'] ?? 0;
+        $data['jocker'] = $this['jocker_count'] ?? 0;
+        $data['rocket'] = $this['rocket_count'] ?? 0;
+        $data['5050'] = $this['5050_count'] ?? 0;
+        $data['audience_help'] = $this['audience_help_count'] ?? 0;
+        return $data;
+    }
 
 
      /*

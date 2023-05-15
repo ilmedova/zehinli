@@ -7,6 +7,7 @@ use App\Http\Controllers\API\Account\UpdateAccountController;
 use App\Http\Controllers\API\Account\UploadAvatarController;
 use App\Http\Controllers\API\Account\UserWinsController;
 use App\Http\Controllers\API\Account\WinDetailController;
+use App\Http\Controllers\API\Account\UserBonusController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -18,3 +19,4 @@ Route::get('/list-wins', [UserWinsController::class, 'wins']);
 Route::get('/wins/{id}', [WinDetailController::class, 'win']);
 Route::post('/achievements-create', [GetAchievementsController::class, 'create']);
 Route::post('/upload-avatar', [UploadAvatarController::class, 'uploadAvatar']);
+Route::get('/bonuses', [UserBonusController::class, 'index']);

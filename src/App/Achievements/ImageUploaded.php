@@ -5,11 +5,7 @@ namespace App\Achievements;
 
 use Assada\Achievements\Achevement;
 
-/**
- * Class Registered
- *
- * @package App\Achievements
- */
+
 class ImageUploaded extends Achievement
 {
     /*

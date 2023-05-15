@@ -5,10 +5,11 @@ namespace App\Http\Controllers\API\Missions;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Resources\ErrorResource;
+use Domain\Questions\Models\Question;
 use App\Http\Resources\API\Missions\StartMissionResource;
 use Domain\Bonuses\Models\CategoryEvent;
 use Domain\Missions\Models\UserMission;
-use Domain\Questions\Models\Question;
+use Domain\Ranks\Models\Rank;
 use Domain\Questions\Models\Variant;
 use Domain\Users\Models\User;
 use Carbon\Carbon;
@@ -32,7 +33,11 @@ class MissionEndController extends Controller
      *                     property="mission_id",
      *                     type="integer"
      *                 ),
-     *                 example={"mission_id": 1}
+     *                  @OA\Property(
+     *                     property="answers",
+     *                     type="array"
+     *                 ),
+     *                 example={"mission_id": 1, "answers": [{"question_id": 1, "variant_id": 2}]}
      *             )
      *         )
      *     ),
@@ -84,7 +89,7 @@ class MissionEndController extends Controller
         }
 
         $correct_answers = 0;
-
+        $actual_xp = 0;
         foreach($request->answers as $answer){
             $selected_variant = Variant::where('id', $answer['variant_id'])->where('question_id', $answer['question_id'])->first();
 
@@ -95,6 +100,8 @@ class MissionEndController extends Controller
                 $user_mission_question->is_correct = true;
                 $user_mission_question->save();
                 $correct_answers++;
+                $question = Question::find($answer['question_id']);
+                $actual_xp = $actual_xp + $question->xp;
 
             }else{
 
@@ -131,6 +138,14 @@ class MissionEndController extends Controller
             $message = 'THIS_LEVEL_FAILED';
         }
 
+        $user->total_xp = $user->total_xp + $actual_xp;
+        $user->rank_progress = $user->rank_progress + $actual_xp;
+        $rank = Rank::find($user->rank_id);
+        if($user->rank_progress >= $rank->threshold){
+            $next_rank = Rank::where('order', $rank->order+1)->first();
+            $user->rank_id = $next_rank->id;
+            $user->rank_progress = $user->rank_progress - $rank->threshold;
+        }
         $user->save();
         $user_mission->save();
 
