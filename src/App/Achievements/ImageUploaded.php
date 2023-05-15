@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Achievements;
 
-use Assada\Achievements\Achevement;
+use Assada\Achievements\Achievement;
 
 
 class ImageUploaded extends Achievement

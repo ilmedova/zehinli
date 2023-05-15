@@ -24,7 +24,8 @@ class UserMissionQuestion extends Model
         'user_mission_id',
         'question_id',
         'variant_id',
-        'is_correct'
+        'is_correct',
+        'bonus_type'
     ];
     // protected $hidden = [];
     // protected $dates = [];
