@@ -102,6 +102,7 @@ class SpecialistEndController extends Controller
                     $user_specialist_question->save();
                 }
             }
+            
             $wrong_answers = 10 - $correct_answers;
 
             $user_specialist->wrong_count = $wrong_answers;
