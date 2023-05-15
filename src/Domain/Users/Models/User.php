@@ -150,7 +150,7 @@ class User extends Authenticatable
         $data['bomba'] = $this['bomba_count'] ?? 0;
         $data['jocker'] = $this['jocker_count'] ?? 0;
         $data['rocket'] = $this['rocket_count'] ?? 0;
-        $data['5050'] = $this['5050_count'] ?? 0;
+        $data['50_50'] = $this['5050_count'] ?? 0;
         $data['audience_help'] = $this['audience_help_count'] ?? 0;
         return $data;
     }

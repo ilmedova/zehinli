@@ -33,11 +33,7 @@ class MissionEndController extends Controller
      *                     property="mission_id",
      *                     type="integer"
      *                 ),
-     *                  @OA\Property(
-     *                     property="answers",
-     *                     type="array"
-     *                 ),
-     *                 example={"mission_id": 1, "answers": [{"question_id": 1, "variant_id": 2}]}
+     *                 example={"mission_id": 1}
      *             )
      *         )
      *     ),
@@ -98,9 +94,11 @@ class MissionEndController extends Controller
                 $user_mission_question = UserMissionQuestion::where('user_id', $user->id)->where('question_id', $answer['question_id'])->first();
                 $user_mission_question->variant_id = $answer['variant_id'];
                 $user_mission_question->is_correct = true;
+                $user_mission_question->bonus_type = $answer['bonus_type'];
                 $user_mission_question->save();
                 $correct_answers++;
                 $question = Question::find($answer['question_id']);
+                if($answer['bonus_type']=='rocket') $actual_xp = $actual_xp + $question->xp;
                 $actual_xp = $actual_xp + $question->xp;
 
             }else{
@@ -146,6 +144,7 @@ class MissionEndController extends Controller
             $user->rank_id = $next_rank->id;
             $user->rank_progress = $user->rank_progress - $rank->threshold;
         }
+
         $user->save();
         $user_mission->save();
 

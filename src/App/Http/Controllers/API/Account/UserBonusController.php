@@ -53,6 +53,6 @@ class UserBonusController extends Controller
      * )
     */
     public function index(){
-      return BonusResource::make(Auth::user()->bonuses());
+      return new BonusResource(Auth::user()->bonuses());
     }
 }
